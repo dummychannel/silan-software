@@ -89,12 +89,15 @@ function PrecisionGear({
       />
       {[0, 60, 120, 180, 240, 300].map((deg) => {
         const rad = (deg * Math.PI) / 180;
+        const cxVal = (Math.cos(rad) * spokeR).toFixed(2);
+        const cyVal = (Math.sin(rad) * spokeR).toFixed(2);
+        const rVal = Math.max(1.8, radius * 0.06).toFixed(2);
         return (
           <circle
             key={deg}
-            cx={Math.cos(rad) * spokeR}
-            cy={Math.sin(rad) * spokeR}
-            r={Math.max(1.8, radius * 0.06)}
+            cx={cxVal}
+            cy={cyVal}
+            r={rVal}
             fill="none"
             stroke={strokeColor}
             strokeOpacity="0.5"
