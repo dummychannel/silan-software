@@ -56,18 +56,18 @@ export function HeroSection() {
           className="mb-10 flex justify-center sm:mb-12"
         >
           <Link
-            href="/products"
+            href="/solutions"
             className="group inline-flex items-center gap-3 rounded-lg border border-slate-200 bg-white/90 px-3.5 py-1.5 text-xs text-slate-700 backdrop-blur-md transition-colors hover:border-amber-400/50 dark:border-white/[0.12] dark:bg-[#0C0E14]/85 dark:text-slate-300"
           >
             <span className="btn-contrast rounded bg-slate-900 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white dark:bg-white dark:text-[#090A0C]">
-              Agentic AI
+              Enterprise
             </span>
             <span>
-              Enterprise Software,{" "}
+              Custom Software,{" "}
               <strong className="text-slate-900 dark:text-white">
-                Hospital Automation
+                Agentic AI
               </strong>{" "}
-              &amp; Intelligent Ops
+              &amp; Automation
             </span>
             <ChevronRight className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5" />
           </Link>
@@ -81,17 +81,16 @@ export function HeroSection() {
           className="mx-auto max-w-4xl text-center"
         >
           <h1 className="font-display text-4xl font-bold tracking-[-0.038em] text-slate-950 dark:text-white sm:text-6xl lg:text-[68px] lg:leading-[1.04]">
-            Agentic AI &amp;{" "}
+            Enterprise Software for{" "}
             <span className="bg-gradient-to-r from-amber-600 via-blue-700 to-indigo-700 bg-clip-text text-transparent dark:from-amber-200 dark:via-white dark:to-cyan-300">
-              Enterprise Software
-            </span>{" "}
-            Built to Scale.
+              Intelligent Systems.
+            </span>
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-xl sm:leading-relaxed">
-            Build and ship faster with autonomous LangGraph Agentic AI
-            workflows, custom Java &amp; Next.js applications, and intelligent
-            Hospital, Asset &amp; Attendance management platforms.
+            Build and ship faster with resilient Java &amp; Next.js platforms,
+            LangGraph Agentic AI workflows, and intelligent enterprise
+            automation under your control.
           </p>
 
           <div className="mt-6 flex justify-center">
@@ -117,10 +116,10 @@ export function HeroSection() {
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <Link
-              href="/products"
+              href="/solutions"
               className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white/80 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-slate-900 transition-colors hover:border-blue-500/60 dark:border-white/15 dark:bg-white/[0.04] dark:text-white dark:hover:border-blue-400/50 dark:hover:bg-white/[0.08]"
             >
-              Explore Products
+              Explore Solutions
             </Link>
           </div>
         </motion.div>
