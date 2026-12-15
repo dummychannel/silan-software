@@ -1,6 +1,6 @@
 # Silan Software — Next.js + TypeScript Website
 
-Enterprise software engineering, Agentic AI & RAG systems, and high-throughput fintech rails showcase for **Silan Software Pvt. Ltd.**
+Agentic AI systems, Hospital Management & Automation, Asset & Attendance software suites, and enterprise software showcase for **Silan Software Pvt. Ltd.**
 
 ## Local Development
 

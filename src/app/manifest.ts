@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Silan Software Pvt. Ltd.",
     short_name: "Silan Software",
     description:
-      "Enterprise software engineering, Agentic AI & RAG systems, and high-throughput fintech payment rails.",
+      "Agentic AI systems, Hospital Management & Automation, Asset Management, Attendance Management, and custom enterprise software.",
     start_url: "/",
     display: "standalone",
     background_color: "#090A0C",

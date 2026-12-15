@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, GraduationCap } from "lucide-react";
-import { ACADEMIC_PARTNERS, TALENT_TRACKS } from "@/data/silan-data";
+import { ACADEMIC_PARTNERS, ACADEMY_COURSES } from "@/data/silan-data";
 
 export function EngineeringLabSection() {
   return (
@@ -19,16 +19,16 @@ export function EngineeringLabSection() {
           <div className="lg:col-span-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/25 bg-indigo-500/10 px-3 py-1 font-mono text-[11px] text-indigo-300">
               <GraduationCap className="h-3.5 w-3.5" />
-              SILAN ACADEMY &amp; COURSES
+              SILAN ACADEMY · VISUAL LEARNING
             </div>
             <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-white">
-              Industry-oriented engineering programs &amp; internships.
+              Visual coding mastery &amp; applied internships.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-slate-400">
-              Alongside our enterprise software and AI delivery,{" "}
-              <span className="text-slate-200">Silan Academy</span> partners
-              with universities across Odisha and India to train developers on
-              real Java Full Stack, Agentic AI, Python, and DSA systems.
+              Alongside our Agentic AI &amp; software product teams,{" "}
+              <span className="text-slate-200">Silan Academy</span> delivers
+              animated, step-by-step computer science and AI programs across
+              India.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
@@ -43,18 +43,27 @@ export function EngineeringLabSection() {
               ))}
             </div>
 
-            <Link
-              href="/academy"
-              className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-indigo-300 transition-colors hover:text-indigo-200"
-            >
-              Explore Academy &amp; Training Tracks
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            <div className="mt-7 flex flex-wrap items-center gap-5">
+              <Link
+                href="/academy"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-300 transition-colors hover:text-indigo-200"
+              >
+                Explore Visual Academy
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/internship"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 transition-colors hover:text-cyan-200"
+              >
+                Apply for Internship
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-            {TALENT_TRACKS.map((track) => (
-              <div key={track.title} className="glass-card rounded-2xl p-5">
+            {ACADEMY_COURSES.map((track) => (
+              <div key={track.id} className="glass-card rounded-2xl p-5">
                 <span className="font-mono text-[10px] uppercase tracking-widest text-indigo-300">
                   {track.level}
                 </span>

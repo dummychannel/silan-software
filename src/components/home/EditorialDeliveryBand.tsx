@@ -16,9 +16,9 @@ import { cn } from "@/lib/utils";
 
 const CATEGORIES: Array<"All" | CaseStudy["category"]> = [
   "All",
-  "Fintech",
+  "Hospital Automation",
   "Agentic AI",
-  "Enterprise",
+  "Asset & Ops",
   "Cloud",
 ];
 
@@ -31,11 +31,11 @@ const CATEGORY_ACCENT: Record<
     nodes: string[];
   }
 > = {
-  Fintech: {
-    topBar: "from-orange-500/80 via-amber-400/70 to-transparent",
-    badge: "border-orange-400/30 bg-orange-500/10 text-orange-300",
-    spotlight: "rgba(249, 115, 22, 0.14)",
-    nodes: ["POS / Pay-In", "Idempotency Lock", "T+0 ACID Ledger"],
+  "Hospital Automation": {
+    topBar: "from-amber-400/90 via-orange-500/75 to-transparent",
+    badge: "border-amber-400/30 bg-amber-500/10 text-amber-300",
+    spotlight: "rgba(245, 158, 11, 0.14)",
+    nodes: ["OPD / Intake", "Clinical AI Core", "Pharmacy & EMR"],
   },
   "Agentic AI": {
     topBar: "from-cyan-400/85 via-blue-500/70 to-transparent",
@@ -43,11 +43,11 @@ const CATEGORY_ACCENT: Record<
     spotlight: "rgba(34, 211, 238, 0.14)",
     nodes: ["Enterprise Docs", "Hybrid pgvector", "LangGraph Agent"],
   },
-  Enterprise: {
+  "Asset & Ops": {
     topBar: "from-indigo-400/85 via-blue-500/70 to-transparent",
     badge: "border-indigo-400/30 bg-indigo-500/10 text-indigo-300",
     spotlight: "rgba(99, 102, 241, 0.15)",
-    nodes: ["Store Edge POS", "GST Billing Engine", "Cloud Analytics"],
+    nodes: ["QR / Biometric Edge", "Shift & Custody Core", "Cloud Analytics"],
   },
   Cloud: {
     topBar: "from-emerald-400/85 via-cyan-500/70 to-transparent",
@@ -80,7 +80,6 @@ export function EditorialDeliveryBand() {
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-        {/* Section Header + Interactive Filter */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -90,14 +89,14 @@ export function EditorialDeliveryBand() {
         >
           <div className="max-w-2xl">
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-blue-400">
-              Production Case Studies
+              Production Deployments
             </span>
             <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Software engineered for real operational leverage.
             </h2>
             <p className="mt-3 text-base text-slate-400">
-              Inspect how Silan delivers sub-20ms financial rails, grounded
-              Agentic AI systems, and multi-branch enterprise platforms.
+              Inspect how Silan delivers hospital automation, grounded Agentic
+              AI systems, and enterprise asset &amp; workforce platforms.
             </p>
           </div>
 
@@ -120,7 +119,6 @@ export function EditorialDeliveryBand() {
           </div>
         </motion.div>
 
-        {/* Rich Dark Architectural Case Study Grid */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -138,7 +136,6 @@ export function EditorialDeliveryBand() {
                 spotlightColor={theme.spotlight}
                 className="relative p-0"
               >
-                {/* Colored top hairline accent */}
                 <div
                   aria-hidden="true"
                   className={cn(
@@ -170,7 +167,6 @@ export function EditorialDeliveryBand() {
                       {study.summary}
                     </p>
 
-                    {/* Live Visual System Pipeline Strip */}
                     <div className="mt-5 rounded-xl border border-white/[0.07] bg-[#08090C] p-3.5">
                       <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-slate-500">
                         <span className="inline-flex items-center gap-1.5">
@@ -179,7 +175,7 @@ export function EditorialDeliveryBand() {
                         </span>
                         <span className="text-emerald-400">● Live Pattern</span>
                       </div>
-                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
+                      <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
                         {theme.nodes.map((node, idx) => (
                           <div key={node} className="flex items-center gap-1.5">
                             <span className="rounded-md border border-white/[0.08] bg-[#12151E] px-2.5 py-1 text-slate-200">
@@ -193,7 +189,6 @@ export function EditorialDeliveryBand() {
                       </div>
                     </div>
 
-                    {/* Expandable Architecture Blueprint */}
                     <div className="mt-4">
                       <button
                         type="button"
@@ -234,7 +229,6 @@ export function EditorialDeliveryBand() {
                     </div>
                   </div>
 
-                  {/* Metrics & Tech Stack Footer */}
                   <div className="mt-6 space-y-4 border-t border-white/[0.07] pt-5">
                     <div className="grid grid-cols-3 gap-3">
                       {study.metrics.map((metric) => (
@@ -264,10 +258,10 @@ export function EditorialDeliveryBand() {
                         ))}
                       </div>
                       <Link
-                        href="/work"
+                        href="/products"
                         className="inline-flex items-center gap-1 text-xs font-semibold text-slate-300 transition-colors hover:text-white"
                       >
-                        Full archive
+                        Explore products
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </Link>
                     </div>

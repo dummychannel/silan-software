@@ -12,21 +12,38 @@ export interface ConsoleModule {
   pipelineSteps: { name: string; status: "active" | "verified"; metric: string }[];
 }
 
-export interface EngineeringPillar {
+export interface ProductSpec {
+  slug: string;
   id: string;
-  step: string;
-  title: string;
+  name: string;
+  shortTitle: string;
+  badge: string;
   tagline: string;
   description: string;
-  deliverables: string[];
+  href: string;
+  metrics: { label: string; value: string }[];
+  modules: string[];
+  aiCapabilities: string[];
   stack: string[];
-  blueprintTitle: string;
-  blueprintLines: { label: string; value: string; accent?: "blue" | "cyan" | "amber" }[];
+  flowNodes: { title: string; detail: string }[];
+}
+
+export interface ServiceSpec {
+  slug: string;
+  title: string;
+  badge: string;
+  tagline: string;
+  description: string;
+  href: string;
+  metrics: { label: string; value: string }[];
+  deliverables: string[];
+  topology: { name: string; tech: string }[];
+  stack: string[];
 }
 
 export interface CaseStudy {
   slug: string;
-  category: "Fintech" | "Agentic AI" | "Enterprise" | "Cloud";
+  category: "Agentic AI" | "Hospital Automation" | "Asset & Ops" | "Cloud";
   clientType: string;
   title: string;
   summary: string;
@@ -51,45 +68,232 @@ export const COMPANY_INFO = {
   social: {
     linkedin: "https://www.linkedin.com/company/100517337/",
     website: "https://www.silansoftware.com",
+    blog: "https://javabytrilochan.blogspot.com/",
   },
   leadership: [
     {
       name: "Trilochan Tarai",
       role: "Co-Founder & Director",
-      focus: "Enterprise Java Architecture, Distributed Systems & Engineering Strategy",
+      focus: "Agentic AI Systems, Enterprise Java Architecture & Distributed Systems",
     },
     {
       name: "Rabindra Tarai",
       role: "Co-Founder & Director",
-      focus: "Operations, Fintech Delivery & Institutional Partnerships",
+      focus: "Enterprise Operations, Product Delivery & Institutional Partnerships",
     },
   ],
 };
 
-export const HERO_CONSOLE_MODULES: ConsoleModule[] = [
+export const PRODUCTS_DATA: ProductSpec[] = [
   {
-    id: "fintech",
-    label: "Fintech Rails",
-    badge: "PAY-IN / PAYOUT / POS",
-    title: "High-Throughput Payment & Settlement Core",
-    subtitle:
-      "Idempotent ledger pipelines, real-time webhook orchestration, and multi-gateway failover engineered for financial reliability.",
-    latency: "18ms p99",
-    throughput: "14,200 tx/m",
-    uptime: "99.98%",
-    stack: ["Java 21", "Spring Boot", "PostgreSQL", "Kafka", "Redis"],
-    codeSnippet: `@Transactional(isolation = SERIALIZABLE)
-public SettlementReceipt settlePayout(PayoutCommand cmd) {
-  var ledgerLock = idempotencyGuard.acquire(cmd.referenceId());
-  var route = gatewayRouter.selectOptimalRail(cmd.amount(), cmd.rail());
-  return ledgerEngine.commitAndDispatch(cmd, route, ledgerLock);
-}`,
-    pipelineSteps: [
-      { name: "Idempotency & Signature Gate", status: "verified", metric: "1.4ms" },
-      { name: "Dynamic Gateway Routing", status: "active", metric: "99.4% auth" },
-      { name: "Double-Entry Ledger Commit", status: "verified", metric: "ACID locked" },
+    slug: "hospital-management",
+    id: "hospital",
+    name: "Hospital Management & Automation",
+    shortTitle: "Hospital Management",
+    badge: "HEALTHCARE ERP · AI TRIAGE",
+    tagline: "End-to-end clinical, pharmacy, diagnostics & automated patient workflows.",
+    description:
+      "An intelligent hospital operating system unifying OPD/IPD admissions, electronic medical records (EMR), lab diagnostics, pharmacy inventory, automated discharge summaries, and AI-assisted patient triage.",
+    href: "/products/hospital-management",
+    metrics: [
+      { label: "Patient Check-In", value: "3.2x Faster" },
+      { label: "Discharge Automation", value: "74% Faster" },
+      { label: "System Uptime", value: "99.98%" },
+    ],
+    modules: [
+      "OPD / IPD Admission, Bed & Ward Allocation",
+      "Unified EMR, Diagnostics & Lab Result Sync",
+      "Pharmacy Stock, Batch Expiry & GST Billing",
+      "AI Clinical Summary & Appointment Triage Agents",
+    ],
+    aiCapabilities: [
+      "Automated patient intake & intelligent slot scheduling",
+      "Agentic RAG copilot for doctor notes and discharge prep",
+      "Real-time pharmacy low-stock & expiry prediction alerts",
+    ],
+    stack: ["Next.js", "TypeScript", "Java 21", "Spring Boot", "LangGraph", "PostgreSQL"],
+    flowNodes: [
+      { title: "Patient Intake", detail: "OPD / Triage Queue" },
+      { title: "Clinical AI Core", detail: "EMR + Lab Sync" },
+      { title: "Pharmacy & Billing", detail: "Automated Discharge" },
     ],
   },
+  {
+    slug: "asset-management",
+    id: "asset",
+    name: "Asset Management",
+    shortTitle: "Asset Management",
+    badge: "ENTERPRISE IT & HARDWARE OPS",
+    tagline: "Real-time lifecycle tracking, QR/RFID tagging, audits & maintenance alerts.",
+    description:
+      "Centralized enterprise asset intelligence covering procurement, employee allocation, depreciation tracking, preventative maintenance schedules, and instant audit compliance across distributed offices.",
+    href: "/products/asset-management",
+    metrics: [
+      { label: "Audit Time Saved", value: "68%" },
+      { label: "Ghost Asset Loss", value: "-45%" },
+      { label: "Multi-Site Sync", value: "Real-Time" },
+    ],
+    modules: [
+      "QR / Barcode Tagging & Mobile Verification",
+      "Custody Chain, Assignment & Return Workflows",
+      "Preventative Maintenance & Warranty Renewals",
+      "Automated Depreciation & Compliance Audit Reports",
+    ],
+    aiCapabilities: [
+      "Predictive maintenance & hardware failure alerts",
+      "Natural-language asset inventory & utilization queries",
+      "Automated vendor renewal & procurement reminders",
+    ],
+    stack: ["Next.js", "TypeScript", "Spring Boot", "PostgreSQL", "Redis", "Docker"],
+    flowNodes: [
+      { title: "Asset Registry", detail: "QR / Tag Provisioning" },
+      { title: "Custody & Usage", detail: "Department Tracking" },
+      { title: "Lifecycle AI", detail: "Maintenance & Audits" },
+    ],
+  },
+  {
+    slug: "attendance-management",
+    id: "attendance",
+    name: "Attendance Management",
+    shortTitle: "Attendance Management",
+    badge: "WORKFORCE · GEO-FENCE & BIOMETRIC",
+    tagline: "Smart shift scheduling, biometric/geo check-ins, leave approvals & payroll exports.",
+    description:
+      "A resilient workforce attendance platform built for distributed offices, campuses, and hospitals—combining biometric device sync, geo-fenced mobile check-ins, shift rosters, and instant leave workflows.",
+    href: "/products/attendance-management",
+    metrics: [
+      { label: "Roster Processing", value: "< 1.5 sec" },
+      { label: "Biometric Sync", value: "99.95%" },
+      { label: "Manual HR Effort", value: "-60%" },
+    ],
+    modules: [
+      "Biometric Hardware & Geo-Fenced Mobile Check-In",
+      "Dynamic Shift Rosters & Overtime Rule Engine",
+      "Multi-Level Leave, Comp-Off & Holiday Workflows",
+      "Automated Timesheet & Payroll-Ready CSV/API Exports",
+    ],
+    aiCapabilities: [
+      "Automated anomaly detection on shift gaps & late patterns",
+      "Smart shift coverage suggestions for hospitals & teams",
+      "Conversational HR policy & leave balance assistant",
+    ],
+    stack: ["Next.js", "TypeScript", "Java", "Spring Boot", "MySQL", "REST APIs"],
+    flowNodes: [
+      { title: "Check-In Edge", detail: "Biometric + Geo App" },
+      { title: "Roster Engine", detail: "Shift & Leave Rules" },
+      { title: "Analytics Export", detail: "Real-Time Reports" },
+    ],
+  },
+];
+
+export const SERVICES_DATA: ServiceSpec[] = [
+  {
+    slug: "agentic-ai-automation",
+    title: "Agentic AI & Enterprise Automation",
+    badge: "LANGGRAPH · RAG · AUTONOMOUS OPS",
+    tagline: "Stateful multi-agent workflows and private RAG wired into your operations.",
+    description:
+      "We build production-grade Agentic AI systems that go beyond chat—automating clinical summaries, document triage, ERP actions, and internal knowledge search with deterministic guardrails.",
+    href: "/services/agentic-ai-automation",
+    metrics: [
+      { label: "Grounded Accuracy", value: "98.6%" },
+      { label: "First Token", value: "420ms" },
+      { label: "Manual Ops Saved", value: "62%" },
+    ],
+    deliverables: [
+      "Private enterprise RAG over SOPs, PDFs & databases",
+      "LangGraph multi-agent orchestration with human-in-the-loop gates",
+      "Automated document, invoice & medical record extraction",
+      "Evaluation harnesses for groundedness, latency & access control",
+    ],
+    topology: [
+      { name: "Hybrid Retrieval", tech: "pgvector + BM25" },
+      { name: "LangGraph State", tech: "Tool Guardrails" },
+      { name: "Citation Eval", tech: "FastAPI + ACL" },
+    ],
+    stack: ["Python", "LangGraph", "LangChain", "pgvector", "FastAPI"],
+  },
+  {
+    slug: "web-application-development",
+    title: "Web Application Development",
+    badge: "NEXT.JS · TYPESCRIPT · REACT",
+    tagline: "High-craft web platforms and SaaS portals engineered for speed and clarity.",
+    description:
+      "Modern full-stack web applications powered by Next.js, TypeScript, and scalable cloud APIs—delivering sub-50ms edge rendering, role-based access control, and resilient user experiences.",
+    href: "/services/web-application-development",
+    metrics: [
+      { label: "Edge SSR UI", value: "34ms" },
+      { label: "Lighthouse", value: "99+" },
+      { label: "Target Uptime", value: "99.98%" },
+    ],
+    deliverables: [
+      "Next.js App Router & strict TypeScript web portals",
+      "Interactive operational dashboards & analytics suites",
+      "Multi-tenant RBAC, SSO & partner REST/GraphQL APIs",
+      "Accessible, responsive UI systems built with Tailwind CSS",
+    ],
+    topology: [
+      { name: "Edge Portal", tech: "Next.js + TS" },
+      { name: "API Gateway", tech: "REST / GraphQL" },
+      { name: "Cache Layer", tech: "Redis + CDN" },
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js"],
+  },
+  {
+    slug: "mobile-application-development",
+    title: "Mobile Application Development",
+    badge: "CROSS-PLATFORM · OFFLINE-READY",
+    tagline: "Reliable iOS & Android applications for field teams, patients, and workforce ops.",
+    description:
+      "Production mobile applications built for geo-fenced attendance, QR asset audits, hospital patient portals, and real-time operational notifications with offline-first sync.",
+    href: "/services/mobile-application-development",
+    metrics: [
+      { label: "Sync Reliability", value: "99.9%" },
+      { label: "Crash-Free", value: "99.95%" },
+      { label: "Offline Queue", value: "Auto-Sync" },
+    ],
+    deliverables: [
+      "Cross-platform iOS & Android apps with native performance",
+      "QR/Barcode scanning, geo-fencing & push notifications",
+      "Offline-resilient local storage with background cloud sync",
+      "Secure biometric sign-in & encrypted token storage",
+    ],
+    topology: [
+      { name: "Mobile Client", tech: "React Native" },
+      { name: "Sync Bridge", tech: "Offline Queue" },
+      { name: "Cloud Backend", tech: "Spring / Node" },
+    ],
+    stack: ["React Native", "TypeScript", "REST APIs", "Push Notifications", "SQLite"],
+  },
+  {
+    slug: "enterprise-application-development",
+    title: "Enterprise Application Development",
+    badge: "JAVA 21 · SPRING BOOT · CLOUD",
+    tagline: "Mission-critical ERP, microservices & cloud modernization built to scale.",
+    description:
+      "Distributed Java Spring Boot backends, legacy monolith modernization, automated CI/CD pipelines, and OWASP security hardening for hospitals, retail networks, and growing enterprises.",
+    href: "/services/enterprise-application-development",
+    metrics: [
+      { label: "APIs Shipped", value: "120+" },
+      { label: "Deploy Speed", value: "< 45s" },
+      { label: "SLA Coverage", value: "24/7" },
+    ],
+    deliverables: [
+      "Java 21 & Spring Boot microservice architectures",
+      "Legacy monolith strangler-fig cloud modernization",
+      "Docker & Kubernetes blue-green CI/CD pipelines",
+      "SAST/DAST security testing & OpenTelemetry monitoring",
+    ],
+    topology: [
+      { name: "Spring Mesh", tech: "Java 21 + Kafka" },
+      { name: "Data Core", tech: "PostgreSQL + Redis" },
+      { name: "DevSecOps", tech: "K8s + Grafana" },
+    ],
+    stack: ["Java 21", "Spring Boot", "PostgreSQL", "Docker", "Kubernetes", "AWS"],
+  },
+];
+
+export const HERO_CONSOLE_MODULES: ConsoleModule[] = [
   {
     id: "agentic-ai",
     label: "Agentic AI & RAG",
@@ -113,29 +317,52 @@ graph.add_conditional_edges("verify_compliance", route_approval)`,
     ],
   },
   {
-    id: "enterprise-web",
-    label: "Enterprise Core",
-    badge: "NEXT.JS + SPRING CLOUD",
-    title: "Full-Stack SaaS & Microservices Platforms",
+    id: "hospital",
+    label: "Hospital Automation",
+    badge: "HEALTHCARE ERP + AI",
+    title: "Hospital Management & Clinical Automation",
     subtitle:
-      "Resilient backend microservices paired with high-craft Next.js TypeScript interfaces designed for complex B2B operations and retail networks.",
+      "Unified OPD/IPD admissions, EMR, lab integration, pharmacy inventory, and AI-assisted discharge & triage workflows.",
+    latency: "24ms API",
+    throughput: "3.2x Check-In",
+    uptime: "99.98%",
+    stack: ["Next.js", "Java 21", "Spring Boot", "LangGraph", "PostgreSQL"],
+    codeSnippet: `@Transactional
+public DischargeSummary prepareClinicalHandoff(AdmissionId id) {
+  var vitals = clinicalTimeline.fetchLatest(id);
+  var labs = labIntegrator.getVerifiedPanels(id);
+  return aiDischargeAgent.draftWithCitations(vitals, labs);
+}`,
+    pipelineSteps: [
+      { name: "OPD / IPD & EMR Synchronization", status: "verified", metric: "Real-Time" },
+      { name: "AI Clinical Summary & Triage", status: "active", metric: "74% faster" },
+      { name: "Pharmacy Expiry & Billing Guard", status: "verified", metric: "Zero stockout" },
+    ],
+  },
+  {
+    id: "enterprise-web",
+    label: "Asset & Attendance",
+    badge: "ENTERPRISE OPS SUITE",
+    title: "Asset Lifecycle & Workforce Attendance Platforms",
+    subtitle:
+      "QR-tagged enterprise asset auditing paired with geo-fenced & biometric shift attendance automation.",
     latency: "34ms Edge SSR",
-    throughput: "120+ APIs",
+    throughput: "68% Faster Audits",
     uptime: "99.95%",
-    stack: ["Next.js", "TypeScript", "Spring Boot", "MERN", "Docker"],
-    codeSnippet: `export async function syncBranchInventory(
-  tenantId: string,
-  payload: BranchSyncInput
+    stack: ["Next.js", "TypeScript", "Spring Boot", "Redis", "MySQL"],
+    codeSnippet: `export async function syncBranchOperations(
+  branchId: string,
+  payload: OpsSyncPayload
 ): Promise<SyncResult> {
-  return await serviceMesh.post<SyncResult>("/v2/ledger/sync", {
-    headers: { "X-Tenant-Scope": tenantId },
+  return await serviceMesh.post<SyncResult>("/v2/ops/sync", {
+    headers: { "X-Branch-Scope": branchId },
     body: payload,
   });
 }`,
     pipelineSteps: [
-      { name: "Edge-Cached Next.js App Router", status: "verified", metric: "100 Lighthouse" },
-      { name: "Spring Boot Microservice Mesh", status: "active", metric: "Auto-scaled" },
-      { name: "Multi-Tenant RBAC & Audit Trail", status: "verified", metric: "Enforced" },
+      { name: "QR / Biometric Edge Capture", status: "verified", metric: "99.95% sync" },
+      { name: "Shift Roster & Custody Rules", status: "active", metric: "Auto-audited" },
+      { name: "Multi-Branch Ops Analytics", status: "verified", metric: "Live metrics" },
     ],
   },
   {
@@ -144,7 +371,7 @@ graph.add_conditional_edges("verify_compliance", route_approval)`,
     badge: "DEVSECOPS + QA",
     title: "Zero-Downtime Cloud & Security Hardening",
     subtitle:
-      "Automated CI/CD pipelines, container orchestration, penetration testing, and 24/7 SLA reliability engineering for mission-critical apps.",
+      "Automated CI/CD pipelines, container orchestration, OWASP security testing, and 24/7 SLA reliability engineering.",
     latency: "< 45s deploy",
     throughput: "Zero downtime",
     uptime: "24/7 SLA",
@@ -163,113 +390,22 @@ graph.add_conditional_edges("verify_compliance", route_approval)`,
   },
 ];
 
-export const ENGINEERING_PILLARS: EngineeringPillar[] = [
-  {
-    id: "architect",
-    step: "01",
-    title: "System Architecture & AI Discovery",
-    tagline: "De-risk complex builds before writing a single line of production code.",
-    description:
-      "We map domain boundaries, financial compliance constraints, database schemas, and AI retrieval feasibility into an actionable engineering blueprint.",
-    deliverables: [
-      "Domain-Driven Microservice Boundaries",
-      "RAG & Agentic Feasibility Benchmarks",
-      "Security, RBAC & Data Governance Spec",
-      "Cloud Topology & Cost Modeling",
-    ],
-    stack: ["OpenAPI 3.1", "C4 Modeling", "pgvector", "Kafka"],
-    blueprintTitle: "ARCHITECTURE_BLUEPRINT.SPEC",
-    blueprintLines: [
-      { label: "Domain Pattern", value: "Event-Driven Modular Monolith -> Microservices", accent: "blue" },
-      { label: "Data Integrity", value: "ACID Double-Entry Ledger + Read Replicas", accent: "cyan" },
-      { label: "AI Grounding", value: "Hybrid Vector + Metadata Filtering (Strict ACL)", accent: "amber" },
-      { label: "Target SLA", value: "99.95%+ Multi-AZ Availability", accent: "blue" },
-    ],
-  },
-  {
-    id: "build",
-    step: "02",
-    title: "Full-Stack Product Engineering",
-    tagline: "Battle-tested Java Spring Boot backends meet fluid Next.js interfaces.",
-    description:
-      "Our product squads ship enterprise web platforms, multi-branch ERP/billing systems, and customer-facing SaaS portals built for longevity and speed.",
-    deliverables: [
-      "Java / Spring Boot Distributed Backends",
-      "Next.js + TypeScript Design Systems",
-      "MERN & High-Velocity API Integrations",
-      "Multi-Branch Inventory, Billing & POS Sync",
-    ],
-    stack: ["Java 21", "Spring Boot", "Next.js", "TypeScript", "PostgreSQL"],
-    blueprintTitle: "PRODUCT_DELIVERY.STREAM",
-    blueprintLines: [
-      { label: "Backend Core", value: "Spring Boot 3 + Reactive WebFlux / Virtual Threads", accent: "blue" },
-      { label: "Frontend Craft", value: "Next.js App Router + Strict TypeScript", accent: "cyan" },
-      { label: "State & Cache", value: "Redis Cluster + Optimistic UI Sync", accent: "amber" },
-      { label: "Release Cadence", value: "Weekly Production Increments + Staging Previews", accent: "blue" },
-    ],
-  },
-  {
-    id: "automate",
-    step: "03",
-    title: "Agentic AI & Workflow Automation",
-    tagline: "Turn fragmented enterprise data into autonomous, auditable execution.",
-    description:
-      "Beyond simple chatbots—we engineer stateful LangGraph agents and private RAG pipelines that query internal systems, reconcile tickets, and cut manual bottlenecks.",
-    deliverables: [
-      "Private Enterprise RAG Assistants",
-      "LangGraph Multi-Agent Orchestration",
-      "Automated Document & Invoice Extraction",
-      "Human-in-the-Loop Guardrails & Evals",
-    ],
-    stack: ["LangGraph", "LangChain", "Python", "FastAPI", "Vector DB"],
-    blueprintTitle: "AGENT_ORCHESTRATOR.GRAPH",
-    blueprintLines: [
-      { label: "Retrieval Layer", value: "Chunked Hybrid Embeddings + Reranker", accent: "cyan" },
-      { label: "Tool Runtime", value: "Sandboxed ERP / CRM / DB Tool Calling", accent: "blue" },
-      { label: "Evaluation", value: "Automated Faithfulness & Latency Scoring", accent: "amber" },
-      { label: "Deployment", value: "VPC-Isolated or Sovereign On-Prem Ready", accent: "cyan" },
-    ],
-  },
-  {
-    id: "fintech",
-    step: "04",
-    title: "Fintech Rails & Security Hardening",
-    tagline: "Precision financial engineering with zero tolerance for reconciliation drift.",
-    description:
-      "From pay-in/payout orchestration and POS terminal integrations to OWASP security testing and ongoing SLA maintenance, we protect every transaction.",
-    deliverables: [
-      "Pay-In / Payout Orchestration APIs",
-      "POS & Retail Payment Terminal Bridges",
-      "Automated Reconciliation & Settlement",
-      "Security Audits, Load Testing & 24/7 SLA",
-    ],
-    stack: ["Spring Security", "AES-256 / TLS", "Docker", "Kubernetes", "Grafana"],
-    blueprintTitle: "FINTECH_GUARDRAILS.AUDIT",
-    blueprintLines: [
-      { label: "Transaction Safety", value: "Idempotency Keys + Distributed Locking", accent: "amber" },
-      { label: "Webhook Resilience", value: "Exponential Backoff + Dead-Letter Replay", accent: "blue" },
-      { label: "Compliance Prep", value: "Encrypted PII Vault + Immutable Audit Logs", accent: "cyan" },
-      { label: "Observability", value: "OpenTelemetry Tracing + Real-Time Alerts", accent: "blue" },
-    ],
-  },
-];
-
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    slug: "fintech-payin-payout-engine",
-    category: "Fintech",
-    clientType: "Financial Services & Merchant Network",
-    title: "Unified Pay-In, Payout & POS Settlement Platform",
+    slug: "hospital-management-automation-suite",
+    category: "Hospital Automation",
+    clientType: "Multi-Specialty Healthcare Network",
+    title: "Hospital Management, EMR & AI Clinical Automation",
     summary:
-      "Engineered a fault-tolerant payment orchestration backend integrating multiple banking rails, POS terminals, and automated T+0/T+1 merchant ledger reconciliation.",
+      "Unified OPD/IPD intake, diagnostics, pharmacy stock control, and AI-assisted clinical discharge workflows—reducing patient wait times and manual documentation bottlenecks.",
     architectureNote:
-      "Java Spring Boot microservices backed by idempotent PostgreSQL ledgers, Redis distributed locks, and real-time webhook verification pipelines.",
+      "Spring Boot clinical microservices paired with a Next.js nurse/doctor portal and a private LangGraph summarization pipeline.",
     metrics: [
-      { label: "Reconciliation Drift", value: "0.00%" },
-      { label: "P99 API Latency", value: "18ms" },
-      { label: "Settlement Speed", value: "4.5x Faster" },
+      { label: "Check-In Speed", value: "3.2x Faster" },
+      { label: "Discharge Prep", value: "-74% Time" },
+      { label: "System Uptime", value: "99.98%" },
     ],
-    stack: ["Java", "Spring Boot", "PostgreSQL", "Redis", "POS SDK"],
+    stack: ["Java", "Spring Boot", "Next.js", "LangGraph", "PostgreSQL"],
   },
   {
     slug: "agentic-rag-operations-copilot",
@@ -288,20 +424,20 @@ export const CASE_STUDIES: CaseStudy[] = [
     stack: ["Python", "LangGraph", "LangChain", "pgvector", "Next.js"],
   },
   {
-    slug: "vedic-care-retail-erp",
-    category: "Enterprise",
-    clientType: "Healthcare & Retail Chain (Vedic Care)",
-    title: "Multi-Store Inventory, Billing & Supply Chain Suite",
+    slug: "asset-and-attendance-enterprise-suite",
+    category: "Asset & Ops",
+    clientType: "Distributed Enterprise & Campus Ops",
+    title: "Unified Enterprise Asset & Biometric Attendance Platform",
     summary:
-      "Built an integrated pharmacy and retail operations platform unifying high-speed GST billing, batch expiry tracking, vendor procurement, and centralized analytics.",
+      "Deployed QR-based hardware asset tracking alongside real-time biometric & geo-fenced shift attendance sync across distributed offices and teams.",
     architectureNote:
-      "Offline-resilient billing edge synced to a centralized Spring Boot cloud ledger and executive Next.js reporting dashboard.",
+      "Offline-resilient mobile & biometric sync edge connected to a centralized Spring Boot operations core and executive Next.js dashboard.",
     metrics: [
-      { label: "Checkout Throughput", value: "3x Faster" },
-      { label: "Stock Expiry Loss", value: "-38%" },
-      { label: "Sync Reliability", value: "99.9%" },
+      { label: "Audit Effort", value: "-68%" },
+      { label: "Device Sync", value: "99.95%" },
+      { label: "Ghost Asset Loss", value: "-45%" },
     ],
-    stack: ["Java", "Spring Boot", "React", "MySQL", "REST APIs"],
+    stack: ["Next.js", "TypeScript", "Spring Boot", "Redis", "MySQL"],
   },
   {
     slug: "cloud-microservices-modernization",
@@ -332,25 +468,60 @@ export const ACADEMIC_PARTNERS = [
   "GIET Ghangapatna",
 ];
 
-export const TALENT_TRACKS = [
+export const ACADEMY_COURSES = [
   {
-    title: "Java Full Stack & Microservices",
-    focus: "Spring Boot, REST APIs, Microservices, React/Next.js, Production Deployment",
-    level: "Industry Engineering Track",
+    id: "core-java-dsa",
+    title: "Core Java with DSA",
+    level: "Visual Foundations",
+    chapters: "24 Visual Modules · 140+ Problems",
+    focus: "OOP, Memory Stack/Heap, Arrays, Trees, Graphs & Dynamic Programming",
+    langs: ["Java", "Python"],
   },
   {
-    title: "Agentic AI & GenAI Systems",
-    focus: "LangChain, LangGraph, RAG Pipelines, Vector Databases, Tool-Calling Agents",
-    level: "Applied AI Lab",
+    id: "spring-boot-nextjs",
+    title: "Spring Boot, Microservices & Next.js",
+    level: "Full-Stack Track",
+    chapters: "18 Architecture Modules · 4 Live Projects",
+    focus: "Spring Boot 3, REST APIs, Microservices, React / Next.js & Deployment",
+    langs: ["Java", "TypeScript"],
   },
   {
-    title: "Python, Data Science & ML",
-    focus: "FastAPI, Predictive Modeling, Data Pipelines, Production Inference",
+    id: "python-data-ml",
+    title: "Python Data Analytics & Machine Learning",
     level: "Applied Data Track",
+    chapters: "20 Interactive Notebooks · Visual Pipelines",
+    focus: "NumPy, Pandas, Feature Engineering, Supervised & Unsupervised ML",
+    langs: ["Python"],
   },
   {
-    title: "DSA & Systems Foundations",
-    focus: "Algorithms, System Design, Clean Code, Real-Project Internships",
-    level: "Core Engineering",
+    id: "agentic-ai-python",
+    title: "Agentic AI with Python",
+    level: "Frontier AI Lab",
+    chapters: "16 Agentic Labs · RAG + LangGraph",
+    focus: "LangChain, LangGraph, Vector Databases, Tool-Calling & Guardrails",
+    langs: ["Python"],
+  },
+];
+
+export const INTERNSHIP_TRACKS = [
+  {
+    title: "Agentic AI & RAG Engineering",
+    duration: "2 – 3 Months · Project-Based",
+    focus: "Build production LLM apps, hybrid pgvector RAG, and stateful LangGraph workflows with mentor code reviews.",
+  },
+  {
+    title: "Spring Boot, Microservices & Next.js",
+    duration: "2 – 3 Months · Full-Stack",
+    focus: "Architect scalable REST APIs, multi-tenant dashboards, and containerized cloud deployments.",
+  },
+  {
+    title: "Core Java with DSA",
+    duration: "6 – 8 Weeks · Systems Core",
+    focus: "Master OOP design, algorithmic problem solving, memory models, and technical interview rigor.",
+  },
+  {
+    title: "Python for Data Science & ML",
+    duration: "2 – 3 Months · Applied ML",
+    focus: "Clean real datasets, train predictive models, and ship FastAPI inference endpoints.",
   },
 ];

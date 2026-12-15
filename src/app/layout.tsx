@@ -23,20 +23,20 @@ const SITE_URL = "https://www.silansoftware.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Silan Software — Enterprise Software, Agentic AI & Fintech Systems",
+    default: "Silan Software — Agentic AI & Enterprise Software Systems",
     template: "%s | Silan Software",
   },
   description:
-    "Silan Software Pvt. Ltd. engineers scalable custom enterprise software, LangGraph Agentic AI & RAG systems, and high-throughput fintech payment infrastructure.",
+    "Silan Software Pvt. Ltd. is an Agentic AI and enterprise software company building LangGraph automation, Hospital Management, Asset Management, and Attendance platforms.",
   keywords: [
     "Silan Software",
     "Silan Software Pvt Ltd",
-    "Enterprise Software Development",
-    "Agentic AI",
+    "Agentic AI Company",
     "RAG Systems",
-    "Fintech Payment Rails",
-    "Spring Boot Microservices",
-    "Next.js Engineering",
+    "Hospital Management and Automation",
+    "Asset Management Software",
+    "Attendance Management Software",
+    "Enterprise Software Development",
     "Software Company Bhubaneswar",
   ],
   authors: [{ name: COMPANY_INFO.legalName, url: SITE_URL }],
@@ -69,23 +69,23 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE_URL,
     siteName: "Silan Software",
-    title: "Silan Software — Enterprise Software, Agentic AI & Fintech Systems",
+    title: "Silan Software — Agentic AI & Enterprise Software Systems",
     description:
-      "We architect production-grade custom enterprise platforms, LangGraph Agentic AI workflows, and high-throughput fintech payment infrastructure.",
+      "Autonomous LangGraph Agentic AI workflows, Hospital Automation, Asset & Attendance suites, and custom full-stack software engineered by Silan Software.",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Silan Software — Enterprise Software, Agentic AI & Fintech Systems",
+        alt: "Silan Software — Agentic AI & Enterprise Software Systems",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Silan Software — Enterprise Software, Agentic AI & Fintech Systems",
+    title: "Silan Software — Agentic AI & Enterprise Software Systems",
     description:
-      "Custom Java & Next.js Platforms, LangGraph Agentic AI & Fintech Payment Rails engineered by Silan Software Pvt. Ltd.",
+      "Autonomous LangGraph Agentic AI, Hospital Management, Asset & Attendance software suites engineered by Silan Software Pvt. Ltd.",
     images: ["/twitter-image"],
   },
 };
@@ -111,7 +111,7 @@ export default function RootLayout({
         foundingDate: "2020-08-28",
         email: COMPANY_INFO.emails.general,
         telephone: COMPANY_INFO.phones[0],
-        sameAs: [COMPANY_INFO.social.linkedin],
+        sameAs: [COMPANY_INFO.social.linkedin, COMPANY_INFO.social.blog],
         address: {
           "@type": "PostalAddress",
           streetAddress:

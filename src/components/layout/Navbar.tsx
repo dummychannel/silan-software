@@ -5,21 +5,22 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  BookOpen,
+  Activity,
+  ArrowUpRight,
   Bot,
+  Box,
   Briefcase,
   Building2,
   ChevronDown,
-  Cloud,
-  Cpu,
-  CreditCard,
-  GraduationCap,
+  Clock,
+  Globe,
   Layers,
+  Mail,
   Menu,
-  ShieldCheck,
-  Users,
+  Smartphone,
   X,
 } from "lucide-react";
+import { COMPANY_INFO } from "@/data/silan-data";
 import { SilanLogo } from "@/components/ui/SilanLogo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { cn } from "@/lib/utils";
@@ -33,85 +34,70 @@ interface DropdownItem {
 
 const COMPANY_MENU: DropdownItem[] = [
   {
-    label: "About Silan",
-    desc: "Founded Aug 2020 · Bhubaneswar HQ",
+    label: "About Us",
+    desc: "Agentic AI & autonomous software company",
     href: "/about",
     icon: Building2,
   },
   {
-    label: "Leadership & Governance",
-    desc: "Directors, engineering culture & CIN",
-    href: "/about#leadership",
-    icon: Users,
+    label: "Careers",
+    desc: "Open engineering & AI roles",
+    href: "/careers",
+    icon: Briefcase,
   },
   {
-    label: "Clients & Partners",
-    desc: "Enterprise engagements & university network",
-    href: "/clients",
-    icon: Briefcase,
+    label: "Contact",
+    desc: "Book discovery or reach Bhubaneswar HQ",
+    href: "/contact",
+    icon: Mail,
+  },
+];
+
+const PRODUCTS_MENU: DropdownItem[] = [
+  {
+    label: "Hospital Management & Automation",
+    desc: "Clinical OPD/IPD, EMR, pharmacy & AI triage",
+    href: "/products/hospital-management",
+    icon: Activity,
+  },
+  {
+    label: "Asset Management",
+    desc: "QR lifecycle tracking, custody & audit trails",
+    href: "/products/asset-management",
+    icon: Box,
+  },
+  {
+    label: "Attendance Management",
+    desc: "Biometric, geo-fenced & automated shift rosters",
+    href: "/products/attendance-management",
+    icon: Clock,
   },
 ];
 
 const SERVICES_MENU: DropdownItem[] = [
   {
-    label: "Fintech & Payment Rails",
-    desc: "Pay-in, payout, POS bridges & ACID ledgers",
-    href: "/solutions#fintech",
-    icon: CreditCard,
-  },
-  {
-    label: "Agentic AI & RAG",
+    label: "Agentic AI & Automation",
     desc: "LangGraph multi-agent workflows & private RAG",
-    href: "/solutions#agentic-ai",
+    href: "/services/agentic-ai-automation",
     icon: Bot,
   },
   {
-    label: "Enterprise Software",
-    desc: "Java Spring Boot microservices & Next.js apps",
-    href: "/solutions#enterprise",
+    label: "Web Application Development",
+    desc: "Next.js, TypeScript & high-craft SaaS portals",
+    href: "/services/web-application-development",
+    icon: Globe,
+  },
+  {
+    label: "Mobile Application Development",
+    desc: "iOS & Android apps with offline-first sync",
+    href: "/services/mobile-application-development",
+    icon: Smartphone,
+  },
+  {
+    label: "Enterprise Application Development",
+    desc: "Java Spring Boot microservices & cloud ops",
+    href: "/services/enterprise-application-development",
     icon: Layers,
-  },
-  {
-    label: "Cloud & DevSecOps",
-    desc: "Kubernetes, CI/CD, OWASP audits & 24/7 SLA",
-    href: "/solutions#cloud",
-    icon: Cloud,
-  },
-];
-
-const PROJECTS_MENU: DropdownItem[] = [
-  {
-    label: "Case Studies",
-    desc: "Production results across fintech & AI",
-    href: "/work",
-    icon: Briefcase,
-  },
-  {
-    label: "Engineering Workbench",
-    desc: "Interactive live domain architecture explorer",
-    href: "/#workbench",
-    icon: Cpu,
-  },
-  {
-    label: "3-Layer System Stack",
-    desc: "Interface, AI Engine & Backend orchestration",
-    href: "/#architecture-stack",
-    icon: ShieldCheck,
-  },
-];
-
-const COURSES_MENU: DropdownItem[] = [
-  {
-    label: "Silan Academy",
-    desc: "Java Full Stack, Agentic AI, Python & DSA",
-    href: "/academy",
-    icon: GraduationCap,
-  },
-  {
-    label: "Applied Internships",
-    desc: "Project-based industry cohorts & live repos",
-    href: "/academy#internships",
-    icon: BookOpen,
   },
 ];
 
@@ -147,6 +133,7 @@ export function Navbar() {
   const renderDropdown = (
     keyName: string,
     label: string,
+    hrefOverview: string,
     items: DropdownItem[],
     activePath: boolean
   ) => (
@@ -154,24 +141,25 @@ export function Navbar() {
       className="relative"
       onMouseEnter={() => setOpenMenu(keyName)}
     >
-      <button
-        type="button"
-        onClick={() => setOpenMenu(openMenu === keyName ? null : keyName)}
-        className={cn(
-          "inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-[15px] font-normal transition-colors xl:px-3",
-          openMenu === keyName || activePath
-            ? "text-white"
-            : "text-slate-300 hover:text-white"
-        )}
-      >
-        {label}
-        <ChevronDown
+      <div className="inline-flex items-center">
+        <Link
+          href={hrefOverview}
           className={cn(
-            "h-3 w-3 text-slate-400 transition-transform duration-200",
-            openMenu === keyName && "rotate-180 text-white"
+            "inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-[15px] font-normal transition-colors xl:px-3",
+            openMenu === keyName || activePath
+              ? "text-white"
+              : "text-slate-300 hover:text-white"
           )}
-        />
-      </button>
+        >
+          {label}
+          <ChevronDown
+            className={cn(
+              "h-3 w-3 text-slate-400 transition-transform duration-200",
+              openMenu === keyName && "rotate-180 text-white"
+            )}
+          />
+        </Link>
+      </div>
 
       <AnimatePresence>
         {openMenu === keyName && (
@@ -180,7 +168,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.98 }}
             transition={{ duration: 0.16 }}
-            className="glass-panel absolute left-0 top-full mt-2 w-72 rounded-xl p-2 shadow-[0_24px_50px_-12px_rgba(0,0,0,0.85)]"
+            className="glass-panel absolute left-0 top-full mt-2 w-80 rounded-xl p-2 shadow-[0_24px_50px_-12px_rgba(0,0,0,0.85)]"
           >
             {items.map((item) => {
               const Icon = item.icon;
@@ -225,62 +213,70 @@ export function Navbar() {
           <SilanLogo />
         </Link>
 
-        {/* Full CodeMate + Silan Navigation aligned cleanly right */}
+        {/* CodeMate-style Navigation: Company, Products, Services, Internship, Blog (external), Academy */}
         <div className="hidden items-center gap-3 lg:flex">
           <nav
             className="flex items-center gap-1 xl:gap-1.5"
             aria-label="Main Navigation"
           >
-          {renderDropdown("company", "Company", COMPANY_MENU, pathname === "/about")}
-          {renderDropdown("courses", "Courses", COURSES_MENU, pathname === "/academy")}
-          {renderDropdown("projects", "Projects", PROJECTS_MENU, pathname === "/work")}
-          {renderDropdown("services", "Services", SERVICES_MENU, pathname === "/solutions")}
-
-          <Link
-            href="/academy#internships"
-            className="whitespace-nowrap rounded-lg px-2.5 py-2 text-[15px] font-normal text-slate-300 transition-colors hover:text-white xl:px-3"
-          >
-            Internship
-          </Link>
-
-          <Link
-            href="/blog"
-            className={cn(
-              "whitespace-nowrap rounded-lg px-2.5 py-2 text-[15px] font-normal transition-colors xl:px-3",
-              pathname === "/blog"
-                ? "text-white"
-                : "text-slate-300 hover:text-white"
+            {renderDropdown(
+              "company",
+              "Company",
+              "/about",
+              COMPANY_MENU,
+              pathname === "/about" || pathname === "/careers"
             )}
-          >
-            Blog
-          </Link>
-
-          <Link
-            href="/research"
-            className={cn(
-              "whitespace-nowrap rounded-lg px-2.5 py-2 text-[15px] font-normal transition-colors xl:px-3",
-              pathname === "/research"
-                ? "text-white"
-                : "text-slate-300 hover:text-white"
+            {renderDropdown(
+              "products",
+              "Products",
+              "/products",
+              PRODUCTS_MENU,
+              pathname.startsWith("/products")
             )}
-          >
-            Research
-          </Link>
-
-          <Link
-            href="/clients"
-            className={cn(
-              "whitespace-nowrap rounded-lg px-2.5 py-2 text-[15px] font-normal transition-colors xl:px-3",
-              pathname === "/clients"
-                ? "text-white"
-                : "text-slate-300 hover:text-white"
+            {renderDropdown(
+              "services",
+              "Services",
+              "/solutions",
+              SERVICES_MENU,
+              pathname === "/solutions" || pathname.startsWith("/services")
             )}
-          >
-            Clients
-          </Link>
+
+            <Link
+              href="/internship"
+              className={cn(
+                "whitespace-nowrap rounded-lg px-2.5 py-2 text-[15px] font-normal transition-colors xl:px-3",
+                pathname === "/internship"
+                  ? "text-white"
+                  : "text-slate-300 hover:text-white"
+              )}
+            >
+              Internship
+            </Link>
+
+            <a
+              href={COMPANY_INFO.social.blog}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-[15px] font-normal text-slate-300 transition-colors hover:text-white xl:px-3"
+            >
+              Blog
+              <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
+            </a>
+
+            <Link
+              href="/academy"
+              className={cn(
+                "whitespace-nowrap rounded-lg px-2.5 py-2 text-[15px] font-medium transition-colors xl:px-3",
+                pathname === "/academy"
+                  ? "text-cyan-300"
+                  : "text-slate-200 hover:text-cyan-300"
+              )}
+            >
+              Academy
+            </Link>
           </nav>
 
-          {/* Right Controls: Starry Night Toggle + CodeMate White Contact Us Button */}
+          {/* Right Controls: Starry Night Toggle + Contact Us */}
           <div className="flex shrink-0 items-center gap-3 pl-1">
             <ThemeToggle />
             <Link
@@ -320,28 +316,61 @@ export function Navbar() {
             className="overflow-hidden border-t border-white/[0.08] bg-[#0B0C10]/98 px-5 py-4 backdrop-blur-xl lg:hidden"
           >
             <nav className="grid grid-cols-2 gap-1.5">
-              {[
-                { href: "/about", label: "Company" },
-                { href: "/solutions", label: "Services" },
-                { href: "/work", label: "Projects" },
-                { href: "/academy", label: "Courses" },
-                { href: "/academy#internships", label: "Internship" },
-                { href: "/blog", label: "Blog" },
-                { href: "/research", label: "Research" },
-                { href: "/clients", label: "Clients" },
-              ].map((link) => (
-                <Link
-                  key={link.href + link.label}
-                  href={link.href}
-                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/[0.05]"
-                >
-                  {link.label}
-                </Link>
-              ))}
+              <Link
+                href="/about"
+                className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/[0.05]"
+              >
+                About Us
+              </Link>
+              <Link
+                href="/careers"
+                className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/[0.05]"
+              >
+                Careers
+              </Link>
+              <Link
+                href="/products"
+                className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/[0.05]"
+              >
+                Products
+              </Link>
+              <Link
+                href="/solutions"
+                className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/[0.05]"
+              >
+                Services
+              </Link>
+              <Link
+                href="/internship"
+                className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/[0.05]"
+              >
+                Internship
+              </Link>
+              <a
+                href={COMPANY_INFO.social.blog}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/[0.05]"
+              >
+                Blog
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+              <Link
+                href="/academy"
+                className="rounded-lg px-3 py-2.5 text-sm font-medium text-cyan-300 hover:bg-white/[0.05]"
+              >
+                Academy
+              </Link>
+              <Link
+                href="/work"
+                className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/[0.05]"
+              >
+                Deployments
+              </Link>
             </nav>
             <Link
               href="/contact"
-              className="mt-3 block rounded-lg bg-white px-4 py-2.5 text-center text-sm font-semibold text-[#090A0C]"
+              className="btn-contrast mt-3 block rounded-lg bg-white px-4 py-2.5 text-center text-sm font-semibold text-[#090A0C]"
             >
               Contact Us
             </Link>

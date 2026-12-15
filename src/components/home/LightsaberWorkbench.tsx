@@ -8,19 +8,19 @@ import {
   useTransform,
 } from "framer-motion";
 import {
+  Activity,
   CheckCircle2,
   Cpu,
   Layers,
   ShieldCheck,
   Terminal,
-  Zap,
 } from "lucide-react";
 import { HERO_CONSOLE_MODULES } from "@/data/silan-data";
 import { cn } from "@/lib/utils";
 
 const TAB_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
-  fintech: Zap,
   "agentic-ai": Cpu,
+  hospital: Activity,
   "enterprise-web": Layers,
   "cloud-sec": ShieldCheck,
 };

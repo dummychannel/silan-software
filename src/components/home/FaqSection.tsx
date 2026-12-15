@@ -13,34 +13,34 @@ interface FaqItem {
 
 const FAQS: FaqItem[] = [
   {
-    tag: "SOFTWARE ENGINEERING",
-    question: "What core software engineering services does Silan Software deliver?",
+    tag: "AGENTIC AI",
+    question: "What makes Silan Software an Agentic AI and software company?",
     answer:
-      "Silan Software Pvt. Ltd. designs and ships custom enterprise web platforms (Java Spring Boot, Next.js, TypeScript, MERN), LangGraph Agentic AI & private RAG systems, high-throughput fintech payment rails (Pay-In, Payout, POS bridges), and Cloud DevSecOps infrastructure.",
+      "Silan Software Pvt. Ltd. engineers autonomous multi-agent workflows (LangGraph & LangChain), private enterprise RAG systems, and custom web, mobile, and enterprise applications powered by Java Spring Boot, Next.js, and TypeScript.",
   },
   {
-    tag: "AGENTIC AI & RAG",
+    tag: "PRODUCTS",
+    question: "What ready-to-deploy software products does Silan offer?",
+    answer:
+      "We build and deploy three flagship enterprise platforms: Hospital Management & Automation (OPD/IPD, EMR, pharmacy & AI triage), Asset Management (QR tracking, custody audits & maintenance), and Attendance Management (biometric, geo-fenced mobile check-ins & shift rosters).",
+  },
+  {
+    tag: "AI PRIVACY",
     question: "How do you keep enterprise RAG and AI agents private and accurate?",
     answer:
-      "We deploy hybrid semantic + lexical retrieval (pgvector + BM25) with strict tenant ACL metadata filtering so models only access authorized documents. LangGraph tool calls are guarded by deterministic schema validation, citation checks, and optional human-in-the-loop approvals.",
-  },
-  {
-    tag: "FINTECH RAILS",
-    question: "How does Silan engineer zero-drift payment and POS systems?",
-    answer:
-      "Our fintech backends enforce idempotency keys, distributed Redis locks, ACID serializable double-entry PostgreSQL ledgers, and automated dead-letter webhook replay—delivering sub-20ms p99 commits and automated T+0/T+1 reconciliation.",
+      "We deploy hybrid semantic + lexical retrieval (pgvector + BM25) with strict tenant ACL metadata filtering so models only access authorized documents. LangGraph tool calls are guarded by deterministic schema validation, citation checks, and human-in-the-loop approvals.",
   },
   {
     tag: "ENGAGEMENT",
     question: "What engagement models and timelines do you support?",
     answer:
-      "Clients partner with us via Dedicated Engineering Squads, Fixed-Scope Milestone Builds (4–12 weeks), or 2-Week Architecture & Security Audits. Every engagement begins with a concrete 48-hour technical blueprint.",
+      "Clients partner with us via Dedicated Engineering Squads, Fixed-Scope Product Builds (4–12 weeks), or 2-Week Architecture & Security Audits. Every engagement begins with a concrete 48-hour technical blueprint.",
   },
   {
-    tag: "ACADEMY",
-    question: "Does Silan Software still run technical training and internships?",
+    tag: "ACADEMY & INTERNSHIP",
+    question: "How do Silan Academy and Internship programs work?",
     answer:
-      "Yes. Alongside our primary enterprise software and AI delivery practice, Silan Academy partners with universities across India to run applied cohorts and project internships in Java Full Stack, Agentic AI, Python, and DSA.",
+      "Silan Academy provides visual, step-by-step computer science, Java Full Stack, Python, and Agentic AI learning tracks, while our dedicated Internship program pairs learners with mentors on live production repositories.",
   },
 ];
 
@@ -83,7 +83,7 @@ export function FaqSection() {
             Frequently Asked Questions
           </span>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Answers on architecture, security &amp; delivery.
+            Answers on Agentic AI, products &amp; delivery.
           </h2>
         </motion.div>
 

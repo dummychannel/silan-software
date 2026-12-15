@@ -3,22 +3,22 @@
 import { motion } from "framer-motion";
 
 const TECH_CAPABILITIES = [
+  "Agentic AI & LangGraph",
+  "Hospital Management & Automation",
+  "Enterprise Asset Management",
+  "Biometric & Geo Attendance",
   "Java 21 & Spring Boot",
   "Next.js & TypeScript",
-  "LangGraph & Agentic AI",
   "Retrieval-Augmented Generation",
-  "Pay-In / Payout / POS Rails",
-  "Microservices & Kafka",
   "Kubernetes & AWS Cloud",
   "PostgreSQL & pgvector",
-  "OWASP Security Testing",
 ];
 
 const METRICS = [
   { value: "2020", label: "Incorporated in India" },
   { value: "99.98%", label: "Production SLA Target" },
-  { value: "4 Core", label: "Engineering Practices" },
-  { value: "End-to-End", label: "Architecture to Ops" },
+  { value: "3 Suites", label: "Flagship Software Products" },
+  { value: "End-to-End", label: "Agentic AI to Cloud Ops" },
 ];
 
 export function TrustStrip() {

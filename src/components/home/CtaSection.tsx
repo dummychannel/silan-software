@@ -36,9 +36,9 @@ const DIAL_PHASES: DialPhase[] = [
     step: "02",
     label: "Architect",
     angle: 45,
-    metric: "18ms Target",
+    metric: "98.6% Grounded",
     detail:
-      "Java Spring Boot microservices, LangGraph RAG topology, and fintech ledger invariants.",
+      "LangGraph agent workflows, Java Spring Boot microservices, and resilient data schemas.",
   },
   {
     id: "ship",
@@ -311,10 +311,10 @@ export function CtaSection() {
               </Link>
 
               <Link
-                href="/solutions"
+                href="/products"
                 className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-blue-400/50 hover:bg-white/[0.08]"
               >
-                Explore Solutions
+                Explore Products
               </Link>
             </div>
 

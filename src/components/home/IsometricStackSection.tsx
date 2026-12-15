@@ -33,9 +33,9 @@ const STACK_LAYERS: StackLayer[] = [
   {
     id: "backend",
     pill: "Backend & data",
-    title: "03 / Resilient Backend & Fintech Core",
+    title: "03 / Resilient Backend & Product Core",
     subtitle:
-      "Java 21 Spring Boot microservices, ACID double-entry ledgers, POS bridges, and zero-downtime Kubernetes infrastructure.",
+      "Java 21 Spring Boot microservices, hospital EMR workflows, asset custody pipelines, and zero-downtime Kubernetes infrastructure.",
     stack: ["Java 21", "Spring Boot", "PostgreSQL", "Kafka & Redis"],
   },
 ];
@@ -216,7 +216,7 @@ export function IsometricStackSection() {
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-400">
                 Every Silan system unifies crisp TypeScript interfaces,
-                grounded AI intelligence, and transactional Java/fintech
+                grounded AI intelligence, and scalable Java &amp; cloud
                 backends—hardened end-to-end.
               </p>
             </div>

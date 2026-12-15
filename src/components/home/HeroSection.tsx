@@ -4,7 +4,6 @@ import { useRef } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, ChevronRight } from "lucide-react";
-import { HeroOrbitalAircraft } from "@/components/home/HeroOrbitalAircraft";
 
 export function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
@@ -39,20 +38,17 @@ export function HeroSection() {
         className="pointer-events-none absolute -right-24 top-1/2 h-52 w-[58%] -translate-y-1/2 rotate-[18deg] bg-[linear-gradient(270deg,rgba(59,130,246,0.44)_0%,rgba(34,211,238,0.14)_55%,transparent_100%)] blur-2xl"
       />
 
-      {/* Bottom-left CodeMate ambient blue flare + top-center cosmic wash */}
+      {/* Bottom-left ambient blue flare */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-20 left-0 h-72 w-[480px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(37,99,235,0.28)_0%,transparent_72%)] blur-2xl"
       />
 
-      {/* Revolving Transparent Blueprint Aircraft around the Hero */}
-      <HeroOrbitalAircraft />
-
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
         className="relative z-10 mx-auto max-w-5xl px-6 sm:px-8"
       >
-        {/* Centered CodeMate-style Announcement Pill */}
+        {/* Centered Announcement Pill */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -60,20 +56,24 @@ export function HeroSection() {
           className="mb-10 flex justify-center sm:mb-12"
         >
           <Link
-            href="/solutions"
+            href="/products"
             className="group inline-flex items-center gap-3 rounded-lg border border-slate-200 bg-white/90 px-3.5 py-1.5 text-xs text-slate-700 backdrop-blur-md transition-colors hover:border-amber-400/50 dark:border-white/[0.12] dark:bg-[#0C0E14]/85 dark:text-slate-300"
           >
             <span className="btn-contrast rounded bg-slate-900 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white dark:bg-white dark:text-[#090A0C]">
-              Enterprise
+              Agentic AI
             </span>
             <span>
-              Custom Software, <strong className="text-slate-900 dark:text-white">Agentic AI</strong> &amp; Fintech Rails
+              Enterprise Software,{" "}
+              <strong className="text-slate-900 dark:text-white">
+                Hospital Automation
+              </strong>{" "}
+              &amp; Intelligent Ops
             </span>
             <ChevronRight className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </motion.div>
 
-        {/* Striking Huly + CodeMate Hero Typography */}
+        {/* Striking Hero Typography */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -81,16 +81,17 @@ export function HeroSection() {
           className="mx-auto max-w-4xl text-center"
         >
           <h1 className="font-display text-4xl font-bold tracking-[-0.038em] text-slate-950 dark:text-white sm:text-6xl lg:text-[68px] lg:leading-[1.04]">
-            Enterprise Software for{" "}
+            Agentic AI &amp;{" "}
             <span className="bg-gradient-to-r from-amber-600 via-blue-700 to-indigo-700 bg-clip-text text-transparent dark:from-amber-200 dark:via-white dark:to-cyan-300">
-              Intelligent Systems.
-            </span>
+              Enterprise Software
+            </span>{" "}
+            Built to Scale.
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-xl sm:leading-relaxed">
-            Build and ship faster with resilient Java &amp; Next.js platforms,
-            LangGraph Agentic AI workflows, and high-throughput fintech payment
-            rails under your control.
+            Build and ship faster with autonomous LangGraph Agentic AI
+            workflows, custom Java &amp; Next.js applications, and intelligent
+            Hospital, Asset &amp; Attendance management platforms.
           </p>
 
           <div className="mt-6 flex justify-center">
@@ -106,7 +107,7 @@ export function HeroSection() {
             </a>
           </div>
 
-          {/* Huly Warm-Flare Pill + Sleek Dark Outline CTA */}
+          {/* Dual Pill CTAs */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
@@ -116,16 +117,16 @@ export function HeroSection() {
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <Link
-              href="/solutions"
+              href="/products"
               className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white/80 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-slate-900 transition-colors hover:border-blue-500/60 dark:border-white/15 dark:bg-white/[0.04] dark:text-white dark:hover:border-blue-400/50 dark:hover:bg-white/[0.08]"
             >
-              Explore Solutions
+              Explore Products
             </Link>
           </div>
         </motion.div>
       </motion.div>
 
-      {/* Signature Huly Luminous Vertical Laser Drop connecting straight into the Lightsaber Workbench */}
+      {/* Signature Huly Luminous Vertical Laser Drop */}
       <div
         aria-hidden="true"
         className="relative z-10 mx-auto mt-10 flex w-full max-w-2xl items-end justify-center"

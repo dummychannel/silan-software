@@ -9,9 +9,9 @@ import { cn } from "@/lib/utils";
 
 const CATEGORIES: Array<"All" | CaseStudy["category"]> = [
   "All",
-  "Fintech",
+  "Hospital Automation",
   "Agentic AI",
-  "Enterprise",
+  "Asset & Ops",
   "Cloud",
 ];
 
@@ -25,22 +25,21 @@ export default function WorkPage() {
 
   return (
     <div className="bg-transparent pt-32 pb-24">
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="max-w-3xl">
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">
-            Selected Engineering Work
+            Production Deployments
           </span>
           <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            Systems built for reliability, speed, and measurable ROI.
+            Systems built for reliability, intelligence, and measurable ROI.
           </h1>
           <p className="mt-4 text-base leading-relaxed text-slate-300">
             Representative architectures and domain implementations delivered by
-            Silan Software across financial infrastructure, AI automation, and
-            enterprise platforms.
+            Silan Software across hospital automation, Agentic AI, asset &amp;
+            attendance ops, and cloud platforms.
           </p>
         </div>
 
-        {/* Filter Bar */}
         <div className="mt-10 flex flex-wrap gap-2">
           {CATEGORIES.map((category) => (
             <button
@@ -130,7 +129,7 @@ export default function WorkPage() {
           </div>
           <Link
             href="/contact"
-            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-3 text-sm font-semibold text-white"
+            className="btn-contrast inline-flex shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#090A0C]"
           >
             Discuss Your System
             <ArrowRight className="h-4 w-4" />

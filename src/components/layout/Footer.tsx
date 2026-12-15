@@ -11,9 +11,9 @@ export function Footer() {
           <div className="space-y-4 lg:col-span-5">
             <SilanLogo />
             <p className="max-w-sm text-sm leading-relaxed text-slate-400">
-              {COMPANY_INFO.legalName} engineers mission-critical software platforms,
-              Agentic AI workflows, and high-throughput fintech systems from Bhubaneswar
-              for global teams.
+              {COMPANY_INFO.legalName} is an Agentic AI and enterprise software
+              company building autonomous workflows, healthcare automation, and
+              cloud platforms from Bhubaneswar.
             </p>
             <div className="space-y-2 pt-2 text-xs text-slate-400">
               <div className="flex items-start gap-2">
@@ -28,14 +28,14 @@ export function Footer() {
                 <Mail className="h-3.5 w-3.5 shrink-0 text-blue-400" />
                 <a
                   href={`mailto:${COMPANY_INFO.emails.general}`}
-                  className="hover:text-white transition-colors"
+                  className="transition-colors hover:text-white"
                 >
                   {COMPANY_INFO.emails.general}
                 </a>
                 <span className="text-slate-600">·</span>
                 <a
                   href={`mailto:${COMPANY_INFO.emails.careers}`}
-                  className="hover:text-white transition-colors"
+                  className="transition-colors hover:text-white"
                 >
                   {COMPANY_INFO.emails.careers}
                 </a>
@@ -46,27 +46,47 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
             <div>
               <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-slate-200">
-                Engineering
+                Products &amp; Services
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm">
                 <li>
-                  <Link href="/solutions#fintech" className="hover:text-white transition-colors">
-                    Fintech & Payment Rails
+                  <Link
+                    href="/products/hospital-management"
+                    className="transition-colors hover:text-white"
+                  >
+                    Hospital Management
                   </Link>
                 </li>
                 <li>
-                  <Link href="/solutions#agentic-ai" className="hover:text-white transition-colors">
-                    Agentic AI & RAG
+                  <Link
+                    href="/products/asset-management"
+                    className="transition-colors hover:text-white"
+                  >
+                    Asset Management
                   </Link>
                 </li>
                 <li>
-                  <Link href="/solutions#enterprise" className="hover:text-white transition-colors">
-                    Custom Enterprise Apps
+                  <Link
+                    href="/products/attendance-management"
+                    className="transition-colors hover:text-white"
+                  >
+                    Attendance Management
                   </Link>
                 </li>
                 <li>
-                  <Link href="/solutions#cloud" className="hover:text-white transition-colors">
-                    Cloud & DevSecOps
+                  <Link
+                    href="/services/agentic-ai-automation"
+                    className="transition-colors hover:text-white"
+                  >
+                    Agentic AI &amp; Automation
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/solutions"
+                    className="transition-colors hover:text-white"
+                  >
+                    All Services
                   </Link>
                 </li>
               </ul>
@@ -78,33 +98,28 @@ export function Footer() {
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm">
                 <li>
-                  <Link href="/work" className="hover:text-white transition-colors">
-                    Case Studies &amp; Projects
+                  <Link href="/about" className="transition-colors hover:text-white">
+                    About Us
                   </Link>
                 </li>
                 <li>
-                  <Link href="/about" className="hover:text-white transition-colors">
-                    About Silan
+                  <Link href="/careers" className="transition-colors hover:text-white">
+                    Careers
                   </Link>
                 </li>
                 <li>
-                  <Link href="/clients" className="hover:text-white transition-colors">
-                    Clients &amp; Partners
+                  <Link href="/internship" className="transition-colors hover:text-white">
+                    Internship
                   </Link>
                 </li>
                 <li>
-                  <Link href="/research" className="hover:text-white transition-colors">
-                    Research &amp; AI Lab
+                  <Link href="/academy" className="transition-colors hover:text-white">
+                    Academy
                   </Link>
                 </li>
                 <li>
-                  <Link href="/blog" className="hover:text-white transition-colors">
-                    Engineering Blog
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/academy" className="hover:text-white transition-colors">
-                    Academy &amp; Internships
+                  <Link href="/contact" className="transition-colors hover:text-white">
+                    Contact Us
                   </Link>
                 </li>
               </ul>
@@ -112,15 +127,26 @@ export function Footer() {
 
             <div>
               <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-slate-200">
-                Connect
+                Resources
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm">
+                <li>
+                  <a
+                    href={COMPANY_INFO.social.blog}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 transition-colors hover:text-white"
+                  >
+                    Blog
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </li>
                 <li>
                   <a
                     href={COMPANY_INFO.social.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1 transition-colors hover:text-white"
                   >
                     LinkedIn
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -129,17 +155,9 @@ export function Footer() {
                 <li>
                   <a
                     href={`mailto:${COMPANY_INFO.emails.general}`}
-                    className="hover:text-white transition-colors"
+                    className="transition-colors hover:text-white"
                   >
                     Architecture Desk
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={`mailto:${COMPANY_INFO.emails.careers}`}
-                    className="hover:text-white transition-colors"
-                  >
-                    Careers & Hiring
                   </a>
                 </li>
               </ul>

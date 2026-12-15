@@ -7,11 +7,12 @@ import { COMPANY_INFO } from "@/data/silan-data";
 import { cn } from "@/lib/utils";
 
 const SCOPE_OPTIONS = [
-  "Custom Software / SaaS",
   "Agentic AI & RAG",
-  "Fintech / Payment Rails",
-  "Cloud & DevSecOps",
-  "Academy / Internship",
+  "Hospital Management & Automation",
+  "Asset Management",
+  "Attendance Management",
+  "Custom Software / SaaS",
+  "Internship / Academy",
 ];
 
 function ContactFormContent() {

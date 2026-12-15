@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const dynamic = "force-static";
 
 export const alt =
-  "Silan Software — Enterprise Software, Agentic AI & Fintech Systems";
+  "Silan Software — Agentic AI & Enterprise Software Systems";
 export const size = {
   width: 1200,
   height: 630,
@@ -82,7 +82,7 @@ export default function OpenGraphImage() {
               fontWeight: 600,
             }}
           >
-            ENTERPRISE SYSTEMS
+            ENTERPRISE SYSTEMS &amp; AI
           </div>
         </div>
 
@@ -97,11 +97,10 @@ export default function OpenGraphImage() {
               color: "#FFFFFF",
             }}
           >
-            Enterprise Software for Intelligent Systems.
+            Agentic AI &amp; Enterprise Software Systems.
           </div>
           <div style={{ fontSize: 26, color: "#CBD5E1", lineHeight: 1.4 }}>
-            Custom Java &amp; Next.js Platforms · LangGraph Agentic AI · Fintech
-            Payment Rails
+            LangGraph Agentic AI · Hospital Automation · Asset &amp; Attendance Suites
           </div>
         </div>
 
