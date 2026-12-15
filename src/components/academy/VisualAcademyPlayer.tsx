@@ -6,39 +6,31 @@ import { Lightbulb, Pause, Play, RotateCcw, SkipForward } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type LangKey = "Java" | "Python" | "C++" | "TypeScript";
+type SceneId = "binary-search" | "linked-list" | "agentic-graph";
 
-interface VisualNode {
-  label: string;
-  value: string;
-  address?: string;
-  state?: "idle" | "active" | "found" | "dim";
-}
-
-interface VisualStep {
-  label: string;
-  activeLine: number;
-  nodes: VisualNode[];
-  pointerTag?: string;
-  traceNote: string;
-}
-
-interface VisualLesson {
-  id: string;
+interface LessonMeta {
+  id: SceneId;
   title: string;
   badge: string;
   complexity: string;
   hint: string;
+  stepCount: number;
   code: Record<LangKey, string[]>;
-  steps: VisualStep[];
+  steps: {
+    label: string;
+    activeLine: number;
+    traceNote: string;
+  }[];
 }
 
-const VISUAL_LESSONS: VisualLesson[] = [
+const LESSONS: LessonMeta[] = [
   {
     id: "binary-search",
-    title: "Binary Search Visualizer",
+    title: "2D Array & Binary Search",
     badge: "ALGORITHMS · O(log n)",
     complexity: "Time: O(log n) · Space: O(1)",
-    hint: "Compare the middle element mid = (low + high) / 2 with target 23 to discard half the array every step.",
+    hint: "Watch the 2D low, mid, and high pointer arrows slide across memory addresses as the left half is discarded.",
+    stepCount: 3,
     code: {
       Java: [
         "int mid = low + (high - low) / 2;",
@@ -67,116 +59,80 @@ const VISUAL_LESSONS: VisualLesson[] = [
     },
     steps: [
       {
-        label: "Step 1: Check mid index [2] = 16",
+        label: "Compare arr[mid=2] (16) < target (23)",
         activeLine: 0,
-        pointerTag: "low=0 · mid=2 · high=4 · target=23",
-        nodes: [
-          { label: "idx 0", value: "4", address: "0x100", state: "idle" },
-          { label: "idx 1", value: "11", address: "0x104", state: "idle" },
-          { label: "idx 2 (mid)", value: "16", address: "0x108", state: "active" },
-          { label: "idx 3", value: "23", address: "0x10C", state: "idle" },
-          { label: "idx 4", value: "42", address: "0x110", state: "idle" },
-        ],
-        traceNote: "arr[2] is 16 < 23, so indices 0..2 cannot hold target 23.",
+        traceNote: "low=0, mid=2, high=4. Since 16 < 23, indices 0..2 cannot contain 23.",
       },
       {
-        label: "Step 2: Shift low = mid + 1 (discard left half)",
+        label: "Slide low pointer to mid + 1 (index 3)",
         activeLine: 2,
-        pointerTag: "low=3 · mid=3 · high=4 · target=23",
-        nodes: [
-          { label: "idx 0", value: "4", address: "0x100", state: "dim" },
-          { label: "idx 1", value: "11", address: "0x104", state: "dim" },
-          { label: "idx 2", value: "16", address: "0x108", state: "dim" },
-          { label: "idx 3 (mid)", value: "23", address: "0x10C", state: "active" },
-          { label: "idx 4", value: "42", address: "0x110", state: "idle" },
-        ],
-        traceNote: "Search space shrinks by half; new mid = 3.",
+        traceNote: "Left subarray [4, 11, 16] eliminated in O(1); mid recalculates to index 3.",
       },
       {
-        label: "Step 3: Target 23 matched at index 3!",
+        label: "Match! arr[3] == 23 found",
         activeLine: 1,
-        pointerTag: "return 3 · 2 comparisons total",
-        nodes: [
-          { label: "idx 0", value: "4", address: "0x100", state: "dim" },
-          { label: "idx 1", value: "11", address: "0x104", state: "dim" },
-          { label: "idx 2", value: "16", address: "0x108", state: "dim" },
-          { label: "idx 3 (FOUND)", value: "23", address: "0x10C", state: "found" },
-          { label: "idx 4", value: "42", address: "0x110", state: "dim" },
-        ],
-        traceNote: "arr[3] == 23 matched! Found in O(log n) without scanning left half.",
+        traceNote: "Target 23 matched at memory address 0x10C in just 2 comparisons.",
       },
     ],
   },
   {
-    id: "stack-pointers",
-    title: "Stack & Memory Visualizer",
-    badge: "CORE DSA · MEMORY FRAMES",
-    complexity: "Time: O(n) · Stack Space: O(n)",
-    hint: "Each recursive call pushes a fresh stack frame with its own local variable n until n <= 1.",
+    id: "linked-list",
+    title: "2D Linked List & Pointers",
+    badge: "POINTERS · HEAP MEMORY",
+    complexity: "Insert Middle: O(1) after locate",
+    hint: "First point newNode.next to curr.next so the tail isn't lost, then rewire curr.next to newNode.",
+    stepCount: 3,
     code: {
       Java: [
-        "int factorial(int n) {",
-        "  if (n <= 1) return 1;",
-        "  return n * factorial(n - 1);",
-        "}",
+        "Node newNode = new Node(15);",
+        "newNode.next = curr.next;",
+        "curr.next = newNode;",
+        "// Chain: 10 -> 15 -> 30",
       ],
       Python: [
-        "def factorial(n: int) -> int:",
-        "  if n <= 1: return 1",
-        "  return n * factorial(n - 1)",
-        "# unwinds to 6",
+        "new_node = Node(15)",
+        "new_node.next = curr.next",
+        "curr.next = new_node",
+        "# Chain: 10 -> 15 -> 30",
       ],
       "C++": [
-        "int factorial(int n) {",
-        "  if (n <= 1) return 1;",
-        "  return n * factorial(n - 1);",
-        "}",
+        "Node* newNode = new Node(15);",
+        "newNode->next = curr->next;",
+        "curr->next = newNode;",
+        "// Chain: 10 -> 15 -> 30",
       ],
       TypeScript: [
-        "function factorial(n: number): number {",
-        "  if (n <= 1) return 1;",
-        "  return n * factorial(n - 1);",
-        "}",
+        "const newNode = new ListNode(15);",
+        "newNode.next = curr.next;",
+        "curr.next = newNode;",
+        "// Chain: 10 -> 15 -> 30",
       ],
     },
     steps: [
       {
-        label: "Push Stack Frame factorial(3)",
+        label: "Allocate newNode(15) at Heap 0x4B8",
         activeLine: 0,
-        pointerTag: "SP -> 0x7FF0",
-        nodes: [
-          { label: "Frame 1", value: "n = 3", address: "0x7FF0", state: "active" },
-        ],
-        traceNote: "Allocates Frame 1 on the call stack and pauses waiting for factorial(2).",
+        traceNote: "Heap allocates [15 | null] at 0x4B8 while curr points to [10 | 0x4D0].",
       },
       {
-        label: "Push Frame factorial(2) -> factorial(1)",
+        label: "Wire newNode.next -> [30] (0x4D0)",
+        activeLine: 1,
+        traceNote: "newNode.next copies curr.next (0x4D0) so node [30] remains reachable.",
+      },
+      {
+        label: "Rewire curr.next -> newNode (0x4B8)",
         activeLine: 2,
-        pointerTag: "SP -> 0x7FD0 (Base Case)",
-        nodes: [
-          { label: "Frame 1", value: "n = 3", address: "0x7FF0", state: "idle" },
-          { label: "Frame 2", value: "n = 2", address: "0x7FE0", state: "idle" },
-          { label: "Frame 3", value: "n = 1 -> 1", address: "0x7FD0", state: "active" },
-        ],
-        traceNote: "Base case n <= 1 hits in Frame 3 and returns 1 back up the stack.",
-      },
-      {
-        label: "Unwind Frames -> 3 × 2 × 1 = 6",
-        activeLine: 3,
-        pointerTag: "SP Popped · Result = 6",
-        nodes: [
-          { label: "Caller", value: "return 6", address: "0x7FF8", state: "found" },
-        ],
-        traceNote: "All child stack frames freed cleanly; final result 6 returned.",
+        traceNote: "Pointer swap complete: 10 (0x4A0) -> 15 (0x4B8) -> 30 (0x4D0).",
       },
     ],
   },
   {
     id: "agentic-graph",
-    title: "Agentic AI Pipeline Stepper",
+    title: "2D Agentic AI State Graph",
     badge: "AGENTIC AI · LANGGRAPH",
     complexity: "Hybrid RAG · Deterministic Guards",
-    hint: "Enforce tenant ACL metadata filtering before generation, then verify tool schemas via policy guard.",
+    hint: "Follow the animated 2D data packet flowing from Query through Hybrid Retrieval, Planner, and Policy Guard.",
+    stepCount: 3,
     code: {
       Python: [
         "ctx = pgvector.hybrid_search(query, acl)",
@@ -205,41 +161,312 @@ const VISUAL_LESSONS: VisualLesson[] = [
     },
     steps: [
       {
-        label: "01. Hybrid Vector Retrieval",
+        label: "01. Hybrid Retrieval Packet -> pgvector",
         activeLine: 0,
-        pointerTag: "pgvector + BM25 · Top-5",
-        nodes: [
-          { label: "pgvector", value: "ACL Filtered", address: "0.94 sim", state: "active" },
-          { label: "Planner", value: "Waiting", state: "idle" },
-          { label: "Guardrail", value: "Waiting", state: "idle" },
-        ],
-        traceNote: "Retrieves authorized knowledge chunks without leaking restricted records.",
+        traceNote: "Dense + BM25 search fetches top-5 tenant-ACL verified records (0.94 sim).",
       },
       {
-        label: "02. Stateful LangGraph Planning",
+        label: "02. Planner Synthesizes Tool Graph",
         activeLine: 1,
-        pointerTag: "2 Verified Tool Calls",
-        nodes: [
-          { label: "pgvector", value: "Grounded", state: "idle" },
-          { label: "Planner", value: "JSON Plan", address: "LangGraph", state: "active" },
-          { label: "Guardrail", value: "Pending", state: "idle" },
-        ],
-        traceNote: "Planner outputs deterministic typed actions for ERP / Hospital APIs.",
+        traceNote: "LangGraph node structures typed parameters from retrieved facts.",
       },
       {
-        label: "03. Guarded Execution & Citations",
+        label: "03. Guardrail Approves & Dispatches",
         activeLine: 3,
-        pointerTag: "0 Violations · Cited",
-        nodes: [
-          { label: "pgvector", value: "Grounded", state: "idle" },
-          { label: "Planner", value: "Validated", state: "idle" },
-          { label: "Guardrail", value: "Executed", address: "98.6% acc", state: "found" },
-        ],
-        traceNote: "Policy evaluator passes schema & RBAC checks before mutating records.",
+        traceNote: "Policy Guard verifies schema & permissions -> safe execution with citations.",
       },
     ],
   },
 ];
+
+const ARRAY_ITEMS = [
+  { idx: 0, val: 4, addr: "0x100" },
+  { idx: 1, val: 11, addr: "0x104" },
+  { idx: 2, val: 16, addr: "0x108" },
+  { idx: 3, val: 23, addr: "0x10C" },
+  { idx: 4, val: 42, addr: "0x110" },
+];
+
+function BinarySearch2D({ step }: { step: number }) {
+  // Cell centers at x = 80, 175, 270, 365, 460
+  const cellX = [80, 175, 270, 365, 460];
+  const lowIdx = step === 0 ? 0 : 3;
+  const midIdx = step === 0 ? 2 : 3;
+  const highIdx = 4;
+
+  return (
+    <svg viewBox="0 0 540 245" className="h-full w-full" aria-hidden="true">
+      {/* Memory header */}
+      <text x="32" y="28" fill="#94A3B8" fontSize="11" fontFamily="monospace">
+        ARRAY IN CONTIGUOUS RAM (TARGET = 23)
+      </text>
+
+      {/* Array Cells */}
+      {ARRAY_ITEMS.map((item, i) => {
+        const x = 35 + i * 95;
+        const isDim = step >= 1 && i < 3;
+        const isFound = step === 2 && i === 3;
+        const isMid = i === midIdx;
+
+        return (
+          <motion.g
+            key={item.idx}
+            animate={{ opacity: isDim ? 0.28 : 1 }}
+            transition={{ duration: 0.35 }}
+          >
+            <rect
+              x={x}
+              y={58}
+              width={82}
+              height={66}
+              rx={10}
+              fill={
+                isFound
+                  ? "rgba(16, 185, 129, 0.18)"
+                  : isMid
+                    ? "rgba(59, 130, 246, 0.18)"
+                    : "rgba(17, 19, 27, 0.95)"
+              }
+              stroke={
+                isFound
+                  ? "#34D399"
+                  : isMid
+                    ? "#38BDF8"
+                    : "rgba(255,255,255,0.12)"
+              }
+              strokeWidth={isMid || isFound ? 2 : 1.2}
+            />
+            <text
+              x={x + 41}
+              y={78}
+              textAnchor="middle"
+              fill="#64748B"
+              fontSize="10"
+              fontFamily="monospace"
+            >
+              [{item.idx}]
+            </text>
+            <text
+              x={x + 41}
+              y={104}
+              textAnchor="middle"
+              fill="#FFFFFF"
+              fontSize="20"
+              fontWeight="700"
+              fontFamily="monospace"
+            >
+              {item.val}
+            </text>
+            <text
+              x={x + 41}
+              y={140}
+              textAnchor="middle"
+              fill="#64748B"
+              fontSize="10"
+              fontFamily="monospace"
+            >
+              {item.addr}
+            </text>
+          </motion.g>
+        );
+      })}
+
+      {/* Animated Sliding LOW Pointer */}
+      <motion.g
+        animate={{ x: cellX[lowIdx] - 18 }}
+        transition={{ type: "spring", stiffness: 220, damping: 24 }}
+      >
+        <path d="M 10 175 L 10 152 M 4 159 L 10 151 L 16 159" stroke="#F59E0B" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="-12" y="179" width="44" height="22" rx="6" fill="rgba(245,158,11,0.16)" stroke="#F59E0B" strokeWidth="1" />
+        <text x="10" y="194" textAnchor="middle" fill="#FCD34D" fontSize="11" fontWeight="700" fontFamily="monospace">
+          low
+        </text>
+      </motion.g>
+
+      {/* Animated Sliding MID Pointer */}
+      <motion.g
+        animate={{ x: cellX[midIdx] + 10 }}
+        transition={{ type: "spring", stiffness: 220, damping: 24 }}
+      >
+        <path d="M 0 215 L 0 152 M -6 159 L 0 151 L 6 159" stroke="#22D3EE" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="-24" y="216" width="48" height="22" rx="6" fill="rgba(34,211,238,0.18)" stroke="#22D3EE" strokeWidth="1.2" />
+        <text x="0" y="231" textAnchor="middle" fill="#67E8F9" fontSize="11" fontWeight="700" fontFamily="monospace">
+          {step === 2 ? "FOUND" : "mid"}
+        </text>
+      </motion.g>
+
+      {/* HIGH Pointer */}
+      <g transform={`translate(${cellX[highIdx]}, 0)`}>
+        <path d="M 0 175 L 0 152 M -6 159 L 0 151 L 6 159" stroke="#818CF8" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="-22" y="179" width="44" height="22" rx="6" fill="rgba(129,140,248,0.16)" stroke="#818CF8" strokeWidth="1" />
+        <text x="0" y="194" textAnchor="middle" fill="#C7D2FE" fontSize="11" fontWeight="700" fontFamily="monospace">
+          high
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+function LinkedList2D({ step }: { step: number }) {
+  return (
+    <svg viewBox="0 0 540 245" className="h-full w-full" aria-hidden="true">
+      <defs>
+        <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE" />
+        </marker>
+        <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B" />
+        </marker>
+      </defs>
+
+      <text x="26" y="26" fill="#94A3B8" fontSize="11" fontFamily="monospace">
+        HEAP MEMORY · DYNAMIC POINTER REWIRING
+      </text>
+
+      {/* Node 1: [10 | next] at 0x4A0 */}
+      <g>
+        <rect x="30" y="54" width="118" height="58" rx="10" fill="#11131B" stroke="#3B82F6" strokeWidth="1.6" />
+        <line x1="90" y1="54" x2="90" y2="112" stroke="rgba(255,255,255,0.14)" strokeWidth="1" />
+        <text x="60" y="88" textAnchor="middle" fill="#FFFFFF" fontSize="18" fontWeight="700" fontFamily="monospace">10</text>
+        <text x="118" y="87" textAnchor="middle" fill="#67E8F9" fontSize="10" fontFamily="monospace">
+          {step === 2 ? "0x4B8" : "0x4D0"}
+        </text>
+        <text x="89" y="128" textAnchor="middle" fill="#64748B" fontSize="10" fontFamily="monospace">curr · 0x4A0</text>
+      </g>
+
+      {/* Node 3: [30 | NULL] at 0x4D0 */}
+      <g>
+        <rect x="376" y="54" width="124" height="58" rx="10" fill="#11131B" stroke="rgba(255,255,255,0.22)" strokeWidth="1.5" />
+        <line x1="438" y1="54" x2="438" y2="112" stroke="rgba(255,255,255,0.14)" strokeWidth="1" />
+        <text x="407" y="88" textAnchor="middle" fill="#FFFFFF" fontSize="18" fontWeight="700" fontFamily="monospace">30</text>
+        <text x="469" y="87" textAnchor="middle" fill="#94A3B8" fontSize="10" fontFamily="monospace">NULL</text>
+        <text x="438" y="128" textAnchor="middle" fill="#64748B" fontSize="10" fontFamily="monospace">tail · 0x4D0</text>
+      </g>
+
+      {/* New Node: [15 | next] at 0x4B8 rising smoothly into position */}
+      <motion.g
+        initial={false}
+        animate={{
+          y: step === 2 ? -96 : 0,
+        }}
+        transition={{ type: "spring", stiffness: 180, damping: 22 }}
+      >
+        <rect
+          x="202"
+          y="150"
+          width="124"
+          height="58"
+          rx="10"
+          fill="rgba(245, 158, 11, 0.14)"
+          stroke="#F59E0B"
+          strokeWidth="1.8"
+        />
+        <line x1="264" y1="150" x2="264" y2="208" stroke="rgba(255,255,255,0.14)" strokeWidth="1" />
+        <text x="233" y="184" textAnchor="middle" fill="#FFFFFF" fontSize="18" fontWeight="700" fontFamily="monospace">15</text>
+        <text x="295" y="183" textAnchor="middle" fill="#FCD34D" fontSize="10" fontFamily="monospace">
+          {step >= 1 ? "0x4D0" : "NULL"}
+        </text>
+        <text x="264" y="224" textAnchor="middle" fill="#FCD34D" fontSize="10" fontFamily="monospace">newNode · 0x4B8</text>
+      </motion.g>
+
+      {/* Old link curr -> 30 (fades out on step 2) */}
+      <motion.path
+        d="M 148 83 L 372 83"
+        stroke="#22D3EE"
+        strokeWidth="2"
+        strokeDasharray={step === 2 ? "4 4" : "0"}
+        markerEnd="url(#arrow-cyan)"
+        animate={{ opacity: step === 2 ? 0.12 : 0.9 }}
+        transition={{ duration: 0.35 }}
+      />
+
+      {/* Step 1+: newNode.next -> [30] */}
+      <motion.path
+        d={step === 2 ? "M 326 83 L 372 83" : "M 326 179 Q 360 179 406 116"}
+        fill="none"
+        stroke="#F59E0B"
+        strokeWidth="2.2"
+        markerEnd="url(#arrow-amber)"
+        initial={false}
+        animate={{ opacity: step >= 1 ? 1 : 0 }}
+        transition={{ duration: 0.35 }}
+      />
+
+      {/* Step 2: curr.next -> newNode */}
+      <motion.path
+        d="M 148 83 L 198 83"
+        fill="none"
+        stroke="#22D3EE"
+        strokeWidth="2.2"
+        markerEnd="url(#arrow-cyan)"
+        initial={false}
+        animate={{ opacity: step === 2 ? 1 : 0 }}
+        transition={{ duration: 0.35 }}
+      />
+    </svg>
+  );
+}
+
+function AgenticGraph2D({ step }: { step: number }) {
+  const nodes = [
+    { x: 92, y: 125, title: "Query", sub: "User ACL", active: step === 0 },
+    { x: 222, y: 74, title: "pgvector", sub: "Hybrid RAG", active: step === 0 },
+    { x: 356, y: 125, title: "LangGraph", sub: "Tool Plan", active: step === 1 },
+    { x: 465, y: 125, title: "Guardrail", sub: "Verified", active: step === 2 },
+  ];
+
+  // Animated 2D packet coordinates per step
+  const packetPos =
+    step === 0
+      ? { x: 222, y: 74 }
+      : step === 1
+        ? { x: 356, y: 125 }
+        : { x: 465, y: 125 };
+
+  return (
+    <svg viewBox="0 0 540 245" className="h-full w-full" aria-hidden="true">
+      <text x="26" y="26" fill="#94A3B8" fontSize="11" fontFamily="monospace">
+        2D EXECUTION GRAPH · STATEFUL AGENT SIGNAL
+      </text>
+
+      {/* Graph Edges */}
+      <path d="M 134 114 L 182 86" stroke="rgba(59,130,246,0.5)" strokeWidth="2" strokeDasharray="4 4" />
+      <path d="M 264 86 L 314 114" stroke="rgba(34,211,238,0.55)" strokeWidth="2" strokeDasharray="4 4" />
+      <path d="M 400 125 L 424 125" stroke="rgba(16,185,129,0.65)" strokeWidth="2" />
+      <path d="M 134 134 Q 230 198 318 142" fill="none" stroke="rgba(245,158,11,0.35)" strokeWidth="1.5" strokeDasharray="4 5" />
+
+      {/* Moving Glowing 2D Data Packet */}
+      <motion.circle
+        r="11"
+        fill="rgba(34, 211, 238, 0.25)"
+        stroke="#22D3EE"
+        strokeWidth="2"
+        animate={{ cx: packetPos.x, cy: packetPos.y }}
+        transition={{ type: "spring", stiffness: 180, damping: 20 }}
+      />
+
+      {/* Graph Nodes */}
+      {nodes.map((node) => (
+        <g key={node.title} transform={`translate(${node.x - 46}, ${node.y - 28})`}>
+          <rect
+            width="92"
+            height="56"
+            rx="12"
+            fill={node.active ? "rgba(59,130,246,0.22)" : "#11131B"}
+            stroke={node.active ? "#38BDF8" : "rgba(255,255,255,0.14)"}
+            strokeWidth={node.active ? 2 : 1.2}
+          />
+          <text x="46" y="25" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="700" fontFamily="monospace">
+            {node.title}
+          </text>
+          <text x="46" y="42" textAnchor="middle" fill="#67E8F9" fontSize="10" fontFamily="monospace">
+            {node.sub}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
 
 export function VisualAcademyPlayer() {
   const [lessonIdx, setLessonIdx] = useState(0);
@@ -248,7 +475,7 @@ export function VisualAcademyPlayer() {
   const [playing, setPlaying] = useState(true);
   const [showHint, setShowHint] = useState(false);
 
-  const lesson = VISUAL_LESSONS[lessonIdx];
+  const lesson = LESSONS[lessonIdx];
   const currentStep = lesson.steps[stepIdx] ?? lesson.steps[0];
   const codeLines = lesson.code[lang];
 
@@ -256,7 +483,7 @@ export function VisualAcademyPlayer() {
     if (!playing) return;
     const timer = setInterval(() => {
       setStepIdx((prev) => (prev + 1) % lesson.steps.length);
-    }, 2200);
+    }, 2400);
     return () => clearInterval(timer);
   }, [playing, lesson.steps.length]);
 
@@ -274,10 +501,10 @@ export function VisualAcademyPlayer() {
         className="lightsaber-border-mask pointer-events-none absolute inset-0 rounded-[20px] opacity-85"
       />
       <div className="relative z-10 overflow-hidden rounded-[19px] bg-[#0B0C10]">
-        {/* Top Controls matching Log2Base2 Visual Player */}
+        {/* Top Controls */}
         <div className="flex flex-col justify-between gap-3 border-b border-white/[0.08] bg-[#0E1016] px-5 py-3.5 lg:flex-row lg:items-center">
           <div className="flex flex-wrap items-center gap-2">
-            {VISUAL_LESSONS.map((item, idx) => (
+            {LESSONS.map((item, idx) => (
               <button
                 key={item.id}
                 type="button"
@@ -294,7 +521,7 @@ export function VisualAcademyPlayer() {
             ))}
           </div>
 
-          <div className="flex items-center gap-1 rounded-lg border border-white/[0.08] bg-black/50 p-1 self-start lg:self-auto">
+          <div className="flex items-center gap-1 self-start rounded-lg border border-white/[0.08] bg-black/50 p-1 lg:self-auto">
             {(["Java", "Python", "C++", "TypeScript"] as LangKey[]).map((l) => (
               <button
                 key={l}
@@ -314,7 +541,7 @@ export function VisualAcademyPlayer() {
         </div>
 
         <div className="grid gap-6 p-6 lg:grid-cols-12 lg:p-8">
-          {/* Left: Line-by-Line Code Walkthrough */}
+          {/* Left: Highlighted Code + Controls */}
           <div className="space-y-4 lg:col-span-5">
             <div className="flex items-center justify-between">
               <span className="font-mono text-[11px] text-amber-300">
@@ -356,7 +583,7 @@ export function VisualAcademyPlayer() {
                 ) : (
                   <>
                     <Play className="h-3.5 w-3.5" />
-                    Visualize
+                    Visualize 2D
                   </>
                 )}
               </button>
@@ -400,10 +627,10 @@ export function VisualAcademyPlayer() {
             )}
           </div>
 
-          {/* Right: Visual Memory Blocks & Execution Canvas */}
+          {/* Right: 2D Animated SVG Canvas */}
           <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#08090D] p-5 lg:col-span-7">
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-xs text-cyan-300">
                   {currentStep.label}
                 </span>
@@ -412,50 +639,21 @@ export function VisualAcademyPlayer() {
                 </span>
               </div>
 
-              {currentStep.pointerTag && (
-                <div className="mt-2 font-mono text-[11px] text-amber-300">
-                  ↳ {currentStep.pointerTag}
-                </div>
-              )}
-
-              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
-                {currentStep.nodes.map((node) => (
-                  <motion.div
-                    key={node.label}
-                    layout
-                    initial={{ opacity: 0.75, scale: 0.96 }}
-                    animate={{
-                      opacity: node.state === "dim" ? 0.35 : 1,
-                      scale: node.state === "active" || node.state === "found" ? 1.03 : 1,
-                    }}
-                    transition={{ duration: 0.22 }}
-                    className={cn(
-                      "rounded-xl border p-3.5 transition-all",
-                      node.state === "found"
-                        ? "border-emerald-400/70 bg-emerald-500/15 shadow-[0_0_24px_-6px_rgba(16,185,129,0.6)]"
-                        : node.state === "active"
-                          ? "border-cyan-400/65 bg-blue-500/18 shadow-[0_0_24px_-6px_rgba(34,211,238,0.55)]"
-                          : "border-white/[0.08] bg-[#11131B]"
-                    )}
-                  >
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                      {node.label}
-                    </div>
-                    <div className="mt-1.5 font-mono text-base font-bold text-white">
-                      {node.value}
-                    </div>
-                    {node.address && (
-                      <div className="mt-1 font-mono text-[9.5px] text-slate-500">
-                        {node.address}
-                      </div>
-                    )}
-                  </motion.div>
-                ))}
+              <div className="keep-dark h-[245px] w-full rounded-xl border border-white/[0.05] bg-[#06070A] p-2">
+                {lesson.id === "binary-search" && (
+                  <BinarySearch2D step={stepIdx} />
+                )}
+                {lesson.id === "linked-list" && (
+                  <LinkedList2D step={stepIdx} />
+                )}
+                {lesson.id === "agentic-graph" && (
+                  <AgenticGraph2D step={stepIdx} />
+                )}
               </div>
             </div>
 
-            <div className="mt-6 rounded-xl border border-white/[0.07] bg-white/[0.025] p-3.5 text-xs leading-relaxed text-slate-300">
-              <strong className="font-mono text-amber-300">MEMORY TRACE: </strong>
+            <div className="mt-4 rounded-xl border border-white/[0.07] bg-white/[0.025] p-3.5 text-xs leading-relaxed text-slate-300">
+              <strong className="font-mono text-amber-300">2D TRACE: </strong>
               {currentStep.traceNote}
             </div>
           </div>
