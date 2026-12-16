@@ -2,18 +2,29 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Clock, Cpu, Sparkles } from "lucide-react";
+import { ArrowRight, Clock, Cpu, Search, Sparkles } from "lucide-react";
 import { DSA_LESSONS } from "@/data/dsa-lessons";
 
 export function DsaTopicLibraryGrid() {
   const [filter, setFilter] = useState<"All" | "Data Structure" | "Algorithm">(
     "All"
   );
+  const [query, setQuery] = useState<string>("");
 
   const items = useMemo(() => {
-    if (filter === "All") return DSA_LESSONS;
-    return DSA_LESSONS.filter((lesson) => lesson.category === filter);
-  }, [filter]);
+    const q = query.trim().toLowerCase();
+    return DSA_LESSONS.filter((lesson) => {
+      const catOk = filter === "All" || lesson.category === filter;
+      if (!catOk) return false;
+      if (!q) return true;
+      return (
+        lesson.topic.toLowerCase().includes(q) ||
+        lesson.famousQuestion.toLowerCase().includes(q) ||
+        lesson.pattern.toLowerCase().includes(q) ||
+        lesson.keywords.some((kw) => kw.toLowerCase().includes(q))
+      );
+    });
+  }, [filter, query]);
 
   return (
     <section
@@ -35,21 +46,33 @@ export function DsaTopicLibraryGrid() {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          {(["All", "Data Structure", "Algorithm"] as const).map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              onClick={() => setFilter(tab)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                filter === tab
-                  ? "bg-blue-500 text-white shadow-sm"
-                  : "border border-white/15 bg-white/5 opacity-75 hover:opacity-100"
-              }`}
-            >
-              {tab === "All" ? `All (${DSA_LESSONS.length})` : `${tab}s`}
-            </button>
-          ))}
+        <div className="flex flex-col gap-2.5 sm:items-end">
+          <div className="relative w-full sm:w-64">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 opacity-50" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search topic or problem..."
+              className="w-full rounded-full border border-white/15 bg-white/5 py-1.5 pl-9 pr-3 text-xs placeholder:opacity-55 focus:border-blue-400/60 focus:outline-none"
+            />
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {(["All", "Data Structure", "Algorithm"] as const).map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setFilter(tab)}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                  filter === tab
+                    ? "bg-blue-500 text-white shadow-sm"
+                    : "border border-white/15 bg-white/5 opacity-75 hover:opacity-100"
+                }`}
+              >
+                {tab === "All" ? `All (${DSA_LESSONS.length})` : `${tab}s`}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
