@@ -357,7 +357,7 @@ export function Navbar() {
               </a>
               <Link
                 href="/academy"
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-cyan-300 hover:bg-white/[0.05]"
+                className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/[0.05]"
               >
                 Academy
               </Link>
