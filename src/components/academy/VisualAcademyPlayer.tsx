@@ -122,7 +122,7 @@ export function VisualAcademyPlayer({
                   : "border border-white/15 bg-white/5 text-white/75 hover:bg-white/10 hover:text-white"
               }`}
             >
-              {cat === "All" ? "All Topics (10)" : `${cat}s`}
+              {cat === "All" ? `All Topics (${DSA_LESSONS.length})` : `${cat}s`}
             </button>
           ))}
         </div>

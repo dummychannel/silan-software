@@ -10,7 +10,13 @@ export type VisualSceneKind =
   | "binary-search"
   | "bubble-sort"
   | "recursion-stack"
-  | "dp-stairs";
+  | "dp-stairs"
+  | "hashmap-buckets"
+  | "heap-topk"
+  | "trie-prefix"
+  | "sliding-window"
+  | "backtracking-subsets"
+  | "greedy-intervals";
 
 export interface DsaStep {
   label: string;
@@ -752,6 +758,462 @@ export const DSA_LESSONS: DsaLesson[] = [
         label: "Result: dp[5] = dp[4] + dp[3] = 8 Ways ✓",
         activeLine: 3,
         traceNote: "Eliminates exponential O(2^n) recursion down to linear O(n)!",
+      },
+    ],
+  },
+  {
+    slug: "hashmap-two-sum",
+    topic: "HashMap",
+    category: "Data Structure",
+    pattern: "Hash Bucket Lookup O(1)",
+    famousQuestion: "Two Sum (Unsorted Array HashMap Lookup)",
+    seoTitle: "HashMap 2D Visualizer: Hash Buckets & Unsorted Two Sum O(n)",
+    seoDescription:
+      "Understand HashMap hashing, bucket collisions, and O(1) complement lookup visually in 2D for the classic unsorted Two Sum interview problem.",
+    keywords: [
+      "HashMap 2D visual",
+      "Hash Table buckets animation",
+      "Two Sum HashMap O(n)",
+      "Hashing DSA",
+    ],
+    difficulty: "Core Interview",
+    timeComplexity: "O(n)",
+    spaceComplexity: "O(n)",
+    problemStatement:
+      "Given unsorted array [11, 2, 15, 7] and target = 9, map values into hash buckets so complement (target - x) is found in O(1) average time.",
+    hint: "Before inserting nums[i], compute need = target - nums[i] and check seen.containsKey(need) in O(1) expected time.",
+    edgeCases: [
+      "Reusing the same element twice (e.g. target = 6 on [3, 2, 4]) — check the map BEFORE inserting nums[i].",
+      "Hash collisions when multiple keys share (hash % cap) — resolved via chaining / balanced tree buckets.",
+      "Mutable object keys whose hashCode changes after insertion break bucket lookup.",
+    ],
+    followUp: {
+      question: "How does a HashMap handle load factor (0.75) and hash collisions?",
+      answer:
+        "When entries exceed 0.75 * capacity, HashMap doubles bucket capacity and rehashes keys. In Java 8+, if a single bucket exceeds 8 colliding nodes, its linked list converts into a balanced Red-Black Tree for O(log n) worst-case lookup.",
+    },
+    scene: "hashmap-buckets",
+    code: {
+      Java: [
+        "int need = target - nums[i];",
+        "if (seen.containsKey(need)) return new int[]{seen.get(need), i};",
+        "seen.put(nums[i], i);",
+        "// avg O(1) bucket lookup",
+      ],
+      Python: [
+        "need = target - nums[i]",
+        "if need in seen: return [seen[need], i]",
+        "seen[nums[i]] = i",
+        "# avg O(1) dict lookup",
+      ],
+      "C++": [
+        "int need = target - nums[i];",
+        "if (seen.count(need)) return {seen[need], i};",
+        "seen[nums[i]] = i;",
+        "// avg O(1) unordered_map",
+      ],
+      TypeScript: [
+        "const need = target - nums[i];",
+        "if (seen.has(need)) return [seen.get(need)!, i];",
+        "seen.set(nums[i], i);",
+        "// avg O(1) Map lookup",
+      ],
+    },
+    steps: [
+      {
+        label: "i=0 (val=11): need=-2 (miss) -> put 11 -> bucket[3]",
+        activeLine: 2,
+        traceNote: "11 % 4 = bucket 3. Target complement -2 not in map, so store {11: 0}.",
+      },
+      {
+        label: "i=1 (val=2): need=7 (miss) -> put 2 -> bucket[2]",
+        activeLine: 2,
+        traceNote: "2 % 4 = bucket 2. Store {2: 1}; i=2 stores {15: 2} in bucket 3.",
+      },
+      {
+        label: "i=3 (val=7): need=9-7=2 -> HIT bucket[2]! Return [1, 3]",
+        activeLine: 1,
+        traceNote: "Hash lookup jumps straight to bucket[2] in O(1): nums[1] + nums[3] = 2 + 7 = 9 ✓.",
+      },
+    ],
+  },
+  {
+    slug: "heap-kth-largest",
+    topic: "Heap / Priority Queue",
+    category: "Data Structure",
+    pattern: "Min-Heap of Size K (Top-K)",
+    famousQuestion: "Kth Largest Element in an Array (Min-Heap)",
+    seoTitle: "Heap & Priority Queue 2D Visualizer: Kth Largest Element",
+    seoDescription:
+      "Watch a binary Min-Heap bubble values up and maintain the top K largest elements in O(n log k) time with array index mapping.",
+    keywords: [
+      "Min Heap 2D visual",
+      "Priority Queue DSA",
+      "Kth Largest Element",
+      "Heapify animation",
+    ],
+    difficulty: "Core Interview",
+    timeComplexity: "O(n log k)",
+    spaceComplexity: "O(k)",
+    problemStatement:
+      "Maintain a Min-Heap of capacity k = 2 across stream [3, 2, 5, 6] so heap.peek() always yields the 2nd largest element (5).",
+    hint: "Keep a Min-Heap (not Max-Heap!) capped at size k: whenever size exceeds k, poll() evicts the smallest element so the top k largest remain.",
+    edgeCases: [
+      "k = 1 or k = nums.length — valid boundary inputs (largest vs minimum element).",
+      "Duplicate values like [5, 5, 6] with k = 2 must keep duplicates inside the heap -> 5.",
+      "Python's `heapq` only provides a Min-Heap natively (negate values for Max-Heap).",
+    ],
+    followUp: {
+      question: "Can Kth Largest be solved faster than O(n log k), and when is Heap still better?",
+      answer:
+        "Quickselect solves static arrays in O(n) average time (O(n²) worst case), whereas a size-k Min-Heap works cleanly on unbounded real-time data streams in O(k) memory.",
+    },
+    scene: "heap-topk",
+    code: {
+      Java: [
+        "minHeap.offer(num);",
+        "if (minHeap.size() > k) minHeap.poll();",
+        "// root holds kth largest",
+        "return minHeap.peek();",
+      ],
+      Python: [
+        "heapq.heappush(min_heap, num)",
+        "if len(min_heap) > k: heapq.heappop(min_heap)",
+        "# root holds kth largest",
+        "return min_heap[0]",
+      ],
+      "C++": [
+        "pq.push(num);",
+        "if (pq.size() > k) pq.pop();",
+        "// min-heap via greater<int>",
+        "return pq.top();",
+      ],
+      TypeScript: [
+        "minHeap.push(num);",
+        "if (minHeap.size() > k) minHeap.pop();",
+        "// root holds kth largest",
+        "return minHeap.peek();",
+      ],
+    },
+    steps: [
+      {
+        label: "Push 3 & 2 -> Heapify [root=2, child=3]",
+        activeLine: 0,
+        traceNote: "Size == k (2). Smaller root 2 bubbles to index 0.",
+      },
+      {
+        label: "Push 5 -> Size 3 > k -> Poll 2, Heap = [3, 5]",
+        activeLine: 1,
+        traceNote: "Evicted 2 (smallest). Current 2nd largest at root = 3.",
+      },
+      {
+        label: "Push 6 -> Poll 3 -> Min-Heap = [5, 6] -> Peek 5 ✓",
+        activeLine: 3,
+        traceNote: "Top 2 elements {5, 6} remain; minHeap.peek() returns 5.",
+      },
+    ],
+  },
+  {
+    slug: "trie-prefix-search",
+    topic: "Trie (Prefix Tree)",
+    category: "Data Structure",
+    pattern: "Character-Edge Prefix Tree",
+    famousQuestion: "Implement Trie (Insert & Prefix Search)",
+    seoTitle: "Trie (Prefix Tree) 2D Visualizer: Autocomplete & Prefix Search",
+    seoDescription:
+      "Visualize character-by-character Trie nodes, shared prefixes, and isEnd markers in 2D for autocomplete and word search interviews.",
+    keywords: [
+      "Trie 2D visualizer",
+      "Prefix Tree animation",
+      "Autocomplete Trie DSA",
+      "Implement Trie",
+    ],
+    difficulty: "Intermediate",
+    timeComplexity: "O(L)",
+    spaceComplexity: "O(N · L)",
+    problemStatement:
+      "Insert words \"cat\" and \"car\" into a Prefix Tree sharing prefix \"ca\", then distinguish startsWith(\"ca\") vs search(\"ca\").",
+    hint: "Each node stores child pointers (one per character) plus a boolean `isEnd` flag to tell true words apart from incomplete prefixes.",
+    edgeCases: [
+      "Prefix vs whole word: after inserting \"car\", `startsWith(\"ca\")` is true while `search(\"ca\")` must return false!",
+      "Word prefix of another word (inserting \"ca\" and \"car\") requires keeping `isEnd` per node.",
+      "Empty string query \"\" or uppercase/Unicode inputs (use Map<Character, TrieNode> if non-ASCII).",
+    ],
+    followUp: {
+      question: "When should you choose a Trie over a HashSet for storing strings?",
+      answer:
+        "Use a Trie when you need prefix queries (`startsWith`), autocomplete top-k suggestions, lexicographical ordering, or wildcard matching (`c.t`) without scanning the whole dictionary.",
+    },
+    scene: "trie-prefix",
+    code: {
+      Java: [
+        "for (char c : word.toCharArray()) {",
+        "  curr = curr.children.computeIfAbsent(c, k -> new Node());",
+        "} curr.isEnd = true;",
+        "return node != null && node.isEnd;",
+      ],
+      Python: [
+        "for ch in word:",
+        "  curr = curr.children.setdefault(ch, TrieNode())",
+        "curr.is_end = True",
+        "return node is not None and node.is_end",
+      ],
+      "C++": [
+        "for (char c : word) {",
+        "  if (!curr->next[c - 'a']) curr->next[c - 'a'] = new Node();",
+        "  curr = curr->next[c - 'a'];",
+        "} curr->isEnd = true;",
+      ],
+      TypeScript: [
+        "for (const ch of word) {",
+        "  curr = curr.children.get(ch) ?? curr.setChild(ch);",
+        "} curr.isEnd = true;",
+        "return Boolean(node?.isEnd);",
+      ],
+    },
+    steps: [
+      {
+        label: "Insert \"cat\" -> root -> c -> a -> t (isEnd=true)",
+        activeLine: 1,
+        traceNote: "Allocates path c -> a -> t and marks node 't' as a complete word.",
+      },
+      {
+        label: "Insert \"car\" -> Reuse c -> a, branch -> r (isEnd=true)",
+        activeLine: 2,
+        traceNote: "Shared prefix 'c->a' reuses existing nodes; only 'r' edge is added.",
+      },
+      {
+        label: "Query \"ca\": startsWith=true, search=false (isEnd=false)",
+        activeLine: 3,
+        traceNote: "Path c->a exists (startsWith=true), but a.isEnd is false -> not a full word.",
+      },
+    ],
+  },
+  {
+    slug: "sliding-window-max-sum",
+    topic: "Sliding Window",
+    category: "Algorithm",
+    pattern: "Contiguous Window Reuse O(1)/step",
+    famousQuestion: "Maximum Sum Subarray of Size K",
+    seoTitle: "Sliding Window 2D Visualizer: Max Sum Subarray of Size K",
+    seoDescription:
+      "See how a Sliding Window shifts across an array in O(n) by subtracting the outgoing left element and adding the incoming right element.",
+    keywords: [
+      "Sliding Window 2D visual",
+      "Max Sum Subarray size K",
+      "Sliding Window pattern",
+      "O(n) subarray algorithm",
+    ],
+    difficulty: "Beginner",
+    timeComplexity: "O(n)",
+    spaceComplexity: "O(1)",
+    problemStatement:
+      "Given [2, 1, 5, 1, 3, 2] and window size k = 3, find the maximum contiguous subarray sum without recomputing overlapping elements.",
+    hint: "Instead of summing k elements every shift (O(n·k)), slide in O(1): winSum += nums[R] - nums[L - 1].",
+    edgeCases: [
+      "Array length < k or k <= 0 — guard and return 0 / invalid early.",
+      "All negative numbers (e.g. [-4, -2, -7]) — initialize `maxSum = -Infinity` (or first window sum), never `0`!",
+      "Variable-length window variants require shrinking `L` inside a `while` loop while constraint is violated.",
+    ],
+    followUp: {
+      question: "How do you adapt Sliding Window when the window size is dynamic (Longest Substring Without Repeating Characters)?",
+      answer:
+        "Expand the right pointer `R`, track character counts/last indices in a HashMap, and advance `L = Math.max(L, lastSeen[ch] + 1)` whenever a duplicate enters the window.",
+    },
+    scene: "sliding-window",
+    code: {
+      Java: [
+        "winSum += nums[r];",
+        "if (r - l + 1 == k) {",
+        "  maxSum = Math.max(maxSum, winSum);",
+        "  winSum -= nums[l++];",
+      ],
+      Python: [
+        "win_sum += nums[r]",
+        "if r - l + 1 == k:",
+        "  max_sum = max(max_sum, win_sum)",
+        "  win_sum -= nums[l]; l += 1",
+      ],
+      "C++": [
+        "winSum += nums[r];",
+        "if (r - l + 1 == k) {",
+        "  maxSum = max(maxSum, winSum);",
+        "  winSum -= nums[l++];",
+      ],
+      TypeScript: [
+        "winSum += nums[r];",
+        "if (r - l + 1 === k) {",
+        "  maxSum = Math.max(maxSum, winSum);",
+        "  winSum -= nums[l++];",
+      ],
+    },
+    steps: [
+      {
+        label: "Window [0..2]: [2, 1, 5] -> sum = 8",
+        activeLine: 2,
+        traceNote: "Initial window of size k=3 totals 2 + 1 + 5 = 8 (best so far: 8).",
+      },
+      {
+        label: "Slide [1..3]: 8 - 2 + 1 = 7 -> Slide [2..4]: 7 - 1 + 3 = 9 ✓",
+        activeLine: 3,
+        traceNote: "Drops outgoing left nums[1]=1 and adds incoming nums[4]=3 -> new max = 9!",
+      },
+      {
+        label: "Slide [3..5]: 9 - 5 + 2 = 6 -> Max Sum = 9",
+        activeLine: 2,
+        traceNote: "Single O(n) pass finishes with global maximum 9 from [5, 1, 3].",
+      },
+    ],
+  },
+  {
+    slug: "backtracking-subsets",
+    topic: "Backtracking",
+    category: "Algorithm",
+    pattern: "Choose -> Explore -> Undo Tree",
+    famousQuestion: "Generate All Subsets (Power Set)",
+    seoTitle: "Backtracking 2D Visualizer: Decision Tree & Subsets Explained",
+    seoDescription:
+      "Watch Backtracking explore include/exclude branches in a 2D recursion decision tree and pop elements to restore state cleanly.",
+    keywords: [
+      "Backtracking 2D visual",
+      "Subsets Power Set",
+      "Decision Tree recursion",
+      "Choose Explore Undo",
+    ],
+    difficulty: "Intermediate",
+    timeComplexity: "O(n · 2ⁿ)",
+    spaceComplexity: "O(n)",
+    problemStatement:
+      "Generate all 2^n subsets of [1, 2] by branching Include vs Skip at each index and backtracking cleanly.",
+    hint: "Push nums[i] into current `path`, recurse to i + 1, then call `path.pop()` before exploring the next choice.",
+    edgeCases: [
+      "Pushing `path` by reference without cloning causes all saved subsets to mutate to `[]` at the end!",
+      "Empty input `[]` must still return `[[]]` (1 subset).",
+      "Duplicate numbers (Subsets II) require sorting first and skipping `i > start && nums[i] === nums[i - 1]`.",
+    ],
+    followUp: {
+      question: "Why is Subsets time complexity O(n · 2ⁿ) instead of O(2ⁿ)?",
+      answer:
+        "There are 2ⁿ distinct leaves/nodes in the decision tree, and copying each `path` array (average length n/2) into the final answer list adds an O(n) copy cost per subset.",
+    },
+    scene: "backtracking-subsets",
+    code: {
+      Java: [
+        "res.add(new ArrayList<>(path));",
+        "for (int i = start; i < nums.length; i++) {",
+        "  path.add(nums[i]); dfs(i + 1);",
+        "  path.remove(path.size() - 1);",
+      ],
+      Python: [
+        "res.append(path[:])",
+        "for i in range(start, len(nums)):",
+        "  path.append(nums[i]); dfs(i + 1)",
+        "  path.pop()",
+      ],
+      "C++": [
+        "res.push_back(path);",
+        "for (int i = start; i < nums.size(); i++) {",
+        "  path.push_back(nums[i]); dfs(i + 1);",
+        "  path.pop_back();",
+      ],
+      TypeScript: [
+        "res.push([...path]);",
+        "for (let i = start; i < nums.length; i++) {",
+        "  path.push(nums[i]); dfs(i + 1);",
+        "  path.pop();",
+      ],
+    },
+    steps: [
+      {
+        label: "Choose 1 -> Explore [1], then Choose 2 -> [1, 2]",
+        activeLine: 2,
+        traceNote: "Descends left branch recording [], [1], and [1, 2].",
+      },
+      {
+        label: "Undo (pop 2), pop 1 -> Return to []",
+        activeLine: 3,
+        traceNote: "Backtracks up the tree restoring `path` so sibling branches stay clean.",
+      },
+      {
+        label: "Choose 2 -> Explore [2] -> All 4 Subsets Found ✓",
+        activeLine: 0,
+        traceNote: "Collected full power set: [[], [1], [1, 2], [2]] in O(n · 2^n).",
+      },
+    ],
+  },
+  {
+    slug: "greedy-merge-intervals",
+    topic: "Greedy & Intervals",
+    category: "Algorithm",
+    pattern: "Sort + Local Greedy Merge",
+    famousQuestion: "Merge Overlapping Intervals",
+    seoTitle: "Greedy & Intervals 2D Visualizer: Merge Overlapping Intervals",
+    seoDescription:
+      "Visualize sorting intervals by start time and greedily merging overlapping timeline ranges in O(n log n).",
+    keywords: [
+      "Merge Intervals 2D visual",
+      "Greedy Algorithm animation",
+      "Calendar Intervals DSA",
+      "Greedy interview question",
+    ],
+    difficulty: "Core Interview",
+    timeComplexity: "O(n log n)",
+    spaceComplexity: "O(n)",
+    problemStatement:
+      "Given unsorted intervals [[1,3], [8,10], [2,6]], sort by start time and merge all overlapping ranges into [[1,6], [8,10]].",
+    hint: "After sorting by start, two intervals overlap iff `next.start <= lastMerged.end` — update `lastMerged.end = max(lastMerged.end, next.end)`.",
+    edgeCases: [
+      "Touch-point boundary `[1, 3]` and `[3, 6]` — inclusive overlap (`<=`) merges them into `[1, 6]`.",
+      "Completely contained interval `[1, 10]` followed by `[2, 5]` — always use `Math.max(last.end, curr.end)`, never overwrite blindly with `curr.end`!",
+      "Single interval or empty input list.",
+    ],
+    followUp: {
+      question: "How does sorting criteria change for Activity Selection / Non-Overlapping Intervals (minimum removals)?",
+      answer:
+        "In Merge Intervals you sort by START time; in Activity Selection / Non-Overlapping Intervals you greedily sort by earliest END time so the remaining timeline stays maximally open.",
+    },
+    scene: "greedy-intervals",
+    code: {
+      Java: [
+        "Arrays.sort(iv, (a, b) -> a[0] - b[0]);",
+        "if (curr[0] <= last[1])",
+        "  last[1] = Math.max(last[1], curr[1]);",
+        "else merged.add(curr);",
+      ],
+      Python: [
+        "iv.sort(key=lambda x: x[0])",
+        "if curr[0] <= merged[-1][1]:",
+        "  merged[-1][1] = max(merged[-1][1], curr[1])",
+        "else: merged.append(curr)",
+      ],
+      "C++": [
+        "sort(iv.begin(), iv.end());",
+        "if (curr[0] <= merged.back()[1])",
+        "  merged.back()[1] = max(merged.back()[1], curr[1]);",
+        "else merged.push_back(curr);",
+      ],
+      TypeScript: [
+        "iv.sort((a, b) => a[0] - b[0]);",
+        "if (curr[0] <= last[1])",
+        "  last[1] = Math.max(last[1], curr[1]);",
+        "else merged.push(curr);",
+      ],
+    },
+    steps: [
+      {
+        label: "Sort by Start -> [[1,3], [2,6], [8,10]]",
+        activeLine: 0,
+        traceNote: "Sorting brings potentially overlapping intervals adjacent in O(n log n).",
+      },
+      {
+        label: "2 <= 3 Overlap -> Merge [1,3] + [2,6] => [1,6]",
+        activeLine: 2,
+        traceNote: "Because 2 <= 3, greedily extend end = max(3, 6) = 6.",
+      },
+      {
+        label: "8 > 6 No Overlap -> Append [8,10] ✓",
+        activeLine: 3,
+        traceNote: "Disjoint interval starts new group -> Final: [[1,6], [8,10]].",
       },
     ],
   },

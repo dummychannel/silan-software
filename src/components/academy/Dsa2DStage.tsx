@@ -1116,6 +1116,663 @@ function DpStairsScene({ stepIndex }: { stepIndex: number }) {
   );
 }
 
+function HashMapBucketsScene({ stepIndex }: { stepIndex: number }) {
+  const nums = [11, 2, 15, 7];
+  const activeIdx = stepIndex === 0 ? 0 : stepIndex === 1 ? 1 : 3;
+
+  return (
+    <g>
+      <text x={24} y={28} fill="#94A3B8" fontSize={12} fontFamily="monospace">
+        nums = [11, 2, 15, 7]   target = 9   hash(key) = key % 4
+      </text>
+
+      {/* Input Array */}
+      {nums.map((val, idx) => {
+        const x = 28 + idx * 128;
+        const isCurr = idx === activeIdx;
+        const isHit = stepIndex === 2 && (idx === 1 || idx === 3);
+        return (
+          <g key={`${val}-${idx}`}>
+            <motion.rect
+              x={x}
+              y={44}
+              width={106}
+              height={44}
+              rx={10}
+              animate={{
+                fill: isHit
+                  ? "rgba(52, 211, 153, 0.2)"
+                  : isCurr
+                  ? "rgba(245, 158, 11, 0.2)"
+                  : "rgba(15, 23, 42, 0.8)",
+                stroke: isHit ? "#34D399" : isCurr ? "#F59E0B" : "#334155",
+              }}
+              transition={TRANSITION}
+              strokeWidth={1.6}
+            />
+            <text
+              x={x + 53}
+              y={71}
+              textAnchor="middle"
+              fill="#F8FAFC"
+              fontSize={16}
+              fontWeight={700}
+              fontFamily="monospace"
+            >
+              [{idx}] = {val}
+            </text>
+          </g>
+        );
+      })}
+
+      {/* 4 Hash Buckets */}
+      {[0, 1, 2, 3].map((b) => {
+        const y = 104 + b * 29;
+        const hitBucket = stepIndex === 2 && b === 2;
+        return (
+          <g key={b}>
+            <motion.rect
+              x={28}
+              y={y}
+              width={504}
+              height={24}
+              rx={6}
+              animate={{
+                fill: hitBucket
+                  ? "rgba(52, 211, 153, 0.16)"
+                  : "rgba(15, 23, 42, 0.85)",
+                stroke: hitBucket ? "#34D399" : "#334155",
+              }}
+              transition={TRANSITION}
+              strokeWidth={1.25}
+            />
+            <text
+              x={40}
+              y={y + 16}
+              fill="#60A5FA"
+              fontSize={11}
+              fontWeight={700}
+              fontFamily="monospace"
+            >
+              bucket[{b}]:
+            </text>
+            <text
+              x={132}
+              y={y + 16}
+              fill={hitBucket ? "#34D399" : "#E2E8F0"}
+              fontSize={11}
+              fontFamily="monospace"
+            >
+              {b === 0 && "(empty)"}
+              {b === 1 && "(empty)"}
+              {b === 2 &&
+                (stepIndex === 0
+                  ? "(empty)"
+                  : stepIndex === 1
+                  ? "{ 2 -> idx 1 }"
+                  : "{ 2 -> idx 1 }   <-- O(1) HIT for need=2!")}
+              {b === 3 &&
+                (stepIndex === 0
+                  ? "{ 11 -> idx 0 }"
+                  : "{ 11 -> idx 0 } -> { 15 -> idx 2 } (collision chain)")}
+            </text>
+          </g>
+        );
+      })}
+
+      <text
+        x={28}
+        y={240}
+        fill={stepIndex === 2 ? "#34D399" : "#CBD5E1"}
+        fontSize={12}
+        fontFamily="monospace"
+      >
+        {stepIndex === 0 && "i=0: 11 % 4 = bucket[3] -> stored {11: 0}"}
+        {stepIndex === 1 && "i=1..2: stored {2: 1} in bucket[2], chained {15: 2} in bucket[3]"}
+        {stepIndex === 2 && "i=3 (7): need = 9 - 7 = 2 -> O(1) hit in bucket[2] -> [1, 3]!"}
+      </text>
+    </g>
+  );
+}
+
+function HeapTopKScene({ stepIndex }: { stepIndex: number }) {
+  const heapArr =
+    stepIndex === 0 ? [2, 3] : stepIndex === 1 ? [3, 5] : [5, 6];
+
+  return (
+    <g>
+      <text x={24} y={30} fill="#94A3B8" fontSize={12} fontFamily="monospace">
+        Stream = [3, 2, 5, 6]   k = 2   Min-Heap Keeps Top-K Largest
+      </text>
+
+      {/* Edge root -> child */}
+      <line x1={185} y1={96} x2={120} y2={156} stroke="#334155" strokeWidth={2.5} />
+      <line x1={185} y1={96} x2={250} y2={156} stroke="#334155" strokeWidth={1.5} strokeDasharray="4 4" />
+
+      {/* Root Node (min = kth largest) */}
+      <motion.circle
+        cx={185}
+        cy={92}
+        r={26}
+        animate={{
+          fill:
+            stepIndex === 2
+              ? "rgba(52, 211, 153, 0.22)"
+              : "rgba(245, 158, 11, 0.22)",
+          stroke: stepIndex === 2 ? "#34D399" : "#F59E0B",
+        }}
+        transition={TRANSITION}
+        strokeWidth={2}
+      />
+      <text
+        x={185}
+        y={98}
+        textAnchor="middle"
+        fill="#F8FAFC"
+        fontSize={18}
+        fontWeight={700}
+        fontFamily="monospace"
+      >
+        {heapArr[0]}
+      </text>
+      <text
+        x={222}
+        y={84}
+        fill={stepIndex === 2 ? "#34D399" : "#FBBF24"}
+        fontSize={11}
+        fontWeight={700}
+        fontFamily="monospace"
+      >
+        root (peek)
+      </text>
+
+      {/* Left Child */}
+      <motion.circle
+        cx={120}
+        cy={158}
+        r={24}
+        animate={{
+          fill: "rgba(59, 130, 246, 0.2)",
+          stroke: "#3B82F6",
+        }}
+        transition={TRANSITION}
+        strokeWidth={2}
+      />
+      <text
+        x={120}
+        y={164}
+        textAnchor="middle"
+        fill="#F8FAFC"
+        fontSize={17}
+        fontWeight={700}
+        fontFamily="monospace"
+      >
+        {heapArr[1]}
+      </text>
+
+      {/* Empty Right Slot */}
+      <circle
+        cx={250}
+        cy={158}
+        r={22}
+        fill="rgba(15, 23, 42, 0.65)"
+        stroke="#334155"
+        strokeDasharray="4 4"
+      />
+      <text
+        x={250}
+        y={163}
+        textAnchor="middle"
+        fill="#64748B"
+        fontSize={12}
+        fontFamily="monospace"
+      >
+        cap=2
+      </text>
+
+      {/* Underlying Compact Array Box */}
+      <rect
+        x={328}
+        y={64}
+        width={204}
+        height={118}
+        rx={12}
+        fill="rgba(15, 23, 42, 0.9)"
+        stroke="#334155"
+      />
+      <text x={344} y={88} fill="#60A5FA" fontSize={11} fontFamily="monospace">
+        Heap Array Backing:
+      </text>
+      {heapArr.map((val, idx) => (
+        <g key={idx}>
+          <rect
+            x={344 + idx * 88}
+            y={102}
+            width={76}
+            height={44}
+            rx={8}
+            fill={idx === 0 ? "rgba(245, 158, 11, 0.16)" : "rgba(59, 130, 246, 0.16)"}
+            stroke={idx === 0 ? "#F59E0B" : "#3B82F6"}
+          />
+          <text
+            x={382 + idx * 88}
+            y={129}
+            textAnchor="middle"
+            fill="#F8FAFC"
+            fontSize={16}
+            fontWeight={700}
+            fontFamily="monospace"
+          >
+            {val}
+          </text>
+          <text
+            x={382 + idx * 88}
+            y={164}
+            textAnchor="middle"
+            fill="#64748B"
+            fontSize={10}
+            fontFamily="monospace"
+          >
+            idx [{idx}]
+          </text>
+        </g>
+      ))}
+
+      <text x={24} y={228} fill={stepIndex === 2 ? "#34D399" : "#CBD5E1"} fontSize={12} fontFamily="monospace">
+        {stepIndex === 0 && "Push 3 & 2 -> root=2 (smallest of top-2), child=3"}
+        {stepIndex === 1 && "Push 5 (size 3 > k) -> poll 2 -> Min-Heap holds [3, 5]"}
+        {stepIndex === 2 && "Push 6 -> poll 3 -> Min-Heap holds [5, 6] -> peek() = 5 ✓"}
+      </text>
+    </g>
+  );
+}
+
+function TriePrefixScene({ stepIndex }: { stepIndex: number }) {
+  return (
+    <g>
+      <text x={24} y={30} fill="#94A3B8" fontSize={12} fontFamily="monospace">
+        Trie (Prefix Tree)   words = [&quot;cat&quot;, &quot;car&quot;]   query(&quot;ca&quot;)
+      </text>
+
+      {/* Edges */}
+      <line x1={82} y1={120} x2={182} y2={120} stroke="#3B82F6" strokeWidth={2.5} />
+      <line x1={182} y1={120} x2={288} y2={120} stroke="#3B82F6" strokeWidth={2.5} />
+      <motion.line
+        x1={288}
+        y1={120}
+        x2={410}
+        y2={72}
+        animate={{ stroke: stepIndex === 0 ? "#34D399" : "#3B82F6" }}
+        transition={TRANSITION}
+        strokeWidth={2.5}
+      />
+      <motion.line
+        x1={288}
+        y1={120}
+        x2={410}
+        y2={170}
+        animate={{
+          stroke: stepIndex >= 1 ? "#F59E0B" : "#334155",
+          opacity: stepIndex >= 1 ? 1 : 0.35,
+        }}
+        transition={TRANSITION}
+        strokeWidth={2.5}
+      />
+
+      {/* root -> c -> a */}
+      {[
+        { label: "root", x: 82, y: 120, active: false },
+        { label: "c", x: 182, y: 120, active: stepIndex === 2 },
+        { label: "a", x: 288, y: 120, active: stepIndex === 2 },
+      ].map((n) => (
+        <g key={n.label}>
+          <motion.circle
+            cx={n.x}
+            cy={n.y}
+            r={23}
+            animate={{
+              fill: n.active
+                ? "rgba(245, 158, 11, 0.24)"
+                : "rgba(59, 130, 246, 0.16)",
+              stroke: n.active ? "#F59E0B" : "#3B82F6",
+            }}
+            transition={TRANSITION}
+            strokeWidth={2}
+          />
+          <text
+            x={n.x}
+            y={n.y + 5}
+            textAnchor="middle"
+            fill="#F8FAFC"
+            fontSize={13}
+            fontWeight={700}
+            fontFamily="monospace"
+          >
+            {n.label}
+          </text>
+        </g>
+      ))}
+
+      {/* t (isEnd=true) */}
+      <circle
+        cx={410}
+        cy={72}
+        r={23}
+        fill="rgba(52, 211, 153, 0.2)"
+        stroke="#34D399"
+        strokeWidth={2}
+      />
+      <text x={410} y={77} textAnchor="middle" fill="#F8FAFC" fontSize={14} fontWeight={700} fontFamily="monospace">
+        t
+      </text>
+      <text x={444} y={76} fill="#34D399" fontSize={11} fontFamily="monospace">
+        isEnd=true (&quot;cat&quot;)
+      </text>
+
+      {/* r (isEnd=true) */}
+      <motion.circle
+        cx={410}
+        cy={170}
+        r={23}
+        animate={{
+          fill: stepIndex >= 1 ? "rgba(52, 211, 153, 0.2)" : "rgba(15, 23, 42, 0.6)",
+          stroke: stepIndex >= 1 ? "#34D399" : "#334155",
+        }}
+        transition={TRANSITION}
+        strokeWidth={2}
+      />
+      <text x={410} y={175} textAnchor="middle" fill="#F8FAFC" fontSize={14} fontWeight={700} fontFamily="monospace">
+        r
+      </text>
+      <text x={444} y={174} fill={stepIndex >= 1 ? "#34D399" : "#64748B"} fontSize={11} fontFamily="monospace">
+        {stepIndex >= 1 ? 'isEnd=true ("car")' : "(pending)"}
+      </text>
+
+      {/* Status text */}
+      <text x={24} y={230} fill={stepIndex === 2 ? "#FBBF24" : "#CBD5E1"} fontSize={12} fontFamily="monospace">
+        {stepIndex === 0 && 'Inserted "cat": root -> c -> a -> t (isEnd=true)'}
+        {stepIndex === 1 && 'Inserted "car": shared prefix c->a reused, branched -> r'}
+        {stepIndex === 2 && 'Query "ca" stops at a (isEnd=false): startsWith=true, search=false'}
+      </text>
+    </g>
+  );
+}
+
+function SlidingWindowScene({ stepIndex }: { stepIndex: number }) {
+  const nums = [2, 1, 5, 1, 3, 2];
+  const winStart = stepIndex === 0 ? 0 : stepIndex === 1 ? 2 : 3;
+  const winSum = stepIndex === 0 ? 8 : stepIndex === 1 ? 9 : 6;
+  const maxSum = stepIndex === 0 ? 8 : 9;
+
+  return (
+    <g>
+      <text x={24} y={30} fill="#94A3B8" fontSize={12} fontFamily="monospace">
+        nums = [2, 1, 5, 1, 3, 2]   k = 3   winSum = {winSum}   maxSum = {maxSum}
+      </text>
+
+      {nums.map((val, idx) => {
+        const x = 32 + idx * 84;
+        const inWin = idx >= winStart && idx <= winStart + 2;
+        return (
+          <g key={`${val}-${idx}`}>
+            <motion.rect
+              x={x}
+              y={74}
+              width={72}
+              height={62}
+              rx={12}
+              animate={{
+                fill: inWin
+                  ? stepIndex === 1
+                    ? "rgba(52, 211, 153, 0.2)"
+                    : "rgba(245, 158, 11, 0.18)"
+                  : "rgba(15, 23, 42, 0.7)",
+                stroke: inWin
+                  ? stepIndex === 1
+                    ? "#34D399"
+                    : "#F59E0B"
+                  : "#334155",
+              }}
+              transition={TRANSITION}
+              strokeWidth={1.75}
+            />
+            <text
+              x={x + 36}
+              y={111}
+              textAnchor="middle"
+              fill="#F8FAFC"
+              fontSize={19}
+              fontWeight={700}
+              fontFamily="monospace"
+            >
+              {val}
+            </text>
+            <text x={x + 36} y={154} textAnchor="middle" fill="#64748B" fontSize={11} fontFamily="monospace">
+              [{idx}]
+            </text>
+          </g>
+        );
+      })}
+
+      {/* Animated Window Bracket */}
+      <motion.rect
+        y={64}
+        width={252}
+        height={82}
+        rx={16}
+        fill="none"
+        stroke="#22D3EE"
+        strokeWidth={2}
+        strokeDasharray="6 4"
+        animate={{ x: 26 + winStart * 84 }}
+        transition={TRANSITION}
+      />
+
+      <text x={24} y={200} fill="#60A5FA" fontSize={12} fontFamily="monospace">
+        Slide Formula: winSum = prevSum - nums[L] + nums[R]  (O(1) per shift)
+      </text>
+      <text x={24} y={226} fill={stepIndex >= 1 ? "#34D399" : "#CBD5E1"} fontSize={12} fontFamily="monospace">
+        {stepIndex === 0 && "Window [0..2]: 2 + 1 + 5 = 8"}
+        {stepIndex === 1 && "Window [2..4]: [5, 1, 3] = 9 -> New Global Max ✓"}
+        {stepIndex === 2 && "Window [3..5]: 9 - 5 + 2 = 6 -> Final Max Sum = 9"}
+      </text>
+    </g>
+  );
+}
+
+function BacktrackingSubsetsScene({ stepIndex }: { stepIndex: number }) {
+  const nodes = [
+    { label: "[]", x: 280, y: 58 },
+    { label: "[1]", x: 164, y: 124 },
+    { label: "[ ] skip 1", x: 396, y: 124 },
+    { label: "[1, 2]", x: 96, y: 192 },
+    { label: "[1]", x: 222, y: 192 },
+    { label: "[2]", x: 344, y: 192 },
+    { label: "[]", x: 468, y: 192 },
+  ];
+
+  const edges = [
+    [280, 58, 164, 124],
+    [280, 58, 396, 124],
+    [164, 124, 96, 192],
+    [164, 124, 222, 192],
+    [396, 124, 344, 192],
+    [396, 124, 468, 192],
+  ];
+
+  return (
+    <g>
+      <text x={24} y={28} fill="#94A3B8" fontSize={12} fontFamily="monospace">
+        Backtracking Decision Tree   nums = [1, 2] -&gt; Choose / Undo
+      </text>
+
+      {edges.map(([x1, y1, x2, y2], idx) => (
+        <line
+          key={idx}
+          x1={x1}
+          y1={y1}
+          x2={x2}
+          y2={y2}
+          stroke="#334155"
+          strokeWidth={2}
+        />
+      ))}
+
+      {nodes.map((n, idx) => {
+        const isLeftPath = stepIndex === 0 && (idx === 0 || idx === 1 || idx === 3);
+        const isUndo = stepIndex === 1 && (idx === 0 || idx === 1);
+        const isDoneLeaf = stepIndex === 2 && idx >= 3;
+        return (
+          <g key={`${n.label}-${idx}`}>
+            <motion.rect
+              x={n.x - 42}
+              y={n.y - 16}
+              width={84}
+              height={32}
+              rx={10}
+              animate={{
+                fill: isDoneLeaf
+                  ? "rgba(52, 211, 153, 0.2)"
+                  : isUndo
+                  ? "rgba(245, 158, 11, 0.22)"
+                  : isLeftPath
+                  ? "rgba(59, 130, 246, 0.22)"
+                  : "rgba(15, 23, 42, 0.9)",
+                stroke: isDoneLeaf
+                  ? "#34D399"
+                  : isUndo
+                  ? "#F59E0B"
+                  : isLeftPath
+                  ? "#3B82F6"
+                  : "#334155",
+              }}
+              transition={TRANSITION}
+              strokeWidth={1.6}
+            />
+            <text
+              x={n.x}
+              y={n.y + 4}
+              textAnchor="middle"
+              fill="#F8FAFC"
+              fontSize={12}
+              fontWeight={700}
+              fontFamily="monospace"
+            >
+              {n.label}
+            </text>
+          </g>
+        );
+      })}
+
+      <text x={24} y={238} fill={stepIndex === 2 ? "#34D399" : "#CBD5E1"} fontSize={12} fontFamily="monospace">
+        {stepIndex === 0 && "Choose path: [] -> [1] -> [1, 2]"}
+        {stepIndex === 1 && "Undo (path.pop()): backtracks cleanly from [1, 2] -> [1] -> []"}
+        {stepIndex === 2 && "Explore right branch -> Power Set = [[], [1,2], [1], [2]] ✓"}
+      </text>
+    </g>
+  );
+}
+
+function GreedyIntervalsScene({ stepIndex }: { stepIndex: number }) {
+  return (
+    <g>
+      <text x={24} y={30} fill="#94A3B8" fontSize={12} fontFamily="monospace">
+        Intervals Timeline [0..10]   [[1,3], [8,10], [2,6]]
+      </text>
+
+      {/* Number Line Axis */}
+      <line x1={40} y1={182} x2={520} y2={182} stroke="#475569" strokeWidth={2} />
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((tick) => {
+        const x = 40 + tick * 48;
+        return (
+          <g key={tick}>
+            <line x1={x} y1={177} x2={x} y2={187} stroke="#64748B" strokeWidth={1.5} />
+            <text x={x} y={202} textAnchor="middle" fill="#64748B" fontSize={10} fontFamily="monospace">
+              {tick}
+            </text>
+          </g>
+        );
+      })}
+
+      {/* Interval [1,3] or merged [1,6] */}
+      <motion.rect
+        x={40 + 1 * 48}
+        y={74}
+        height={32}
+        rx={8}
+        animate={{
+          width: stepIndex === 0 ? 2 * 48 : 5 * 48,
+          fill:
+            stepIndex >= 1
+              ? "rgba(52, 211, 153, 0.24)"
+              : "rgba(59, 130, 246, 0.22)",
+          stroke: stepIndex >= 1 ? "#34D399" : "#3B82F6",
+        }}
+        transition={TRANSITION}
+        strokeWidth={1.75}
+      />
+      <text
+        x={stepIndex === 0 ? 136 : 208}
+        y={94}
+        textAnchor="middle"
+        fill="#F8FAFC"
+        fontSize={12}
+        fontWeight={700}
+        fontFamily="monospace"
+      >
+        {stepIndex === 0 ? "[1, 3]" : "Merged [1, 6]"}
+      </text>
+
+      {/* Interval [2,6] before merge */}
+      <motion.g
+        animate={{ opacity: stepIndex === 0 ? 1 : 0.2 }}
+        transition={TRANSITION}
+      >
+        <rect
+          x={40 + 2 * 48}
+          y={118}
+          width={4 * 48}
+          height={32}
+          rx={8}
+          fill="rgba(245, 158, 11, 0.22)"
+          stroke="#F59E0B"
+          strokeWidth={1.75}
+        />
+        <text x={232} y={138} textAnchor="middle" fill="#FBBF24" fontSize={12} fontWeight={700} fontFamily="monospace">
+          [2, 6] (2 &lt;= 3 overlap)
+        </text>
+      </motion.g>
+
+      {/* Interval [8,10] */}
+      <motion.rect
+        x={40 + 8 * 48}
+        y={74}
+        width={2 * 48}
+        height={32}
+        rx={8}
+        animate={{
+          fill:
+            stepIndex === 2
+              ? "rgba(52, 211, 153, 0.24)"
+              : "rgba(34, 211, 238, 0.2)",
+          stroke: stepIndex === 2 ? "#34D399" : "#22D3EE",
+        }}
+        transition={TRANSITION}
+        strokeWidth={1.75}
+      />
+      <text x={472} y={94} textAnchor="middle" fill="#F8FAFC" fontSize={12} fontWeight={700} fontFamily="monospace">
+        [8, 10]
+      </text>
+
+      <text x={24} y={232} fill={stepIndex === 2 ? "#34D399" : "#CBD5E1"} fontSize={12} fontFamily="monospace">
+        {stepIndex === 0 && "Sorted by start: [1, 3], [2, 6], [8, 10]"}
+        {stepIndex === 1 && "2 <= 3 overlap -> max(3, 6) = 6 -> Merged [1, 6]"}
+        {stepIndex === 2 && "8 > 6 disjoint -> Output [[1, 6], [8, 10]] ✓"}
+      </text>
+    </g>
+  );
+}
+
 export function Dsa2DStage({ scene, stepIndex }: Dsa2DStageProps) {
   return (
     <div className="relative overflow-hidden rounded-xl border border-white/10 bg-[#07090E] p-3">
@@ -1161,6 +1818,20 @@ export function Dsa2DStage({ scene, stepIndex }: Dsa2DStageProps) {
           <RecursionStackScene stepIndex={stepIndex} />
         )}
         {scene === "dp-stairs" && <DpStairsScene stepIndex={stepIndex} />}
+        {scene === "hashmap-buckets" && (
+          <HashMapBucketsScene stepIndex={stepIndex} />
+        )}
+        {scene === "heap-topk" && <HeapTopKScene stepIndex={stepIndex} />}
+        {scene === "trie-prefix" && <TriePrefixScene stepIndex={stepIndex} />}
+        {scene === "sliding-window" && (
+          <SlidingWindowScene stepIndex={stepIndex} />
+        )}
+        {scene === "backtracking-subsets" && (
+          <BacktrackingSubsetsScene stepIndex={stepIndex} />
+        )}
+        {scene === "greedy-intervals" && (
+          <GreedyIntervalsScene stepIndex={stepIndex} />
+        )}
       </svg>
     </div>
   );

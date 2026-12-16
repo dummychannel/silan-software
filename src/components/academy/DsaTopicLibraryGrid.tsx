@@ -24,7 +24,7 @@ export function DsaTopicLibraryGrid() {
         <div>
           <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-blue-400">
             <Sparkles className="h-3.5 w-3.5" />
-            10 Core Data Structures &amp; Algorithms
+            {DSA_LESSONS.length} Core Data Structures &amp; Algorithms
           </div>
           <h2 className="mt-3 font-display text-2xl font-bold tracking-tight sm:text-3xl">
             Every DSA Pattern with 2D Visuals &amp; Classic Interview Problems
@@ -47,7 +47,7 @@ export function DsaTopicLibraryGrid() {
                   : "border border-white/15 bg-white/5 opacity-75 hover:opacity-100"
               }`}
             >
-              {tab === "All" ? "All (10)" : `${tab}s`}
+              {tab === "All" ? `All (${DSA_LESSONS.length})` : `${tab}s`}
             </button>
           ))}
         </div>
