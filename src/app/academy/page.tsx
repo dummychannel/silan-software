@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { ACADEMIC_PARTNERS } from "@/data/silan-data";
 import { VisualAcademyPlayer } from "@/components/academy/VisualAcademyPlayer";
+import { DsaTopicLibraryGrid } from "@/components/academy/DsaTopicLibraryGrid";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { cn } from "@/lib/utils";
 
@@ -188,6 +189,9 @@ export default function AcademyPage() {
         <div id="visualizer" className="scroll-mt-28 mt-14">
           <VisualAcademyPlayer />
         </div>
+
+        {/* 10-Topic 2D DSA & Algorithms SEO Library Grid */}
+        <DsaTopicLibraryGrid />
 
         {/* Traditional vs 2D Visual Comparison */}
         <div className="mt-16 grid gap-6 md:grid-cols-2">

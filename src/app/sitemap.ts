@@ -1,10 +1,17 @@
 import type { MetadataRoute } from "next";
+import { DSA_LESSONS } from "@/data/dsa-lessons";
 
 export const dynamic = "force-static";
 
 const BASE_URL = "https://www.silansoftware.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const dsaRoutes = DSA_LESSONS.map((lesson) => ({
+    path: `/academy/${lesson.slug}`,
+    priority: 0.75,
+    changeFrequency: "monthly" as const,
+  }));
+
   const routes = [
     { path: "", priority: 1.0, changeFrequency: "weekly" as const },
     { path: "/products", priority: 0.9, changeFrequency: "weekly" as const },
@@ -20,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/careers", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/internship", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/academy", priority: 0.8, changeFrequency: "weekly" as const },
+    ...dsaRoutes,
     { path: "/work", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/contact", priority: 0.9, changeFrequency: "monthly" as const },
   ];
