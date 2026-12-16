@@ -18,10 +18,16 @@ export interface DsaStep {
   traceNote: string;
 }
 
+export interface DsaFollowUp {
+  question: string;
+  answer: string;
+}
+
 export interface DsaLesson {
   slug: string;
   topic: string;
   category: "Data Structure" | "Algorithm";
+  pattern: string;
   famousQuestion: string;
   seoTitle: string;
   seoDescription: string;
@@ -31,6 +37,8 @@ export interface DsaLesson {
   spaceComplexity: string;
   problemStatement: string;
   hint: string;
+  edgeCases: string[];
+  followUp: DsaFollowUp;
   scene: VisualSceneKind;
   code: Record<LangKey, string[]>;
   steps: DsaStep[];
@@ -41,6 +49,7 @@ export const DSA_LESSONS: DsaLesson[] = [
     slug: "arrays-two-sum",
     topic: "Arrays",
     category: "Data Structure",
+    pattern: "Two Pointers (Opposite Ends)",
     famousQuestion: "Two Sum (Sorted Two-Pointer Search)",
     seoTitle: "Arrays 2D Visualizer: Two Sum Problem Explained Visually",
     seoDescription:
@@ -52,6 +61,16 @@ export const DSA_LESSONS: DsaLesson[] = [
     problemStatement:
       "Given a sorted array [2, 7, 11, 15, 21] and target = 18, find the two indices whose values sum to 18 without nested loops.",
     hint: "Place left pointer L at start (0) and right pointer R at end (4). If arr[L] + arr[R] > target, shift R left; if smaller, shift L right.",
+    edgeCases: [
+      "Array length < 2 (no valid pair exists — return empty/none).",
+      "Negative values or duplicate numbers like [3, 3] summing to target 6.",
+      "Integer overflow when adding arr[L] + arr[R] for values near INT_MAX (cast to long/int64 in Java/C++).",
+    ],
+    followUp: {
+      question: "What if the input array is NOT sorted?",
+      answer:
+        "Sorting first costs O(n log n) and loses original indices. Instead, use a single-pass HashMap storing value -> index, checking (target - nums[i]) in O(1) expected time for O(n) total time and O(n) space.",
+    },
     scene: "array-two-sum",
     code: {
       Java: [
@@ -101,6 +120,7 @@ export const DSA_LESSONS: DsaLesson[] = [
     slug: "linked-list-reverse",
     topic: "Linked List",
     category: "Data Structure",
+    pattern: "3-Pointer In-Place Reversal",
     famousQuestion: "Reverse a Linked List (Iterative 3-Pointer)",
     seoTitle: "Linked List 2D Visualizer: Reverse a Linked List Step-by-Step",
     seoDescription:
@@ -112,6 +132,16 @@ export const DSA_LESSONS: DsaLesson[] = [
     problemStatement:
       "Reverse the singly linked list 10 -> 20 -> 30 -> NULL in-place so pointers point backwards: NULL <- 10 <- 20 <- 30.",
     hint: "Always save next = curr.next before flipping curr.next = prev so you never lose the rest of the chain.",
+    edgeCases: [
+      "Empty list (head == null) or single-node list (head.next == null) -> return head directly.",
+      "Cyclic list — if a cycle exists, naive traversal loops infinitely unless detected with Floyd's Tortoise & Hare.",
+      "Forgetting to sever or null-terminate the original head causes a 2-node tail cycle.",
+    ],
+    followUp: {
+      question: "Can you reverse a linked list recursively, and what is the trade-off?",
+      answer:
+        "Yes: reverse the tail recursively (head.next.next = head; head.next = null), which runs in O(n) time but uses O(n) call-stack space and risks StackOverflowError on 10^5+ nodes compared to iterative O(1) space.",
+    },
     scene: "linked-list-reverse",
     code: {
       Java: [
@@ -161,6 +191,7 @@ export const DSA_LESSONS: DsaLesson[] = [
     slug: "stack-valid-parentheses",
     topic: "Stack",
     category: "Data Structure",
+    pattern: "LIFO Stack Frame Matching",
     famousQuestion: "Valid Parentheses (Balanced Brackets)",
     seoTitle: "Stack 2D Visualizer: Valid Parentheses Problem Explained",
     seoDescription:
@@ -172,6 +203,16 @@ export const DSA_LESSONS: DsaLesson[] = [
     problemStatement:
       "Determine if the bracket string \"({[]})\" is valid—every opening bracket must be closed in exact LIFO order.",
     hint: "Push every opening bracket onto the stack; when a closing bracket arrives, it must match the stack top.",
+    edgeCases: [
+      "Odd-length string (e.g. \"([)\") — can immediately fail fast in O(1) if n % 2 === 1.",
+      "Closing bracket arrives when stack is empty (e.g. \")()\") — guard stack.isEmpty() before popping.",
+      "Leftover unclosed opening brackets at end of string (e.g. \"(([\") — return stack.isEmpty(), not true!",
+    ],
+    followUp: {
+      question: "How can you optimize space to O(1) if there is only one bracket type '(' and ')'?",
+      answer:
+        "Replace the explicit stack with a single integer balance counter: increment on '(', decrement on ')', reject immediately if balance < 0, and verify balance === 0 at the end.",
+    },
     scene: "stack-parens",
     code: {
       Java: [
@@ -221,6 +262,7 @@ export const DSA_LESSONS: DsaLesson[] = [
     slug: "queue-circular-buffer",
     topic: "Queue",
     category: "Data Structure",
+    pattern: "Modulo Ring Buffer Indexing",
     famousQuestion: "Implement Circular Queue (Ring Buffer)",
     seoTitle: "Queue 2D Visualizer: Circular Queue Enqueue & Dequeue",
     seoDescription:
@@ -232,6 +274,16 @@ export const DSA_LESSONS: DsaLesson[] = [
     problemStatement:
       "Implement a fixed-capacity Circular Queue of size 4 supporting O(1) enqueue and dequeue without shifting elements.",
     hint: "Use modulo wrap-around: rear = (rear + 1) % capacity so freed slots at index 0 can be reused.",
+    edgeCases: [
+      "Full vs Empty ambiguity when front === rear — solve by tracking `count` (size) or sacrificing 1 sentinel slot.",
+      "Dequeue on an empty queue or enqueue on a full buffer — must return false/throw rather than overwriting live data.",
+      "Negative index wrap-around if decrementing (e.g. Deque): use `(idx - 1 + cap) % cap` in Java/C++.",
+    ],
+    followUp: {
+      question: "Why do high-throughput backend systems prefer Ring Buffers over Linked-List Queues?",
+      answer:
+        "A Circular Queue uses one contiguous pre-allocated array: zero GC allocations per enqueue, predictable bounded memory, and CPU L1/L2 cache-line locality.",
+    },
     scene: "queue-circular",
     code: {
       Java: [
@@ -281,6 +333,7 @@ export const DSA_LESSONS: DsaLesson[] = [
     slug: "binary-tree-traversal",
     topic: "Binary Tree",
     category: "Data Structure",
+    pattern: "BFS Level-Order Queue",
     famousQuestion: "Binary Tree Level-Order Traversal (BFS)",
     seoTitle: "Binary Tree 2D Visualizer: Level-Order Traversal (BFS)",
     seoDescription:
@@ -292,6 +345,16 @@ export const DSA_LESSONS: DsaLesson[] = [
     problemStatement:
       "Given a binary tree with root 10, return its nodes level by level from top to bottom: [[10], [5, 15], [2, 8, 20]].",
     hint: "Push root into a Queue, then at each level pop all current nodes and enqueue their non-null left and right children.",
+    edgeCases: [
+      "Empty tree (root == null) — return empty list `[]` immediately before pushing null into queue.",
+      "Completely skewed (linked-list-like) tree — max level width is 1, while balanced complete tree's last level holds n/2 nodes.",
+      "Forgetting to snapshot `int levelSize = q.size()` before the inner loop mixes two levels together.",
+    ],
+    followUp: {
+      question: "How do you adapt Level-Order BFS to compute the Binary Tree Right Side View or Zigzag order?",
+      answer:
+        "With the same `levelSize = q.size()` loop: for Right Side View pick index `i === levelSize - 1`; for Zigzag alternate inserting left-to-right vs right-to-left on odd levels.",
+    },
     scene: "tree-bfs",
     code: {
       Java: [
@@ -341,6 +404,7 @@ export const DSA_LESSONS: DsaLesson[] = [
     slug: "graph-bfs-traversal",
     topic: "Graph",
     category: "Data Structure",
+    pattern: "Unweighted Wavefront BFS",
     famousQuestion: "Breadth-First Search (BFS) Shortest Path",
     seoTitle: "Graph 2D Visualizer: Breadth-First Search (BFS) Explained",
     seoDescription:
@@ -352,6 +416,16 @@ export const DSA_LESSONS: DsaLesson[] = [
     problemStatement:
       "Starting from source node A in an unweighted graph, visit neighbors layer by layer to find the shortest hop path to node E.",
     hint: "Mark nodes as visited immediately when enqueuing them so cycles never re-enqueue the same vertex.",
+    edgeCases: [
+      "Graph with cycles or self-loops — marking visited on pop instead of push causes duplicate queue insertions.",
+      "Disconnected components — outer loop over all vertices is needed if traversing the whole graph instead of a single source.",
+      "Source equals target (`A === E`) -> shortest distance is 0 hops immediately.",
+    ],
+    followUp: {
+      question: "When does BFS fail to find the shortest path in a graph?",
+      answer:
+        "BFS only guarantees shortest paths when every edge has equal weight (unweighted / unit cost). For non-negative weighted edges use Dijkstra's Priority Queue; for negative weights use Bellman-Ford.",
+    },
     scene: "graph-bfs",
     code: {
       Java: [
@@ -401,6 +475,7 @@ export const DSA_LESSONS: DsaLesson[] = [
     slug: "binary-search",
     topic: "Binary Search",
     category: "Algorithm",
+    pattern: "Monotonic Search Space Halving",
     famousQuestion: "Binary Search in Sorted Array",
     seoTitle: "Binary Search 2D Visualizer: O(log n) Algorithm Step-by-Step",
     seoDescription:
@@ -412,6 +487,16 @@ export const DSA_LESSONS: DsaLesson[] = [
     problemStatement:
       "Locate target = 23 in sorted array [4, 11, 16, 23, 42] in logarithmic time.",
     hint: "Compare arr[mid] with target 23; discard half the search space each iteration.",
+    edgeCases: [
+      "Target missing from array — loop condition must be `while (low <= high)` and return `-1` when exhausted.",
+      "Single-element array `[23]` where `low === high` — `low < high` would wrongly skip checking index 0!",
+      "Duplicates (find first/last occurrence) require tightening bounds without returning on first match.",
+    ],
+    followUp: {
+      question: "Why write `low + (high - low) / 2` instead of `(low + high) / 2`?",
+      answer:
+        "In 32-bit signed languages like Java or C++, if `low + high` exceeds 2,147,483,647 it overflows to a negative index and crashes with ArrayIndexOutOfBoundsException. `low + (high - low) / 2` never overflows.",
+    },
     scene: "binary-search",
     code: {
       Java: [
@@ -461,6 +546,7 @@ export const DSA_LESSONS: DsaLesson[] = [
     slug: "sorting-bubble-sort",
     topic: "Sorting",
     category: "Algorithm",
+    pattern: "Adjacent Pairwise Bubble",
     famousQuestion: "Bubble Sort (Adjacent Comparison & Swap)",
     seoTitle: "Sorting 2D Visualizer: Bubble Sort Swaps Animated Step-by-Step",
     seoDescription:
@@ -472,6 +558,16 @@ export const DSA_LESSONS: DsaLesson[] = [
     problemStatement:
       "Sort [34, 12, 28, 9] in ascending order by comparing adjacent pairs and swapping when out of order.",
     hint: "Each full pass bubbles the largest unsorted value to its final rightmost slot.",
+    edgeCases: [
+      "Already-sorted input — adding a `swapped` boolean flag terminates early in O(n) best-case time!",
+      "Duplicate values (e.g. `[9, 12, 12, 34]`) — use strict `>` rather than `>=` so Bubble Sort remains a stable sort.",
+      "Empty array or length 1 — zero swaps needed.",
+    ],
+    followUp: {
+      question: "Why do real standard libraries use Timsort/Introsort instead of Bubble Sort?",
+      answer:
+        "Even with early-exit O(n) best case, Bubble Sort averages O(n²) comparisons and excessive O(n²) memory writes/swaps, whereas Merge Sort / Timsort / Quicksort achieve O(n log n) with superior cache locality.",
+    },
     scene: "bubble-sort",
     code: {
       Java: [
@@ -521,6 +617,7 @@ export const DSA_LESSONS: DsaLesson[] = [
     slug: "recursion-call-stack",
     topic: "Recursion",
     category: "Algorithm",
+    pattern: "Call Stack Frame Unwinding",
     famousQuestion: "Recursion & Call Stack Unwinding (Factorial)",
     seoTitle: "Recursion 2D Visualizer: How Call Stack Frames Push & Unwind",
     seoDescription:
@@ -532,6 +629,16 @@ export const DSA_LESSONS: DsaLesson[] = [
     problemStatement:
       "Compute factorial(3) recursively and trace every stack frame push until base case n <= 1.",
     hint: "Each call pauses on its multiplication line until the inner call returns from the base case.",
+    edgeCases: [
+      "Missing or unreachable base case (`n <= 1`) causes infinite recursion and StackOverflowError.",
+      "Negative input `n < 0` — factorial is undefined; guard upfront or handle cleanly.",
+      "Factorial overflows 32-bit `int` at `13!` and 64-bit `long` at `21!` — interviewers love hearing about BigInteger / overflow.",
+    ],
+    followUp: {
+      question: "How do you prevent stack overflow if recursion depth exceeds ~10,000 calls?",
+      answer:
+        "Convert recursion to an explicit iterative loop (or explicit user-heap Stack), reducing call-stack space to O(1) for linear chains like factorial or Fibonacci.",
+    },
     scene: "recursion-stack",
     code: {
       Java: [
@@ -581,6 +688,7 @@ export const DSA_LESSONS: DsaLesson[] = [
     slug: "dynamic-programming-climbing-stairs",
     topic: "Dynamic Programming",
     category: "Algorithm",
+    pattern: "1D Bottom-Up Tabulation",
     famousQuestion: "Climbing Stairs (1D Tabulation DP)",
     seoTitle: "Dynamic Programming 2D Visualizer: Climbing Stairs Explained",
     seoDescription:
@@ -592,6 +700,16 @@ export const DSA_LESSONS: DsaLesson[] = [
     problemStatement:
       "You can climb 1 or 2 steps at a time. Find the number of distinct ways to reach step n = 5 using DP tabulation.",
     hint: "To reach step i, you either stepped from (i - 1) or jumped from (i - 2), so dp[i] = dp[i - 1] + dp[i - 2].",
+    edgeCases: [
+      "Small inputs `n = 0` or `n = 1` — initializing `new int[n + 1]` without bounds check can crash if accessing `dp[1]` when `n = 0`.",
+      "Large `n` (e.g. `n = 46+`) exceeds 32-bit signed integer limits — clarify whether modulo `10^9 + 7` or `long` is needed.",
+      "Top-down recursion without memoization times out in O(2^n) due to overlapping subproblems.",
+    ],
+    followUp: {
+      question: "How can you optimize Dynamic Programming space from O(n) down to O(1)?",
+      answer:
+        "Because `dp[i]` only depends on the previous two states (`dp[i-1]` and `dp[i-2]`), replace the whole `dp` array with two rolling variables (`prev2`, `prev1`) updated each iteration.",
+    },
     scene: "dp-stairs",
     code: {
       Java: [

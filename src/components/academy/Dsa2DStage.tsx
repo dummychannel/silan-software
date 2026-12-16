@@ -11,51 +11,54 @@ interface Dsa2DStageProps {
 const TRANSITION = { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const };
 
 function ArrayTwoSumScene({ stepIndex }: { stepIndex: number }) {
-  const nums = [2, 7, 11, 15];
-  const mapItems =
-    stepIndex === 0
-      ? ["map = {}"]
-      : ["2 -> idx 0"];
+  const nums = [2, 7, 11, 15, 21];
+  const left = stepIndex === 2 ? 1 : 0;
+  const right = stepIndex === 0 ? 4 : stepIndex === 1 ? 3 : 2;
+  const currentSum = nums[left] + nums[right];
 
   return (
     <g>
-      <text x={32} y={34} fill="#94A3B8" fontSize={12} fontFamily="monospace">
-        nums = [2, 7, 11, 15]   target = 9
+      <text x={28} y={32} fill="#94A3B8" fontSize={12} fontFamily="monospace">
+        arr = [2, 7, 11, 15, 21]   target = 18
       </text>
 
       {nums.map((val, idx) => {
-        const x = 44 + idx * 122;
-        const isCurrent =
-          (stepIndex === 0 && idx === 0) ||
-          (stepIndex >= 1 && idx === 1);
-        const isMatched = stepIndex === 2 && (idx === 0 || idx === 1);
+        const x = 34 + idx * 102;
+        const isLeft = idx === left;
+        const isRight = idx === right;
+        const matched = stepIndex === 2 && (isLeft || isRight);
+        const eliminated = idx < left || idx > right;
 
-        const stroke = isMatched
+        const stroke = matched
           ? "#34D399"
-          : isCurrent
+          : isLeft
           ? "#F59E0B"
+          : isRight
+          ? "#22D3EE"
           : "#334155";
-        const fill = isMatched
-          ? "rgba(52, 211, 153, 0.14)"
-          : isCurrent
-          ? "rgba(245, 158, 11, 0.14)"
-          : "rgba(15, 23, 42, 0.85)";
+        const fill = matched
+          ? "rgba(52, 211, 153, 0.18)"
+          : isLeft
+          ? "rgba(245, 158, 11, 0.16)"
+          : isRight
+          ? "rgba(34, 211, 238, 0.16)"
+          : "rgba(15, 23, 42, 0.7)";
 
         return (
           <g key={val}>
             <motion.rect
               x={x}
-              y={66}
-              width={96}
-              height={64}
+              y={74}
+              width={86}
+              height={62}
               rx={12}
-              animate={{ fill, stroke }}
+              animate={{ fill, stroke, opacity: eliminated ? 0.35 : 1 }}
               transition={TRANSITION}
               strokeWidth={1.75}
             />
             <text
-              x={x + 48}
-              y={104}
+              x={x + 43}
+              y={111}
               textAnchor="middle"
               fill="#F8FAFC"
               fontSize={20}
@@ -65,43 +68,56 @@ function ArrayTwoSumScene({ stepIndex }: { stepIndex: number }) {
               {val}
             </text>
             <text
-              x={x + 48}
-              y={148}
+              x={x + 43}
+              y={154}
               textAnchor="middle"
               fill="#64748B"
               fontSize={11}
               fontFamily="monospace"
             >
-              idx {idx}
+              [{idx}]
             </text>
           </g>
         );
       })}
 
-      {/* Pointer i */}
-      <motion.g
-        animate={{ x: stepIndex === 0 ? 92 : 214 }}
-        transition={TRANSITION}
-      >
-        <path d="M 0 58 L -6 46 L 6 46 Z" fill="#F59E0B" />
+      {/* L Pointer */}
+      <motion.g animate={{ x: 77 + left * 102 }} transition={TRANSITION}>
+        <path d="M 0 68 L -6 56 L 6 56 Z" fill="#F59E0B" />
         <text
           x={0}
-          y={40}
+          y={50}
           textAnchor="middle"
           fill="#FBBF24"
           fontSize={12}
           fontWeight={700}
           fontFamily="monospace"
         >
-          i
+          L={left}
         </text>
       </motion.g>
 
-      {/* Hash Map Panel */}
+      {/* R Pointer */}
+      <motion.g animate={{ x: 77 + right * 102 }} transition={TRANSITION}>
+        <path d="M 0 68 L -6 56 L 6 56 Z" fill="#22D3EE" />
+        <text
+          x={0}
+          y={50}
+          textAnchor="middle"
+          fill="#22D3EE"
+          fontSize={12}
+          fontWeight={700}
+          fontFamily="monospace"
+        >
+          R={right}
+        </text>
+      </motion.g>
+
+      {/* Sum Readout */}
       <rect
-        x={44}
+        x={34}
         y={176}
-        width={462}
+        width={492}
         height={56}
         rx={12}
         fill="rgba(15, 23, 42, 0.9)"
@@ -109,16 +125,19 @@ function ArrayTwoSumScene({ stepIndex }: { stepIndex: number }) {
         strokeOpacity={0.55}
         strokeWidth={1.25}
       />
-      <text x={62} y={200} fill="#60A5FA" fontSize={12} fontFamily="monospace">
-        HashMap seen:
+      <text x={52} y={200} fill="#60A5FA" fontSize={12} fontFamily="monospace">
+        arr[{left}] + arr[{right}] = {nums[left]} + {nums[right]} = {currentSum}
       </text>
-      <text x={176} y={200} fill="#E2E8F0" fontSize={12} fontFamily="monospace">
-        {mapItems.join(", ")}
-      </text>
-      <text x={62} y={220} fill={stepIndex === 2 ? "#34D399" : "#94A3B8"} fontSize={12} fontFamily="monospace">
-        {stepIndex === 0 && "need = 9 - 2 = 7 (miss -> store 2:0)"}
-        {stepIndex === 1 && "need = 9 - 7 = 2 -> found in HashMap!"}
-        {stepIndex === 2 && "return [0, 1]   (2 + 7 = 9 in O(n))"}
+      <text
+        x={52}
+        y={220}
+        fill={stepIndex === 2 ? "#34D399" : "#CBD5E1"}
+        fontSize={12}
+        fontFamily="monospace"
+      >
+        {stepIndex === 0 && "23 > 18 -> decrement R (shift right pointer left)"}
+        {stepIndex === 1 && "17 < 18 -> increment L (shift left pointer right)"}
+        {stepIndex === 2 && "18 == 18 -> Match! Return indices [1, 2] in O(n)"}
       </text>
     </g>
   );
@@ -126,64 +145,105 @@ function ArrayTwoSumScene({ stepIndex }: { stepIndex: number }) {
 
 function LinkedListReverseScene({ stepIndex }: { stepIndex: number }) {
   const nodes = [
-    { val: "1", x: 96 },
-    { val: "2", x: 236 },
-    { val: "3", x: 376 },
+    { val: "10", x: 96 },
+    { val: "20", x: 236 },
+    { val: "30", x: 376 },
   ];
 
   return (
     <g>
-      <text x={32} y={34} fill="#94A3B8" fontSize={12} fontFamily="monospace">
-        In-Place Pointer Reversal   (prev, curr, next)
+      <text x={32} y={32} fill="#94A3B8" fontSize={12} fontFamily="monospace">
+        In-Place Pointer Reversal   10 -&gt; 20 -&gt; 30 -&gt; NULL
       </text>
 
       {/* NULL boxes */}
-      <rect x={16} y={96} width={44} height={36} rx={8} fill="rgba(15,23,42,0.8)" stroke="#334155" />
-      <text x={38} y={118} textAnchor="middle" fill="#64748B" fontSize={11} fontFamily="monospace">
-        null
+      <rect
+        x={14}
+        y={96}
+        width={46}
+        height={36}
+        rx={8}
+        fill="rgba(15,23,42,0.8)"
+        stroke="#334155"
+      />
+      <text
+        x={37}
+        y={118}
+        textAnchor="middle"
+        fill="#64748B"
+        fontSize={11}
+        fontFamily="monospace"
+      >
+        NULL
       </text>
-      <rect x={492} y={96} width={44} height={36} rx={8} fill="rgba(15,23,42,0.8)" stroke="#334155" />
-      <text x={514} y={118} textAnchor="middle" fill="#64748B" fontSize={11} fontFamily="monospace">
-        null
+      <rect
+        x={492}
+        y={96}
+        width={46}
+        height={36}
+        rx={8}
+        fill="rgba(15,23,42,0.8)"
+        stroke="#334155"
+      />
+      <text
+        x={515}
+        y={118}
+        textAnchor="middle"
+        fill="#64748B"
+        fontSize={11}
+        fontFamily="monospace"
+      >
+        NULL
       </text>
 
-      {/* Edges */}
-      {/* 1 <- null or 1 -> 2 */}
+      {/* Link 10 */}
       <motion.line
-        x1={stepIndex === 0 ? 156 : 96}
+        x1={stepIndex === 0 ? 96 : 96}
         y1={114}
-        x2={stepIndex === 0 ? 226 : 62}
+        x2={62}
         y2={114}
-        stroke={stepIndex >= 1 ? "#34D399" : "#60A5FA"}
+        stroke="#34D399"
         strokeWidth={2.5}
         animate={{ opacity: 1 }}
         transition={TRANSITION}
       />
-      {/* 2 -> 3 or 2 <- 1 */}
+      {/* Link 20 */}
       <motion.line
-        x1={stepIndex < 2 ? 296 : 236}
+        x1={stepIndex === 0 ? 160 : 236}
         y1={114}
-        x2={stepIndex < 2 ? 366 : 164}
+        x2={stepIndex === 0 ? 236 : 162}
+        y2={114}
+        stroke={stepIndex >= 1 ? "#34D399" : "#60A5FA"}
+        strokeWidth={2.5}
+        transition={TRANSITION}
+      />
+      {/* Link 30 */}
+      <motion.line
+        x1={stepIndex < 2 ? 300 : 376}
+        y1={114}
+        x2={stepIndex < 2 ? 376 : 302}
         y2={114}
         stroke={stepIndex === 2 ? "#34D399" : "#60A5FA"}
         strokeWidth={2.5}
         transition={TRANSITION}
       />
-      {/* 3 -> null or 3 <- 2 */}
+      {/* 30 -> NULL before step 2 */}
       <motion.line
-        x1={stepIndex < 2 ? 436 : 376}
+        x1={440}
         y1={114}
-        x2={stepIndex < 2 ? 486 : 304}
+        x2={490}
         y2={114}
-        stroke={stepIndex === 2 ? "#34D399" : "#60A5FA"}
+        stroke="#60A5FA"
         strokeWidth={2.5}
+        animate={{ opacity: stepIndex < 2 ? 1 : 0.18 }}
         transition={TRANSITION}
       />
 
       {nodes.map((node, idx) => {
         const reversed =
-          (stepIndex === 1 && idx === 0) ||
-          (stepIndex === 2);
+          (stepIndex === 0 && idx === 0) ||
+          (stepIndex === 1 && idx <= 1) ||
+          stepIndex === 2;
         return (
           <g key={node.val}>
             <motion.rect
@@ -194,7 +254,7 @@ function LinkedListReverseScene({ stepIndex }: { stepIndex: number }) {
               rx={12}
               animate={{
                 fill: reversed
-                  ? "rgba(52, 211, 153, 0.14)"
+                  ? "rgba(52, 211, 153, 0.16)"
                   : "rgba(59, 130, 246, 0.14)",
                 stroke: reversed ? "#34D399" : "#3B82F6",
               }}
@@ -219,72 +279,104 @@ function LinkedListReverseScene({ stepIndex }: { stepIndex: number }) {
       {/* Pointer Badges */}
       <motion.g
         animate={{
-          x: stepIndex === 0 ? 38 : stepIndex === 1 ? 128 : 408,
+          x: stepIndex === 0 ? 128 : stepIndex === 1 ? 268 : 408,
         }}
         transition={TRANSITION}
       >
-        <rect x={-26} y={168} width={52} height={24} rx={6} fill="rgba(52,211,153,0.18)" stroke="#34D399" />
-        <text x={0} y={184} textAnchor="middle" fill="#34D399" fontSize={11} fontWeight={700} fontFamily="monospace">
+        <rect
+          x={-26}
+          y={164}
+          width={52}
+          height={24}
+          rx={6}
+          fill="rgba(52,211,153,0.18)"
+          stroke="#34D399"
+        />
+        <text
+          x={0}
+          y={180}
+          textAnchor="middle"
+          fill="#34D399"
+          fontSize={11}
+          fontWeight={700}
+          fontFamily="monospace"
+        >
           prev
         </text>
       </motion.g>
 
       <motion.g
         animate={{
-          x: stepIndex === 0 ? 128 : stepIndex === 1 ? 268 : 514,
+          x: stepIndex === 0 ? 268 : stepIndex === 1 ? 408 : 515,
         }}
         transition={TRANSITION}
       >
-        <rect x={-26} y={54} width={52} height={24} rx={6} fill="rgba(245,158,11,0.18)" stroke="#F59E0B" />
-        <text x={0} y={70} textAnchor="middle" fill="#FBBF24" fontSize={11} fontWeight={700} fontFamily="monospace">
+        <rect
+          x={-26}
+          y={52}
+          width={52}
+          height={24}
+          rx={6}
+          fill="rgba(245,158,11,0.18)"
+          stroke="#F59E0B"
+        />
+        <text
+          x={0}
+          y={68}
+          textAnchor="middle"
+          fill="#FBBF24"
+          fontSize={11}
+          fontWeight={700}
+          fontFamily="monospace"
+        >
           curr
         </text>
       </motion.g>
 
-      <text x={32} y={228} fill="#94A3B8" fontSize={12} fontFamily="monospace">
-        {stepIndex === 0 && "Step 1: save next = curr.next before flipping link"}
-        {stepIndex === 1 && "Step 2: curr.next = prev; advance prev and curr"}
-        {stepIndex === 2 && "Step 3: curr == null -> new head is prev (3 -> 2 -> 1 -> null)"}
+      <text x={32} y={226} fill="#94A3B8" fontSize={12} fontFamily="monospace">
+        {stepIndex === 0 && "Flipped 10.next -> NULL, saved next=20"}
+        {stepIndex === 1 && "Flipped 20.next -> 10, advancing curr to 30"}
+        {stepIndex === 2 && "New Head = 30:  30 -> 20 -> 10 -> NULL (O(1) space)"}
       </text>
     </g>
   );
 }
 
 function StackParensScene({ stepIndex }: { stepIndex: number }) {
-  const inputChars = ["(", "[", "]", ")"];
+  const inputChars = ["(", "{", "[", "]", "}", ")"];
   const stackItems =
-    stepIndex === 0 ? ["(", "["] : stepIndex === 1 ? ["("] : [];
+    stepIndex === 0 ? ["(", "{", "["] : stepIndex === 1 ? ["("] : [];
 
   return (
     <g>
-      <text x={32} y={34} fill="#94A3B8" fontSize={12} fontFamily="monospace">
-        s = &quot;([])&quot;   LIFO Stack Matching
+      <text x={24} y={32} fill="#94A3B8" fontSize={12} fontFamily="monospace">
+        s = &quot;(&#123;[]&#125;)&quot;   LIFO Stack Validation
       </text>
 
       {/* Input Stream */}
       {inputChars.map((ch, idx) => {
         const active =
-          (stepIndex === 0 && idx <= 1) ||
-          (stepIndex === 1 && idx === 2) ||
-          (stepIndex === 2 && idx === 3);
+          (stepIndex === 0 && idx <= 2) ||
+          (stepIndex === 1 && (idx === 3 || idx === 4)) ||
+          (stepIndex === 2 && idx === 5);
         return (
           <g key={`${ch}-${idx}`}>
             <rect
-              x={36 + idx * 54}
+              x={24 + idx * 46}
               y={70}
-              width={44}
+              width={40}
               height={44}
-              rx={10}
+              rx={9}
               fill={active ? "rgba(245,158,11,0.16)" : "rgba(15,23,42,0.85)"}
               stroke={active ? "#F59E0B" : "#334155"}
               strokeWidth={1.5}
             />
             <text
-              x={58 + idx * 54}
+              x={44 + idx * 46}
               y={98}
               textAnchor="middle"
               fill="#F8FAFC"
-              fontSize={18}
+              fontSize={17}
               fontWeight={700}
               fontFamily="monospace"
             >
@@ -296,12 +388,19 @@ function StackParensScene({ stepIndex }: { stepIndex: number }) {
 
       {/* Stack Container */}
       <path
-        d="M 330 62 L 330 206 L 474 206 L 474 62"
+        d="M 350 48 L 350 208 L 504 208 L 504 48"
         fill="none"
         stroke="#3B82F6"
         strokeWidth={2}
       />
-      <text x={402} y={224} textAnchor="middle" fill="#60A5FA" fontSize={11} fontFamily="monospace">
+      <text
+        x={427}
+        y={228}
+        textAnchor="middle"
+        fill="#60A5FA"
+        fontSize={11}
+        fontFamily="monospace"
+      >
         LIFO STACK
       </text>
 
@@ -316,9 +415,9 @@ function StackParensScene({ stepIndex }: { stepIndex: number }) {
             transition={TRANSITION}
           >
             <rect
-              x={344}
+              x={364}
               y={y}
-              width={116}
+              width={126}
               height={38}
               rx={8}
               fill={isTop ? "rgba(34,211,238,0.18)" : "rgba(59,130,246,0.16)"}
@@ -326,7 +425,7 @@ function StackParensScene({ stepIndex }: { stepIndex: number }) {
               strokeWidth={1.5}
             />
             <text
-              x={402}
+              x={427}
               y={y + 25}
               textAnchor="middle"
               fill="#F8FAFC"
@@ -341,15 +440,29 @@ function StackParensScene({ stepIndex }: { stepIndex: number }) {
       })}
 
       {stackItems.length === 0 && (
-        <text x={402} y={145} textAnchor="middle" fill="#34D399" fontSize={13} fontWeight={700} fontFamily="monospace">
+        <text
+          x={427}
+          y={142}
+          textAnchor="middle"
+          fill="#34D399"
+          fontSize={13}
+          fontWeight={700}
+          fontFamily="monospace"
+        >
           EMPTY -&gt; VALID
         </text>
       )}
 
-      <text x={36} y={168} fill={stepIndex === 2 ? "#34D399" : "#CBD5E1"} fontSize={12} fontFamily="monospace">
-        {stepIndex === 0 && "Push opening brackets '(' then '['"}
-        {stepIndex === 1 && "See ']' -> matches top '[' -> pop()"}
-        {stepIndex === 2 && "See ')' -> matches '(' -> stack empty: true"}
+      <text
+        x={24}
+        y={166}
+        fill={stepIndex === 2 ? "#34D399" : "#CBD5E1"}
+        fontSize={12}
+        fontFamily="monospace"
+      >
+        {stepIndex === 0 && "Push '(', '{', '[' onto stack (top = '[')"}
+        {stepIndex === 1 && "Pop '[' for ']' and '{' for '}' in LIFO order"}
+        {stepIndex === 2 && "Pop '(' for ')' -> stack.isEmpty() === true"}
       </text>
     </g>
   );
@@ -358,22 +471,22 @@ function StackParensScene({ stepIndex }: { stepIndex: number }) {
 function QueueCircularScene({ stepIndex }: { stepIndex: number }) {
   const slots =
     stepIndex === 0
-      ? ["A", "B", "C", "", ""]
+      ? ["10", "20", "30", ""]
       : stepIndex === 1
-      ? ["", "B", "C", "D", ""]
-      : ["E", "B", "C", "D", ""];
+      ? ["", "20", "30", ""]
+      : ["50", "20", "30", "40"];
 
-  const headIdx = stepIndex === 0 ? 0 : 1;
-  const tailIdx = stepIndex === 0 ? 2 : stepIndex === 1 ? 3 : 0;
+  const frontIdx = stepIndex === 0 ? 0 : 1;
+  const rearIdx = stepIndex === 0 ? 2 : stepIndex === 1 ? 2 : 0;
 
   return (
     <g>
-      <text x={32} y={34} fill="#94A3B8" fontSize={12} fontFamily="monospace">
-        Circular Ring Buffer (cap = 5, idx = (ptr + 1) % 5)
+      <text x={32} y={32} fill="#94A3B8" fontSize={12} fontFamily="monospace">
+        Circular Queue (cap = 4, idx = (ptr + 1) % 4)
       </text>
 
       {slots.map((val, idx) => {
-        const x = 40 + idx * 98;
+        const x = 44 + idx * 122;
         const occupied = val !== "";
         const isWrap = stepIndex === 2 && idx === 0;
         return (
@@ -381,12 +494,12 @@ function QueueCircularScene({ stepIndex }: { stepIndex: number }) {
             <rect
               x={x}
               y={88}
-              width={84}
-              height={62}
+              width={102}
+              height={64}
               rx={12}
               fill={
                 isWrap
-                  ? "rgba(245,158,11,0.18)"
+                  ? "rgba(245,158,11,0.2)"
                   : occupied
                   ? "rgba(34,211,238,0.14)"
                   : "rgba(15,23,42,0.8)"
@@ -395,41 +508,64 @@ function QueueCircularScene({ stepIndex }: { stepIndex: number }) {
               strokeWidth={1.6}
             />
             <text
-              x={x + 42}
-              y={125}
+              x={x + 51}
+              y={126}
               textAnchor="middle"
               fill={occupied ? "#F8FAFC" : "#475569"}
-              fontSize={18}
+              fontSize={19}
               fontWeight={700}
               fontFamily="monospace"
             >
               {val || "_"}
             </text>
-            <text x={x + 42} y={168} textAnchor="middle" fill="#64748B" fontSize={11} fontFamily="monospace">
-              slot {idx}
+            <text
+              x={x + 51}
+              y={170}
+              textAnchor="middle"
+              fill="#64748B"
+              fontSize={11}
+              fontFamily="monospace"
+            >
+              slot [{idx}]
             </text>
           </g>
         );
       })}
 
-      {/* Head pointer */}
-      <motion.g animate={{ x: 82 + headIdx * 98 }} transition={TRANSITION}>
-        <text x={0} y={76} textAnchor="middle" fill="#34D399" fontSize={11} fontWeight={700} fontFamily="monospace">
-          HEAD
+      {/* Front pointer */}
+      <motion.g animate={{ x: 95 + frontIdx * 122 }} transition={TRANSITION}>
+        <text
+          x={0}
+          y={74}
+          textAnchor="middle"
+          fill="#34D399"
+          fontSize={11}
+          fontWeight={700}
+          fontFamily="monospace"
+        >
+          FRONT={frontIdx}
         </text>
       </motion.g>
 
-      {/* Tail pointer */}
-      <motion.g animate={{ x: 82 + tailIdx * 98 }} transition={TRANSITION}>
-        <text x={0} y={194} textAnchor="middle" fill="#FBBF24" fontSize={11} fontWeight={700} fontFamily="monospace">
-          TAIL
+      {/* Rear pointer */}
+      <motion.g animate={{ x: 95 + rearIdx * 122 }} transition={TRANSITION}>
+        <text
+          x={0}
+          y={196}
+          textAnchor="middle"
+          fill="#FBBF24"
+          fontSize={11}
+          fontWeight={700}
+          fontFamily="monospace"
+        >
+          REAR={rearIdx}
         </text>
       </motion.g>
 
-      <text x={32} y={228} fill="#94A3B8" fontSize={12} fontFamily="monospace">
-        {stepIndex === 0 && "Enqueue A, B, C -> head=0, tail=2 in O(1)"}
-        {stepIndex === 1 && "Dequeue A -> head advances to 1 without shifting elements"}
-        {stepIndex === 2 && "Enqueue D then E -> tail wraps (4 + 1) % 5 = slot 0"}
+      <text x={32} y={230} fill="#94A3B8" fontSize={12} fontFamily="monospace">
+        {stepIndex === 0 && "Enqueue 10, 20, 30 -> front=0, rear=2 in O(1)"}
+        {stepIndex === 1 && "Dequeue 10 -> front advances to 1; slot 0 is free"}
+        {stepIndex === 2 && "Enqueue 40 & 50 -> rear=(3 + 1) % 4 wraps to slot 0!"}
       </text>
     </g>
   );
@@ -437,23 +573,25 @@ function QueueCircularScene({ stepIndex }: { stepIndex: number }) {
 
 function TreeBfsScene({ stepIndex }: { stepIndex: number }) {
   const nodes = [
-    { val: "3", x: 280, y: 58, level: 0 },
-    { val: "9", x: 170, y: 128, level: 1 },
-    { val: "20", x: 390, y: 128, level: 1 },
-    { val: "15", x: 325, y: 198, level: 2 },
-    { val: "7", x: 455, y: 198, level: 2 },
+    { val: "10", x: 280, y: 58, level: 0 },
+    { val: "5", x: 170, y: 126, level: 1 },
+    { val: "15", x: 390, y: 126, level: 1 },
+    { val: "2", x: 112, y: 196, level: 2 },
+    { val: "8", x: 228, y: 196, level: 2 },
+    { val: "20", x: 448, y: 196, level: 2 },
   ];
 
   const edges = [
-    [280, 58, 170, 128],
-    [280, 58, 390, 128],
-    [390, 128, 325, 198],
-    [390, 128, 455, 198],
+    [280, 58, 170, 126],
+    [280, 58, 390, 126],
+    [170, 126, 112, 196],
+    [170, 126, 228, 196],
+    [390, 126, 448, 196],
   ];
 
   return (
     <g>
-      <text x={24} y={32} fill="#94A3B8" fontSize={12} fontFamily="monospace">
+      <text x={24} y={30} fill="#94A3B8" fontSize={12} fontFamily="monospace">
         Level-Order BFS Traversal
       </text>
 
@@ -477,7 +615,7 @@ function TreeBfsScene({ stepIndex }: { stepIndex: number }) {
             <motion.circle
               cx={node.x}
               cy={node.y}
-              r={22}
+              r={21}
               animate={{
                 fill: active
                   ? "rgba(245, 158, 11, 0.24)"
@@ -494,7 +632,7 @@ function TreeBfsScene({ stepIndex }: { stepIndex: number }) {
               y={node.y + 6}
               textAnchor="middle"
               fill="#F8FAFC"
-              fontSize={15}
+              fontSize={14}
               fontWeight={700}
               fontFamily="monospace"
             >
@@ -504,14 +642,22 @@ function TreeBfsScene({ stepIndex }: { stepIndex: number }) {
         );
       })}
 
-      <rect x={24} y={176} width={220} height={54} rx={10} fill="rgba(15,23,42,0.88)" stroke="#334155" />
-      <text x={38} y={198} fill="#60A5FA" fontSize={11} fontFamily="monospace">
-        Output Levels:
+      <rect
+        x={24}
+        y={52}
+        width={195}
+        height={52}
+        rx={10}
+        fill="rgba(15,23,42,0.88)"
+        stroke="#334155"
+      />
+      <text x={36} y={73} fill="#60A5FA" fontSize={11} fontFamily="monospace">
+        Levels Output:
       </text>
-      <text x={38} y={218} fill="#E2E8F0" fontSize={12} fontFamily="monospace">
-        {stepIndex === 0 && "[[3]]"}
-        {stepIndex === 1 && "[[3], [9, 20]]"}
-        {stepIndex === 2 && "[[3], [9, 20], [15, 7]]"}
+      <text x={36} y={92} fill="#E2E8F0" fontSize={11} fontFamily="monospace">
+        {stepIndex === 0 && "[[10]]"}
+        {stepIndex === 1 && "[[10], [5, 15]]"}
+        {stepIndex === 2 && "[[10],[5,15],[2,8,20]]"}
       </text>
     </g>
   );
@@ -519,54 +665,80 @@ function TreeBfsScene({ stepIndex }: { stepIndex: number }) {
 
 function GraphBfsScene({ stepIndex }: { stepIndex: number }) {
   const nodes = [
-    { id: "A", x: 92, y: 124, dist: 0 },
-    { id: "B", x: 224, y: 66, dist: 1 },
-    { id: "C", x: 224, y: 182, dist: 1 },
-    { id: "D", x: 376, y: 66, dist: 2 },
-    { id: "E", x: 376, y: 182, dist: 2 },
-    { id: "F", x: 492, y: 124, dist: 2 },
+    { id: "A", x: 96, y: 124, dist: 0 },
+    { id: "B", x: 244, y: 66, dist: 1 },
+    { id: "C", x: 244, y: 182, dist: 1 },
+    { id: "D", x: 420, y: 66, dist: 2 },
+    { id: "E", x: 420, y: 182, dist: 2 },
   ];
 
   const edges = [
-    [92, 124, 224, 66],
-    [92, 124, 224, 182],
-    [224, 66, 376, 66],
-    [224, 182, 376, 182],
-    [376, 66, 492, 124],
-    [376, 182, 492, 124],
+    { x1: 96, y1: 124, x2: 244, y2: 66, shortest: false },
+    { x1: 96, y1: 124, x2: 244, y2: 182, shortest: true },
+    { x1: 244, y1: 66, x2: 420, y2: 66, shortest: false },
+    { x1: 244, y1: 182, x2: 420, y2: 182, shortest: true },
+    { x1: 244, y1: 66, x2: 420, y2: 182, shortest: false },
   ];
 
   return (
     <g>
       <text x={24} y={32} fill="#94A3B8" fontSize={12} fontFamily="monospace">
-        Unweighted Shortest Path via BFS Wavefront
+        Shortest Unweighted Path: A -&gt; C -&gt; E (2 Hops)
       </text>
 
-      {edges.map(([x1, y1, x2, y2], idx) => (
-        <line key={idx} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#334155" strokeWidth={2} />
+      {edges.map((e, idx) => (
+        <motion.line
+          key={idx}
+          x1={e.x1}
+          y1={e.y1}
+          x2={e.x2}
+          y2={e.y2}
+          animate={{
+            stroke:
+              stepIndex === 2 && e.shortest ? "#34D399" : "#334155",
+            strokeWidth: stepIndex === 2 && e.shortest ? 3 : 2,
+          }}
+          transition={TRANSITION}
+        />
       ))}
 
       {nodes.map((n) => {
         const visited = n.dist <= stepIndex;
         const frontier = n.dist === stepIndex;
+        const isTarget = stepIndex === 2 && n.id === "E";
         return (
           <g key={n.id}>
             <motion.circle
               cx={n.x}
               cy={n.y}
-              r={23}
+              r={24}
               animate={{
-                fill: frontier
+                fill: isTarget
+                  ? "rgba(52, 211, 153, 0.25)"
+                  : frontier
                   ? "rgba(245, 158, 11, 0.24)"
                   : visited
                   ? "rgba(52, 211, 153, 0.16)"
                   : "rgba(15, 23, 42, 0.92)",
-                stroke: frontier ? "#F59E0B" : visited ? "#34D399" : "#3B82F6",
+                stroke:
+                  isTarget || (visited && !frontier)
+                    ? "#34D399"
+                    : frontier
+                    ? "#F59E0B"
+                    : "#3B82F6",
               }}
               transition={TRANSITION}
               strokeWidth={2}
             />
-            <text x={n.x} y={n.y + 5} textAnchor="middle" fill="#F8FAFC" fontSize={15} fontWeight={700} fontFamily="monospace">
+            <text
+              x={n.x}
+              y={n.y + 5}
+              textAnchor="middle"
+              fill="#F8FAFC"
+              fontSize={16}
+              fontWeight={700}
+              fontFamily="monospace"
+            >
               {n.id}
             </text>
           </g>
@@ -574,38 +746,38 @@ function GraphBfsScene({ stepIndex }: { stepIndex: number }) {
       })}
 
       <text x={24} y={232} fill="#94A3B8" fontSize={12} fontFamily="monospace">
-        {stepIndex === 0 && "Queue: [A]   visited = {A} (distance 0)"}
-        {stepIndex === 1 && "Expand wave 1: Queue = [B, C], visited = {A, B, C}"}
-        {stepIndex === 2 && "Expand wave 2: Queue = [D, E, F], shortest distances locked"}
+        {stepIndex === 0 && "Hop 0: Queue=[A], visited={A}"}
+        {stepIndex === 1 && "Hop 1: Expand [B, C], enqueue neighbors [D, E]"}
+        {stepIndex === 2 && "Hop 2: Reached E via shortest path A -> C -> E"}
       </text>
     </g>
   );
 }
 
 function BinarySearchScene({ stepIndex }: { stepIndex: number }) {
-  const arr = [2, 5, 8, 12, 16, 23, 38, 56];
-  const low = stepIndex === 0 ? 0 : 4;
-  const high = stepIndex === 2 ? 5 : 7;
-  const mid = stepIndex === 0 ? 3 : stepIndex === 1 ? 5 : 4;
+  const arr = [4, 11, 16, 23, 42];
+  const low = stepIndex === 0 ? 0 : 3;
+  const high = 4;
+  const mid = stepIndex === 0 ? 2 : 3;
 
   return (
     <g>
       <text x={24} y={32} fill="#94A3B8" fontSize={12} fontFamily="monospace">
-        Sorted Array   target = 16   (O(log n) search window)
+        arr = [4, 11, 16, 23, 42]   target = 23   O(log n)
       </text>
 
       {arr.map((val, idx) => {
         const inRange = idx >= low && idx <= high;
         const isMid = idx === mid;
-        const found = stepIndex === 2 && idx === 4;
+        const found = stepIndex === 2 && idx === 3;
         return (
           <g key={val}>
             <motion.rect
-              x={28 + idx * 64}
+              x={38 + idx * 100}
               y={76}
-              width={54}
-              height={58}
-              rx={10}
+              width={84}
+              height={60}
+              rx={12}
               animate={{
                 fill: found
                   ? "rgba(52, 211, 153, 0.2)"
@@ -621,15 +793,30 @@ function BinarySearchScene({ stepIndex }: { stepIndex: number }) {
                   : inRange
                   ? "#3B82F6"
                   : "#1E293B",
-                opacity: inRange ? 1 : 0.38,
+                opacity: inRange ? 1 : 0.35,
               }}
               transition={TRANSITION}
-              strokeWidth={1.6}
+              strokeWidth={1.75}
             />
-            <text x={55 + idx * 64} y={110} textAnchor="middle" fill="#F8FAFC" fontSize={17} fontWeight={700} fontFamily="monospace">
+            <text
+              x={80 + idx * 100}
+              y={112}
+              textAnchor="middle"
+              fill="#F8FAFC"
+              fontSize={19}
+              fontWeight={700}
+              fontFamily="monospace"
+            >
               {val}
             </text>
-            <text x={55 + idx * 64} y={150} textAnchor="middle" fill="#64748B" fontSize={10} fontFamily="monospace">
+            <text
+              x={80 + idx * 100}
+              y={152}
+              textAnchor="middle"
+              fill="#64748B"
+              fontSize={11}
+              fontFamily="monospace"
+            >
               [{idx}]
             </text>
           </g>
@@ -637,26 +824,50 @@ function BinarySearchScene({ stepIndex }: { stepIndex: number }) {
       })}
 
       {/* low / mid / high markers */}
-      <motion.g animate={{ x: 55 + low * 64 }} transition={TRANSITION}>
-        <text x={0} y={182} textAnchor="middle" fill="#60A5FA" fontSize={11} fontWeight={700} fontFamily="monospace">
-          L={low}
+      <motion.g animate={{ x: 80 + low * 100 }} transition={TRANSITION}>
+        <text
+          x={0}
+          y={184}
+          textAnchor="middle"
+          fill="#60A5FA"
+          fontSize={11}
+          fontWeight={700}
+          fontFamily="monospace"
+        >
+          low={low}
         </text>
       </motion.g>
-      <motion.g animate={{ x: 55 + mid * 64 }} transition={TRANSITION}>
-        <text x={0} y={64} textAnchor="middle" fill={stepIndex === 2 ? "#34D399" : "#FBBF24"} fontSize={11} fontWeight={700} fontFamily="monospace">
-          MID={mid}
+      <motion.g animate={{ x: 80 + mid * 100 }} transition={TRANSITION}>
+        <text
+          x={0}
+          y={62}
+          textAnchor="middle"
+          fill={stepIndex === 2 ? "#34D399" : "#FBBF24"}
+          fontSize={11}
+          fontWeight={700}
+          fontFamily="monospace"
+        >
+          mid={mid}
         </text>
       </motion.g>
-      <motion.g animate={{ x: 55 + high * 64 }} transition={TRANSITION}>
-        <text x={0} y={198} textAnchor="middle" fill="#22D3EE" fontSize={11} fontWeight={700} fontFamily="monospace">
-          H={high}
+      <motion.g animate={{ x: 80 + high * 100 }} transition={TRANSITION}>
+        <text
+          x={0}
+          y={200}
+          textAnchor="middle"
+          fill="#22D3EE"
+          fontSize={11}
+          fontWeight={700}
+          fontFamily="monospace"
+        >
+          high={high}
         </text>
       </motion.g>
 
       <text x={24} y={230} fill="#94A3B8" fontSize={12} fontFamily="monospace">
-        {stepIndex === 0 && "mid = 3 (12 < 16) -> discard left half, set low = 4"}
-        {stepIndex === 1 && "mid = 5 (23 > 16) -> discard right half, set high = 4"}
-        {stepIndex === 2 && "mid = 4 (arr[4] == 16) -> match found in 3 checks!"}
+        {stepIndex === 0 && "arr[mid=2] = 16 < 23 -> discard left half"}
+        {stepIndex === 1 && "low = mid + 1 = 3 -> mid moves to index 3"}
+        {stepIndex === 2 && "arr[3] == 23 found at 0x10C in 2 comparisons!"}
       </text>
     </g>
   );
@@ -665,40 +876,39 @@ function BinarySearchScene({ stepIndex }: { stepIndex: number }) {
 function BubbleSortScene({ stepIndex }: { stepIndex: number }) {
   const bars =
     stepIndex === 0
-      ? [5, 1, 4, 2, 8]
+      ? [12, 34, 28, 9]
       : stepIndex === 1
-      ? [1, 4, 2, 5, 8]
-      : [1, 2, 4, 5, 8];
+      ? [12, 28, 9, 34]
+      : [9, 12, 28, 34];
 
   return (
     <g>
       <text x={24} y={32} fill="#94A3B8" fontSize={12} fontFamily="monospace">
-        Bubble Sort   Adjacent Swap Pass
+        Bubble Sort   [34, 12, 28, 9] -&gt; [9, 12, 28, 34]
       </text>
 
       {bars.map((val, idx) => {
-        const height = val * 16;
+        const height = Math.round(val * 3.4);
         const y = 186 - height;
-        const isSorted =
-          (stepIndex === 1 && idx >= 3) || stepIndex === 2;
-        const isComparing = stepIndex === 0 && (idx === 0 || idx === 1);
+        const isSorted = (stepIndex === 1 && idx === 3) || stepIndex === 2;
+        const isSwapped = stepIndex === 0 && (idx === 0 || idx === 1);
         return (
           <g key={`${idx}-${val}`}>
             <motion.rect
-              x={64 + idx * 92}
-              width={64}
+              x={84 + idx * 106}
+              width={74}
               rx={10}
               animate={{
                 y,
                 height,
                 fill: isSorted
                   ? "rgba(52, 211, 153, 0.22)"
-                  : isComparing
+                  : isSwapped
                   ? "rgba(245, 158, 11, 0.24)"
                   : "rgba(59, 130, 246, 0.2)",
                 stroke: isSorted
                   ? "#34D399"
-                  : isComparing
+                  : isSwapped
                   ? "#F59E0B"
                   : "#3B82F6",
               }}
@@ -706,7 +916,7 @@ function BubbleSortScene({ stepIndex }: { stepIndex: number }) {
               strokeWidth={1.75}
             />
             <text
-              x={96 + idx * 92}
+              x={121 + idx * 106}
               y={208}
               textAnchor="middle"
               fill="#F8FAFC"
@@ -721,9 +931,9 @@ function BubbleSortScene({ stepIndex }: { stepIndex: number }) {
       })}
 
       <text x={24} y={236} fill="#94A3B8" fontSize={12} fontFamily="monospace">
-        {stepIndex === 0 && "Compare adjacent pair (5 > 1) -> swap them"}
-        {stepIndex === 1 && "Largest element bubbles right; boundary shrinks"}
-        {stepIndex === 2 && "No swaps in pass -> array [1, 2, 4, 5, 8] sorted!"}
+        {stepIndex === 0 && "Swapped (34, 12) -> [12, 34, 28, 9]"}
+        {stepIndex === 1 && "34 bubbles to final sorted slot -> [12, 28, 9, 34]"}
+        {stepIndex === 2 && "All passes complete -> [9, 12, 28, 34] sorted!"}
       </text>
     </g>
   );
@@ -732,21 +942,25 @@ function BubbleSortScene({ stepIndex }: { stepIndex: number }) {
 function RecursionStackScene({ stepIndex }: { stepIndex: number }) {
   const frames =
     stepIndex === 0
-      ? ["fact(3)", "fact(2)"]
+      ? ["factorial(3) @ 0x7FF0", "factorial(2) @ 0x7FE0"]
       : stepIndex === 1
-      ? ["fact(3)", "fact(2)", "fact(1) -> 1"]
-      : ["fact(3) -> 6"];
+      ? [
+          "factorial(3) @ 0x7FF0",
+          "factorial(2) @ 0x7FE0",
+          "factorial(1) -> 1 @ 0x7FD0",
+        ]
+      : ["factorial(3) -> 3 x 2 x 1 = 6"];
 
   return (
     <g>
       <text x={24} y={32} fill="#94A3B8" fontSize={12} fontFamily="monospace">
-        Recursion Call Stack   factorial(3)
+        Call Stack Frames   factorial(3)
       </text>
 
       {frames.map((label, idx) => {
         const y = 152 - idx * 48;
         const isTop = idx === frames.length - 1;
-        const isBase = stepIndex >= 1 && isTop;
+        const isBase = stepIndex === 1 && isTop;
         return (
           <motion.g
             key={label}
@@ -755,9 +969,9 @@ function RecursionStackScene({ stepIndex }: { stepIndex: number }) {
             transition={TRANSITION}
           >
             <rect
-              x={56}
+              x={36}
               y={y}
-              width={250}
+              width={284}
               height={38}
               rx={9}
               fill={
@@ -772,41 +986,57 @@ function RecursionStackScene({ stepIndex }: { stepIndex: number }) {
               }
               strokeWidth={1.6}
             />
-            <text x={181} y={y + 24} textAnchor="middle" fill="#F8FAFC" fontSize={14} fontWeight={700} fontFamily="monospace">
+            <text
+              x={178}
+              y={y + 24}
+              textAnchor="middle"
+              fill="#F8FAFC"
+              fontSize={13}
+              fontWeight={700}
+              fontFamily="monospace"
+            >
               {label}
             </text>
           </motion.g>
         );
       })}
 
-      <rect x={338} y={70} width={194} height={122} rx={12} fill="rgba(15,23,42,0.88)" stroke="#334155" />
-      <text x={354} y={96} fill="#60A5FA" fontSize={12} fontFamily="monospace">
-        Execution Phase
+      <rect
+        x={344}
+        y={68}
+        width={192}
+        height={124}
+        rx={12}
+        fill="rgba(15,23,42,0.88)"
+        stroke="#334155"
+      />
+      <text x={360} y={94} fill="#60A5FA" fontSize={12} fontFamily="monospace">
+        Stack State
       </text>
-      <text x={354} y={124} fill="#E2E8F0" fontSize={12} fontFamily="monospace">
+      <text x={360} y={122} fill="#E2E8F0" fontSize={12} fontFamily="monospace">
         {stepIndex === 0 && "Push frames downward"}
-        {stepIndex === 1 && "Base case n == 1 reached"}
-        {stepIndex === 2 && "Unwind: 3 * 2 * 1 = 6"}
+        {stepIndex === 1 && "Base case n <= 1 -> 1"}
+        {stepIndex === 2 && "Unwind: 3 x 2 x 1 = 6"}
       </text>
-      <text x={354} y={148} fill="#94A3B8" fontSize={11} fontFamily="monospace">
-        Space = O(n) stack depth
+      <text x={360} y={148} fill="#94A3B8" fontSize={11} fontFamily="monospace">
+        Stack Space: O(n)
       </text>
     </g>
   );
 }
 
 function DpStairsScene({ stepIndex }: { stepIndex: number }) {
-  const dp = [1, 1, 2, 3, 5];
-  const unlocked = stepIndex === 0 ? 1 : stepIndex === 1 ? 3 : 4;
+  const dp = [1, 1, 2, 3, 5, 8];
+  const unlocked = stepIndex === 0 ? 1 : stepIndex === 1 ? 4 : 5;
 
   return (
     <g>
       <text x={24} y={32} fill="#94A3B8" fontSize={12} fontFamily="monospace">
-        Dynamic Programming   dp[i] = dp[i-1] + dp[i-2]
+        1D DP Table   dp[i] = dp[i-1] + dp[i-2]   (n = 5)
       </text>
 
       {dp.map((val, idx) => {
-        const x = 36 + idx * 100;
+        const x = 32 + idx * 84;
         const active = idx === unlocked;
         const ready = idx <= unlocked;
         return (
@@ -814,7 +1044,7 @@ function DpStairsScene({ stepIndex }: { stepIndex: number }) {
             <motion.rect
               x={x}
               y={78}
-              width={84}
+              width={72}
               height={64}
               rx={12}
               animate={{
@@ -828,10 +1058,25 @@ function DpStairsScene({ stepIndex }: { stepIndex: number }) {
               transition={TRANSITION}
               strokeWidth={1.75}
             />
-            <text x={x + 42} y={116} textAnchor="middle" fill={ready ? "#F8FAFC" : "#475569"} fontSize={20} fontWeight={700} fontFamily="monospace">
+            <text
+              x={x + 36}
+              y={116}
+              textAnchor="middle"
+              fill={ready ? "#F8FAFC" : "#475569"}
+              fontSize={20}
+              fontWeight={700}
+              fontFamily="monospace"
+            >
               {ready ? val : "?"}
             </text>
-            <text x={x + 42} y={160} textAnchor="middle" fill="#64748B" fontSize={11} fontFamily="monospace">
+            <text
+              x={x + 36}
+              y={160}
+              textAnchor="middle"
+              fill="#64748B"
+              fontSize={11}
+              fontFamily="monospace"
+            >
               dp[{idx}]
             </text>
           </g>
@@ -843,8 +1088,8 @@ function DpStairsScene({ stepIndex }: { stepIndex: number }) {
         <motion.path
           d={
             stepIndex === 1
-              ? "M 178 74 Q 278 42 378 74"
-              : "M 278 74 Q 378 42 478 74"
+              ? "M 236 74 Q 320 42 404 74"
+              : "M 320 74 Q 404 42 488 74"
           }
           fill="none"
           stroke="#22D3EE"
@@ -856,10 +1101,16 @@ function DpStairsScene({ stepIndex }: { stepIndex: number }) {
         />
       )}
 
-      <text x={24} y={208} fill={stepIndex === 2 ? "#34D399" : "#CBD5E1"} fontSize={12} fontFamily="monospace">
-        {stepIndex === 0 && "Base cases: dp[0] = 1 way, dp[1] = 1 way"}
-        {stepIndex === 1 && "Reuse subproblems: dp[2] = 2, dp[3] = dp[2] + dp[1] = 3"}
-        {stepIndex === 2 && "dp[4] = dp[3] + dp[2] = 3 + 2 = 5 distinct ways in O(n)"}
+      <text
+        x={24}
+        y={208}
+        fill={stepIndex === 2 ? "#34D399" : "#CBD5E1"}
+        fontSize={12}
+        fontFamily="monospace"
+      >
+        {stepIndex === 0 && "Base cases initialized: dp[0]=1, dp[1]=1"}
+        {stepIndex === 1 && "dp[2]=2, dp[3]=3, dp[4] = dp[3] + dp[2] = 5"}
+        {stepIndex === 2 && "dp[5] = dp[4] + dp[3] = 5 + 3 = 8 distinct ways!"}
       </text>
     </g>
   );
@@ -890,15 +1141,25 @@ export function Dsa2DStage({ scene, stepIndex }: Dsa2DStageProps) {
         </defs>
         <rect width="560" height="255" fill="url(#dsa-grid)" />
 
-        {scene === "array-two-sum" && <ArrayTwoSumScene stepIndex={stepIndex} />}
-        {scene === "linked-list-reverse" && <LinkedListReverseScene stepIndex={stepIndex} />}
+        {scene === "array-two-sum" && (
+          <ArrayTwoSumScene stepIndex={stepIndex} />
+        )}
+        {scene === "linked-list-reverse" && (
+          <LinkedListReverseScene stepIndex={stepIndex} />
+        )}
         {scene === "stack-parens" && <StackParensScene stepIndex={stepIndex} />}
-        {scene === "queue-circular" && <QueueCircularScene stepIndex={stepIndex} />}
+        {scene === "queue-circular" && (
+          <QueueCircularScene stepIndex={stepIndex} />
+        )}
         {scene === "tree-bfs" && <TreeBfsScene stepIndex={stepIndex} />}
         {scene === "graph-bfs" && <GraphBfsScene stepIndex={stepIndex} />}
-        {scene === "binary-search" && <BinarySearchScene stepIndex={stepIndex} />}
+        {scene === "binary-search" && (
+          <BinarySearchScene stepIndex={stepIndex} />
+        )}
         {scene === "bubble-sort" && <BubbleSortScene stepIndex={stepIndex} />}
-        {scene === "recursion-stack" && <RecursionStackScene stepIndex={stepIndex} />}
+        {scene === "recursion-stack" && (
+          <RecursionStackScene stepIndex={stepIndex} />
+        )}
         {scene === "dp-stairs" && <DpStairsScene stepIndex={stepIndex} />}
       </svg>
     </div>

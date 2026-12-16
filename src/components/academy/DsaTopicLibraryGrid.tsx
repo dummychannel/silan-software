@@ -74,6 +74,9 @@ export function DsaTopicLibraryGrid() {
               <p className="mt-1 text-xs font-semibold text-amber-400">
                 Classic Question: {lesson.famousQuestion}
               </p>
+              <p className="mt-1 text-[11px] font-medium text-cyan-300/90">
+                Pattern: {lesson.pattern}
+              </p>
               <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed opacity-75">
                 {lesson.problemStatement}
               </p>

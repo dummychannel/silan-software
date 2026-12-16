@@ -12,6 +12,8 @@ import {
   Clock,
   Cpu,
   Terminal,
+  ShieldAlert,
+  HelpCircle,
 } from "lucide-react";
 import { DSA_LESSONS, type LangKey } from "@/data/dsa-lessons";
 import { Dsa2DStage } from "@/components/academy/Dsa2DStage";
@@ -36,8 +38,10 @@ export function VisualAcademyPlayer({
   const [selectedSlug, setSelectedSlug] = useState<string>(defaultLesson.slug);
   const [lang, setLang] = useState<LangKey>("Java");
   const [stepIndex, setStepIndex] = useState<number>(0);
-  const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [showHint, setShowHint] = useState<boolean>(false);
+  const [showInterviewPrep, setShowInterviewPrep] = useState<boolean>(false);
+  const [revealFollowUp, setRevealFollowUp] = useState<boolean>(false);
 
   const visibleLessons = useMemo(() => {
     if (categoryFilter === "All") return DSA_LESSONS;
@@ -52,28 +56,20 @@ export function VisualAcademyPlayer({
   useEffect(() => {
     if (!isPlaying) return;
     const timer = window.setInterval(() => {
-      setStepIndex((prev) => {
-        if (prev + 1 >= lesson.steps.length) {
-          setIsPlaying(false);
-          return prev;
-        }
-        return prev + 1;
-      });
-    }, 1700);
+      setStepIndex((prev) => (prev + 1) % lesson.steps.length);
+    }, 1900);
     return () => window.clearInterval(timer);
   }, [isPlaying, lesson.steps.length]);
 
   const selectLesson = (slug: string) => {
     setSelectedSlug(slug);
     setStepIndex(0);
-    setIsPlaying(false);
+    setIsPlaying(true);
     setShowHint(false);
+    setRevealFollowUp(false);
   };
 
   const handlePlayToggle = () => {
-    if (stepIndex >= lesson.steps.length - 1 && !isPlaying) {
-      setStepIndex(0);
-    }
     setIsPlaying((prev) => !prev);
   };
 
@@ -83,8 +79,8 @@ export function VisualAcademyPlayer({
   };
 
   const handleReset = () => {
-    setIsPlaying(false);
     setStepIndex(0);
+    setIsPlaying(true);
   };
 
   return (
@@ -92,9 +88,22 @@ export function VisualAcademyPlayer({
       {/* Header & Category Filter */}
       <div className="flex flex-col gap-4 border-b border-white/10 pb-5 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/25 bg-cyan-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-cyan-300">
-            <Terminal className="h-3.5 w-3.5" />
-            Interactive 2D Execution Engine
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/25 bg-cyan-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-cyan-300">
+              <Terminal className="h-3.5 w-3.5" />
+              Interactive 2D Execution Engine
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  isPlaying ? "animate-pulse bg-emerald-400" : "bg-slate-400"
+                }`}
+              />
+              {isPlaying ? "Autoplay Live" : "Paused"}
+            </span>
+            <span className="rounded-full border border-amber-400/25 bg-amber-500/10 px-2.5 py-1 text-[10px] font-semibold text-amber-200">
+              Pattern: {lesson.pattern}
+            </span>
           </div>
           <h2 className="mt-2.5 text-xl font-bold tracking-tight text-white sm:text-2xl">
             {lesson.topic} — {lesson.famousQuestion}
@@ -173,7 +182,7 @@ export function VisualAcademyPlayer({
             {currentStep.traceNote}
           </div>
 
-          {/* Playback Controls */}
+          {/* Playback & Interview Controls */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
               <button
@@ -187,7 +196,7 @@ export function VisualAcademyPlayer({
                   </>
                 ) : (
                   <>
-                    <Play className="h-3.5 w-3.5" /> Visualize 2D
+                    <Play className="h-3.5 w-3.5" /> Autoplay 2D
                   </>
                 )}
               </button>
@@ -205,7 +214,7 @@ export function VisualAcademyPlayer({
                 onClick={handleReset}
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white/80 transition hover:bg-white/10 hover:text-white"
               >
-                <RotateCcw className="h-3.5 w-3.5" /> Reset
+                <RotateCcw className="h-3.5 w-3.5" /> Restart Loop
               </button>
 
               <button
@@ -214,6 +223,14 @@ export function VisualAcademyPlayer({
                 className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-500/10 px-3.5 py-2 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/20"
               >
                 <Lightbulb className="h-3.5 w-3.5" /> Visual Hint
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowInterviewPrep((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/35 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/20"
+              >
+                <ShieldAlert className="h-3.5 w-3.5" /> Edge Cases &amp; Follow-Up
               </button>
             </div>
 
@@ -234,6 +251,45 @@ export function VisualAcademyPlayer({
                 Interview Intuition:
               </strong>{" "}
               {lesson.hint}
+            </div>
+          )}
+
+          {showInterviewPrep && (
+            <div className="space-y-3 rounded-xl border border-cyan-400/25 bg-cyan-500/[0.07] p-4 text-xs">
+              <div>
+                <div className="font-bold uppercase tracking-wider text-cyan-300">
+                  Edge Cases Interviewers Test
+                </div>
+                <ul className="mt-2 space-y-1.5 text-slate-200">
+                  {lesson.edgeCases.map((edge) => (
+                    <li key={edge} className="flex items-start gap-2">
+                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
+                      <span>{edge}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="border-t border-white/10 pt-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-amber-300">
+                    <HelpCircle className="h-3.5 w-3.5" />
+                    Follow-Up: {lesson.followUp.question}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setRevealFollowUp((prev) => !prev)}
+                    className="rounded-full border border-amber-400/35 bg-amber-500/15 px-2.5 py-1 text-[11px] font-semibold text-amber-200 hover:bg-amber-500/25"
+                  >
+                    {revealFollowUp ? "Hide Answer" : "Reveal Optimal Answer"}
+                  </button>
+                </div>
+                {revealFollowUp && (
+                  <p className="mt-2 leading-relaxed text-slate-200">
+                    {lesson.followUp.answer}
+                  </p>
+                )}
+              </div>
             </div>
           )}
         </div>
@@ -265,7 +321,7 @@ export function VisualAcademyPlayer({
           <div className="mt-3 flex-1 space-y-1 font-mono text-xs leading-6">
             {codeLines.map((line, index) => {
               const lineNum = index + 1;
-              const isActive = lineNum === currentStep.activeLine;
+              const isActive = index === currentStep.activeLine;
               return (
                 <div
                   key={`${lang}-${lineNum}`}

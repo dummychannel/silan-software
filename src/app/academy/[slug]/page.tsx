@@ -9,6 +9,8 @@ import {
   Layers,
   Lightbulb,
   BookOpen,
+  ShieldAlert,
+  HelpCircle,
 } from "lucide-react";
 import { DSA_LESSONS } from "@/data/dsa-lessons";
 import { VisualAcademyPlayer } from "@/components/academy/VisualAcademyPlayer";
@@ -102,6 +104,22 @@ export default async function AcademyTopicPage({
               .join(" ")}`,
           },
         },
+        {
+          "@type": "Question",
+          name: lesson.followUp.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: lesson.followUp.answer,
+          },
+        },
+        {
+          "@type": "Question",
+          name: `What edge cases should I check for ${lesson.famousQuestion}?`,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: lesson.edgeCases.join(" "),
+          },
+        },
       ],
     },
   ];
@@ -169,9 +187,9 @@ export default async function AcademyTopicPage({
           <div className="glass-card rounded-2xl border border-white/10 p-5">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-400">
               <Layers className="h-4 w-4" />
-              Pattern Focus
+              Core Pattern
             </div>
-            <div className="mt-2 text-lg font-bold">{lesson.topic}</div>
+            <div className="mt-2 text-lg font-bold">{lesson.pattern}</div>
           </div>
         </div>
 
@@ -225,6 +243,35 @@ export default async function AcademyTopicPage({
                 </span>
               ))}
             </div>
+          </div>
+        </div>
+
+        {/* Interview Edge Cases & Follow-Up Question */}
+        <div className="mt-6 grid gap-6 lg:grid-cols-12">
+          <div className="glass-panel rounded-2xl border border-white/10 p-6 lg:col-span-6">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-cyan-400">
+              <ShieldAlert className="h-4 w-4" />
+              Edge Cases Interviewers Check
+            </div>
+            <ul className="mt-4 space-y-2.5 text-sm leading-relaxed opacity-85">
+              {lesson.edgeCases.map((edge) => (
+                <li key={edge} className="flex items-start gap-2.5">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
+                  <span>{edge}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="glass-panel rounded-2xl border border-white/10 p-6 lg:col-span-6">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-400">
+              <HelpCircle className="h-4 w-4" />
+              Common Interviewer Follow-Up
+            </div>
+            <h3 className="mt-4 text-base font-bold">{lesson.followUp.question}</h3>
+            <p className="mt-2.5 text-sm leading-relaxed opacity-85">
+              {lesson.followUp.answer}
+            </p>
           </div>
         </div>
 
