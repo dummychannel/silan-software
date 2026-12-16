@@ -128,32 +128,8 @@ export function VisualAcademyPlayer({
         </div>
       </div>
 
-      {/* Topic Selector Tabs */}
-      <div className="mt-4 flex flex-wrap gap-2">
-        {visibleLessons.map((item) => {
-          const active = item.slug === lesson.slug;
-          return (
-            <button
-              key={item.slug}
-              type="button"
-              onClick={() => selectLesson(item.slug)}
-              className={`rounded-xl border px-3 py-2 text-left text-xs font-semibold transition ${
-                active
-                  ? "border-amber-400/60 bg-amber-500/15 text-amber-200"
-                  : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25 hover:text-white"
-              }`}
-            >
-              <span className="block">{item.topic}</span>
-              <span className="mt-0.5 block text-[10px] font-normal text-white/50">
-                {item.famousQuestion}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
       {/* Split Workspace: 2D Visual Canvas (Left) + Multi-Language Code (Right) */}
-      <div className="mt-6 grid gap-6 lg:grid-cols-12">
+      <div className="mt-5 grid gap-6 lg:grid-cols-12">
         {/* 2D Canvas Side */}
         <div className="flex flex-col gap-4 lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs">
@@ -344,6 +320,38 @@ export function VisualAcademyPlayer({
             <span className="font-semibold text-white">Classic Problem:</span>{" "}
             {lesson.problemStatement}
           </div>
+        </div>
+      </div>
+
+      {/* Topic Selector Grid Below Animation */}
+      <div className="mt-6 border-t border-white/10 pt-5">
+        <div className="mb-3 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-white/55">
+          <span>Switch Data Structure or Algorithm ({visibleLessons.length})</span>
+          <span className="hidden sm:inline text-cyan-300/80">
+            Click any topic to update the 2D visualizer above
+          </span>
+        </div>
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {visibleLessons.map((item) => {
+            const active = item.slug === lesson.slug;
+            return (
+              <button
+                key={item.slug}
+                type="button"
+                onClick={() => selectLesson(item.slug)}
+                className={`rounded-xl border px-3 py-2 text-left text-xs font-semibold transition ${
+                  active
+                    ? "border-amber-400/60 bg-amber-500/15 text-amber-200"
+                    : "border-white/10 bg-white/[0.03] text-white/75 hover:border-white/25 hover:text-white"
+                }`}
+              >
+                <span className="block">{item.topic}</span>
+                <span className="mt-0.5 block truncate text-[10px] font-normal text-white/55">
+                  {item.famousQuestion}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>
