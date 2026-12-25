@@ -122,12 +122,14 @@ export default function InternshipPage() {
             Apply for Upcoming Cohort
             <ArrowRight className="h-4 w-4" />
           </Link>
-          <Link
-            href="/academy"
+          <a
+            href="https://silansoftware.tech/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:border-blue-400/50"
           >
             Visit Visual Academy
-          </Link>
+          </a>
         </div>
       </div>
     </div>

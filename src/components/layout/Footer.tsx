@@ -113,9 +113,15 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/academy" className="transition-colors hover:text-white">
+                  <a
+                    href="https://silansoftware.tech/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 transition-colors hover:text-white"
+                  >
                     Academy
-                  </Link>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
                 </li>
                 <li>
                   <Link href="/contact" className="transition-colors hover:text-white">

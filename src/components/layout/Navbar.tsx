@@ -263,17 +263,20 @@ export function Navbar() {
               <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
             </a>
 
-            <Link
-              href="/academy"
+            <a
+              href="https://silansoftware.tech/"
+              target="_blank"
+              rel="noopener noreferrer"
               className={cn(
-                "whitespace-nowrap rounded-lg px-2.5 py-2 text-[15px] font-medium transition-colors xl:px-3",
+                "inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-[15px] font-medium transition-colors xl:px-3",
                 pathname === "/academy"
                   ? "text-cyan-300"
                   : "text-slate-200 hover:text-cyan-300"
               )}
             >
               Academy
-            </Link>
+              <ArrowUpRight className="h-3.5 w-3.5 text-cyan-400" />
+            </a>
           </nav>
 
           {/* Right Controls: Starry Night Toggle + Contact Us */}
@@ -295,6 +298,7 @@ export function Navbar() {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle Menu"
+            aria-expanded={mobileOpen}
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-slate-200 hover:bg-white/5"
           >
             {mobileOpen ? (
@@ -313,7 +317,7 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-t border-white/[0.08] bg-[#0B0C10]/98 px-5 py-4 backdrop-blur-xl lg:hidden"
+            className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-white/[0.08] bg-[#0B0C10]/98 px-5 py-4 backdrop-blur-xl lg:hidden"
           >
             <nav className="grid grid-cols-2 gap-1.5">
               <Link
@@ -355,12 +359,15 @@ export function Navbar() {
                 Blog
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
-              <Link
-                href="/academy"
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/[0.05]"
+              <a
+                href="https://silansoftware.tech/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-sm font-medium text-cyan-300 hover:bg-white/[0.05]"
               >
                 Academy
-              </Link>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
               <Link
                 href="/work"
                 className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/[0.05]"

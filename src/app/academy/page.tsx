@@ -169,10 +169,19 @@ export default function AcademyPage() {
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
             <a
-              href="#visualizer"
+              href="https://silansoftware.tech/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-contrast inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#090A0C] shadow-[0_0_24px_rgba(245,158,11,0.45)]"
             >
-              Try 2D Visual Stepper
+              Launch Full Academy (silansoftware.tech)
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href="#visualizer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:border-cyan-400/50"
+            >
+              Try 2D Preview Below
               <PlayCircle className="h-4 w-4" />
             </a>
             <Link
@@ -180,7 +189,6 @@ export default function AcademyPage() {
               className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:border-blue-400/50"
             >
               Explore Internships
-              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>

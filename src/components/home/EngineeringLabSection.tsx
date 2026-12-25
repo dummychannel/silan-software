@@ -89,13 +89,15 @@ export function EngineeringLabSection() {
             </div>
 
             <div className="mt-7 flex flex-wrap items-center gap-5">
-              <Link
-                href="/academy"
+              <a
+                href="https://silansoftware.tech/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn-contrast inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#090A0C]"
               >
                 Open 2D Visual Academy
                 <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+              </a>
               <Link
                 href="/internship"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 transition-colors hover:text-cyan-200"
