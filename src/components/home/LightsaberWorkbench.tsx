@@ -45,7 +45,7 @@ export function LightsaberWorkbench() {
     <section
       id="workbench"
       ref={sectionRef}
-      className="relative overflow-hidden bg-transparent pt-0 pb-20 sm:pb-28"
+      className="relative scroll-mt-24 overflow-x-clip bg-transparent pt-0 pb-20 sm:pb-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Scroll-animated Huly Star-Wars Dual-Edge Lightsaber Frame */}
@@ -102,7 +102,11 @@ export function LightsaberWorkbench() {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-1 rounded-xl border border-white/[0.07] bg-black/50 p-1">
+                <div
+                  data-lenis-prevent
+                  className="flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto overscroll-x-contain rounded-xl border border-white/[0.07] bg-black/50 p-1"
+                  style={{ WebkitOverflowScrolling: "touch" }}
+                >
                   {HERO_CONSOLE_MODULES.map((mod) => {
                     const Icon = TAB_ICONS[mod.id] ?? Terminal;
                     const isActive = mod.id === activeId;
@@ -112,7 +116,7 @@ export function LightsaberWorkbench() {
                         type="button"
                         onClick={() => setActiveId(mod.id)}
                         className={cn(
-                          "relative inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
+                          "relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
                           isActive
                             ? "text-white"
                             : "text-slate-400 hover:text-slate-200"
@@ -145,9 +149,9 @@ export function LightsaberWorkbench() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.22 }}
-                  className="grid gap-6 p-6 lg:grid-cols-12 lg:p-8"
+                  className="grid gap-6 p-4 sm:p-6 lg:grid-cols-12 lg:p-8"
                 >
-                  <div className="flex flex-col justify-between space-y-6 lg:col-span-6">
+                  <div className="flex min-w-0 flex-col justify-between space-y-6 lg:col-span-6">
                     <div>
                       <span className="inline-block rounded-md border border-orange-400/30 bg-orange-400/10 px-2.5 py-1 font-mono text-[10px] font-medium tracking-widest text-orange-300">
                         {activeModule.badge}
@@ -160,28 +164,28 @@ export function LightsaberWorkbench() {
                       </p>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-3">
-                      <div className="rounded-xl border border-white/[0.07] bg-white/[0.025] p-3">
-                        <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                    <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                      <div className="min-w-0 rounded-xl border border-white/[0.07] bg-white/[0.025] p-2.5 sm:p-3">
+                        <div className="truncate font-mono text-[10px] uppercase tracking-wider text-slate-500">
                           Latency
                         </div>
-                        <div className="mt-1 font-mono text-sm font-semibold text-cyan-300">
+                        <div className="mt-1 truncate font-mono text-xs font-semibold text-cyan-300 sm:text-sm">
                           {activeModule.latency}
                         </div>
                       </div>
-                      <div className="rounded-xl border border-white/[0.07] bg-white/[0.025] p-3">
-                        <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                      <div className="min-w-0 rounded-xl border border-white/[0.07] bg-white/[0.025] p-2.5 sm:p-3">
+                        <div className="truncate font-mono text-[10px] uppercase tracking-wider text-slate-500">
                           Throughput
                         </div>
-                        <div className="mt-1 font-mono text-sm font-semibold text-white">
+                        <div className="mt-1 truncate font-mono text-xs font-semibold text-white sm:text-sm">
                           {activeModule.throughput}
                         </div>
                       </div>
-                      <div className="rounded-xl border border-white/[0.07] bg-white/[0.025] p-3">
-                        <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                      <div className="min-w-0 rounded-xl border border-white/[0.07] bg-white/[0.025] p-2.5 sm:p-3">
+                        <div className="truncate font-mono text-[10px] uppercase tracking-wider text-slate-500">
                           SLA
                         </div>
-                        <div className="mt-1 font-mono text-sm font-semibold text-emerald-400">
+                        <div className="mt-1 truncate font-mono text-xs font-semibold text-emerald-400 sm:text-sm">
                           {activeModule.uptime}
                         </div>
                       </div>
@@ -199,14 +203,18 @@ export function LightsaberWorkbench() {
                     </div>
                   </div>
 
-                  <div className="flex flex-col justify-between gap-4 lg:col-span-6">
-                    <div className="keep-dark overflow-hidden rounded-xl border border-white/[0.08] bg-[#07080B]">
-                      <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2 font-mono text-[11px] text-slate-500">
-                        <span>production-core.impl</span>
-                        <span className="text-emerald-400">● verified</span>
+                  <div className="flex min-w-0 flex-col justify-between gap-4 lg:col-span-6">
+                    <div className="keep-dark min-w-0 max-w-full overflow-hidden rounded-xl border border-white/[0.08] bg-[#07080B]">
+                      <div className="flex items-center justify-between gap-2 border-b border-white/[0.06] px-4 py-2 font-mono text-[11px] text-slate-500">
+                        <span className="truncate">production-core.impl</span>
+                        <span className="shrink-0 text-emerald-400">● verified</span>
                       </div>
-                      <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-blue-100/90">
-                        <code>{activeModule.codeSnippet}</code>
+                      <pre
+                        data-lenis-prevent
+                        className="max-w-full overflow-x-auto overscroll-x-contain p-4 font-mono text-xs leading-relaxed text-blue-100/90"
+                        style={{ WebkitOverflowScrolling: "touch" }}
+                      >
+                        <code className="block w-max min-w-full">{activeModule.codeSnippet}</code>
                       </pre>
                     </div>
 
@@ -214,9 +222,9 @@ export function LightsaberWorkbench() {
                       {activeModule.pipelineSteps.map((step) => (
                         <div
                           key={step.name}
-                          className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.02] px-3.5 py-2.5 text-xs"
+                          className="flex items-center justify-between gap-2 rounded-xl border border-white/[0.06] bg-white/[0.02] px-3.5 py-2.5 text-xs"
                         >
-                          <div className="flex items-center gap-2.5">
+                          <div className="flex min-w-0 items-center gap-2.5">
                             <CheckCircle2
                               className={cn(
                                 "h-4 w-4 shrink-0",
@@ -225,11 +233,11 @@ export function LightsaberWorkbench() {
                                   : "text-cyan-400"
                               )}
                             />
-                            <span className="font-medium text-slate-200">
+                            <span className="truncate font-medium text-slate-200">
                               {step.name}
                             </span>
                           </div>
-                          <span className="font-mono text-[11px] text-slate-400">
+                          <span className="shrink-0 font-mono text-[11px] text-slate-400">
                             {step.metric}
                           </span>
                         </div>

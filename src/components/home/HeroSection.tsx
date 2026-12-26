@@ -96,6 +96,13 @@ export function HeroSection() {
           <div className="mt-6 flex justify-center">
             <a
               href="#workbench"
+              onClick={(e) => {
+                const el = document.getElementById("workbench");
+                if (el) {
+                  e.preventDefault();
+                  el.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+              }}
               className="group inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 transition-colors hover:text-white"
             >
               <span>Silan Architecture Workbench is</span>

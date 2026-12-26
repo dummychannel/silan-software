@@ -84,7 +84,11 @@ export function SolutionsExplorer() {
               <span>INTERACTIVE SERVICE BLUEPRINT</span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1 rounded-xl border border-white/[0.07] bg-black/45 p-1">
+            <div
+              data-lenis-prevent
+              className="flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto overscroll-x-contain rounded-xl border border-white/[0.07] bg-black/45 p-1"
+              style={{ WebkitOverflowScrolling: "touch" }}
+            >
               {SERVICES_DATA.map((service) => {
                 const Icon = SERVICE_ICONS[service.slug] ?? Cpu;
                 const active = service.slug === activeSlug;
@@ -94,7 +98,7 @@ export function SolutionsExplorer() {
                     type="button"
                     onClick={() => setActiveSlug(service.slug)}
                     className={cn(
-                      "relative inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
+                      "relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
                       active
                         ? "text-white"
                         : "text-slate-400 hover:text-slate-200"
@@ -130,7 +134,7 @@ export function SolutionsExplorer() {
               transition={{ duration: 0.2 }}
               className="grid gap-8 p-6 lg:grid-cols-12 lg:p-8"
             >
-              <div className="space-y-6 lg:col-span-6">
+              <div className="min-w-0 space-y-6 lg:col-span-6">
                 <div>
                   <div className="inline-flex items-center gap-2 rounded-md border border-amber-400/25 bg-amber-500/10 px-2.5 py-1 font-mono text-[10px] tracking-widest text-amber-300">
                     <CurrentIcon className="h-3.5 w-3.5" />
