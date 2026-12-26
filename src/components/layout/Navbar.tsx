@@ -267,15 +267,10 @@ export function Navbar() {
               href="https://silansoftware.tech/"
               target="_blank"
               rel="noopener noreferrer"
-              className={cn(
-                "inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-[15px] font-medium transition-colors xl:px-3",
-                pathname === "/academy"
-                  ? "text-cyan-300"
-                  : "text-slate-200 hover:text-cyan-300"
-              )}
+              className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-[15px] font-normal text-slate-300 transition-colors hover:text-white xl:px-3"
             >
               Academy
-              <ArrowUpRight className="h-3.5 w-3.5 text-cyan-400" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
             </a>
           </nav>
 
@@ -317,7 +312,8 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-white/[0.08] bg-[#0B0C10]/98 px-5 py-4 backdrop-blur-xl lg:hidden"
+            data-lenis-prevent
+            className="max-h-[calc(100svh-4rem)] overflow-y-auto overscroll-contain border-t border-white/[0.08] bg-[#0B0C10]/98 px-5 py-4 backdrop-blur-xl lg:hidden"
           >
             <nav className="grid grid-cols-2 gap-1.5">
               <Link
@@ -363,10 +359,10 @@ export function Navbar() {
                 href="https://silansoftware.tech/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-sm font-medium text-cyan-300 hover:bg-white/[0.05]"
+                className="inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/[0.05]"
               >
                 Academy
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
               </a>
               <Link
                 href="/work"
